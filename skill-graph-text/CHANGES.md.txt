@@ -1,0 +1,13 @@
+# Changes
+
+## 1.0
+
+- First version: 16 skills (00 to 15) with the same sections in each: Purpose, Use when, Needs first, Inputs, Do, Done when, Report back, Never, Next.
+- New skill `15-environment.md`: how the agent discovers and records the machine and the SAP system, and how to re-run it when the project moves to another system.
+- Templates: `my-test-case.md`, `sap-testing-conventions.md`, new `environment.md`.
+- Example: a standard order in VA01.
+- Install: no script. Every file is published as plain text on the handbook site (`skill-graph-text/`, with `manifest.txt`), so an agent can pull the graph. Entry files `install/AGENTS.md` and `install/CLAUDE.md`, and `install/README.md` with how to install, update and share a team copy.
+- `skills/00-project.md` copies `templates/environment.md` too and points to skill 15.
+- Example code: `examples/code/` with one XAML file per pattern, and `examples/cli-commands.md` with the command lines for the build loop and the live capture.
+- The example workflows end in `.xaml.example`, so that the validation of a project that holds the graph does not read them.
+- `skills/12-create-and-clean-up.md`: the clean-up is built and proven before the test saves on its normal path.

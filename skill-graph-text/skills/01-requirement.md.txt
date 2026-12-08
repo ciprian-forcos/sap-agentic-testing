@@ -1,0 +1,44 @@
+# 01 Requirement
+
+## Purpose
+One sentence in Test Manager that says what must be true in the business process. The test case, the automation and the results are all read against it.
+
+## Use when
+The person asks for a requirement, or a test case has no requirement yet.
+
+## Needs first
+None.
+
+## Inputs
+- The transaction and the business outcome, from the person or from `my-test-case.md`.
+- The Test Manager project name.
+
+## Do
+1. Write the requirement as an outcome, in this pattern: "A <document> can be <created / changed / refused> in <transaction> for <condition>, up to <the point where the test stops>."
+2. Check the sentence: it names a document, a transaction, a condition and an outcome. It contains no click instructions.
+3. Write one sentence of description: how a person sees in SAP that the requirement is met.
+4. Show both sentences to the person and wait for a yes.
+5. Confirm the sign-in (`uip login status`) and show the tenant.
+6. Create the requirement in the Test Manager project with the `uipath-test` skill (`uip tm requirements create`; check the options with `--help`).
+7. Write the sentence into the section "Requirement" of `my-test-case.md`.
+
+## Examples
+- Good: "A standard sales order can be created in VA01 for an existing customer up to the order overview."
+- Good: "A standard order without a sold-to party is refused in VA01."
+- Good, but needs a suite, not one test case: "A standard order is processed completely, from order to invoice."
+- Not a requirement: "Test VA01." "Open VA01, enter OR, press Enter."
+
+## Done when
+- The requirement exists in Test Manager and has a key.
+- A person can answer it with yes or no after looking at SAP.
+- `my-test-case.md` holds the same sentence.
+
+## Report back
+The key of the requirement, its name and its description.
+
+## Never
+- Do not create test cases, test sets or anything else in this skill.
+- Do not use the AI features of Test Manager that generate or evaluate requirements unless the person asks: they can use paid AI units of the tenant.
+
+## Next
+`02-test-case-steps.md`

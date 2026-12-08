@@ -1,0 +1,37 @@
+# My test case
+
+## Names
+- My name for object names (letters only, no spaces):
+- My Test Manager project:
+
+## Requirement
+(the sentence from Test Manager)
+
+## Test case name
+(transaction and scenario, for example VA01_CreateStandardOrder_ReachOverview)
+
+## Precondition
+(what the test needs, in business terms: who is logged on, on which screen,
+which master data exists)
+
+## Test data
+| Field label as SAP shows it | Value |
+|---|---|
+|  |  |
+
+## Steps
+| No. | Step | Expected result |
+|---|---|---|
+| 01 | Open the SAP interface and log on | SAP GUI shows the screen '...' |
+| 02 | Open transaction ... | SAP shows the screen '...' |
+| 03 | Enter ... on the screen '...' | The fields show the test data before ... is pressed |
+| 04 | Press ... | SAP shows the screen '...' |
+
+## Postcondition
+(the business state after the test, for example: no document was created by
+this test, it stops before Save)
+
+## More test data (only for data variations)
+| Row | (one column per field of the Test data table) | (expected values that differ per row) |
+|---|---|---|
+| 1 |  |  |

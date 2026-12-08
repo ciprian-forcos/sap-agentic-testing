@@ -1,0 +1,58 @@
+# 10 Negative test
+
+## Purpose
+A test whose expected outcome is that SAP refuses something, with the right message. It passes when SAP refuses.
+
+## Use when
+The person asks for a test of a refusal: a missing required field, an unknown value, a value that is not allowed.
+
+## Needs first
+`02-test-case-steps.md`, `07-verifications.md`, `09-proof-of-check.md`
+
+## Inputs
+- A negative test case in `my-test-case.md`, with its own requirement ("… is refused …"), test data with the wrong or missing value, steps, and the postcondition "Nothing was created by this test".
+- The exact SAP message, copied from one manual try: type, number if shown, text.
+
+## Do
+1. If the message is not in `my-test-case.md`, ask the person to produce the refusal once by hand and to copy the message. Do not guess the message.
+2. Create a second test case file. Reuse the components and elements of the positive test for the screens that are the same. Only the data differs.
+3. The last steps are always these two, in this order:
+   - SAP refuses: verify that the status bar message has type E.
+   - SAP says why: verify the message number if available, and the fixed part of the text.
+4. Also verify that SAP stayed on the same screen and that no document number was created.
+5. Put the expected type, number and text in arguments.
+6. Number and word the verifications as `07-verifications.md` says.
+7. Validate and build. Do not run. Report.
+8. After the first green run, prove it: run it once with the valid value. It must go red at the step "SAP refuses".
+
+## Example
+Requirement: "A standard order without a sold-to party is refused in VA01."
+
+| No. | Should … |
+|---|---|
+| 05 | enter the test data in the order header and read it back before Enter: Sold-To Party - (empty); Customer Reference - `<value>` |
+| 06 | stay on the order overview after Enter without a sold-to party |
+| 07 | refuse the standard order without a sold-to party: the status bar message has type E |
+| 08 | say that the sold-to party is missing: the status bar shows message 112, "Please enter sold-to party or ship-to party" |
+
+## Done when
+- The test is green when SAP refuses with the expected message.
+- The test is red when SAP accepts, or refuses with another message.
+- Nothing was saved in SAP.
+
+## Report back
+Each step with the title and message of its verification, the expected message, and what was reused from the positive test.
+
+## Never
+- Do not accept "any error" as a pass. Name the type and the message.
+- Do not check the text only: it depends on the logon language.
+- Do not change the positive test case.
+- Do not press Save.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/Then_SapRefuses.xaml.example`: the last steps of a negative test: same screen, message type E, message number and exact text.
+
+## Next
+`11-data-variations.md`

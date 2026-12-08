@@ -1,0 +1,56 @@
+# 08 Run and read the evidence
+
+## Purpose
+Run the test and report the result step by step, so that a person can review the evidence against the manual steps. This is the second review. The code is not the review object.
+
+## Use when
+The person asks for a run, for the result of a run, or for the result to be recorded in Test Manager.
+
+## Needs first
+`04-build-one-screen.md`, `07-verifications.md`
+
+## Inputs
+- The test case file and `my-test-case.md`.
+- SAP GUI in the start state of the precondition.
+
+## Do
+1. Confirm that SAP shows the start screen. If not, stop and ask.
+2. Show the run command and wait for a yes. Run the test with the `uipath-rpa` skill (`uip rpa run`; check the options with `--help`). Do not skip the build.
+3. Tell the person not to use the mouse or the keyboard during the run.
+4. List every verification in run order: number, title, passed or failed, message. The result of the run gives only the overall verdict. The verifications are in the log lines of the run, one line per verification with its message: read them there.
+5. Compare the list with the Steps table of `my-test-case.md`:
+   - every step has a verification with the same number;
+   - no verification without a step;
+   - the order is the same.
+6. Check the postcondition, if it can be read from SAP without changing anything.
+7. Report in the format below. Do not summarise away a failed or missing step.
+8. On request, record the result in Test Manager: a test set with the test case, an execution, and a result per step with the message of its verification.
+
+## Report back
+A table with one row per step:
+
+| No. | Step (from the test case) | Verification result | Message |
+|---|---|---|---|
+
+Then: overall result; steps without a verification; verifications without a step; whether the postcondition holds; the run time.
+
+## How to read a failed run
+- A verification failed with a message of SAP (type E or A, a business text): SAP refused. Report it. Do not change the test.
+- A verification failed although SAP shows what the step expects: the check is wrong. Repair the check.
+- The run stopped with "element not found", a timeout or "no session": the test or the environment is broken. Check that SAP is logged on and on the right screen first, then repair with `05-sap-elements.md`.
+- The same test passed before with the same data: check the data first (stock, a document already processed).
+
+## Done when
+- The person has one row per step with a result and a message.
+- Every gap between steps and verifications is named.
+
+## Never
+- Do not report "all passed" without the list.
+- Do not run a test that saves data unless the person agreed to this run.
+- Do not repair anything during this skill. Report first.
+
+## Example code
+- `examples/cli-commands.md`: the run command with an arguments file, and where the verification lines are in the output.
+
+## Next
+`09-proof-of-check.md`. After a green and proven run, read the requirement again: is the answer yes?

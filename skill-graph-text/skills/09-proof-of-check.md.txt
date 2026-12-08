@@ -1,0 +1,44 @@
+# 09 Proof of check
+
+## Purpose
+A run in which one verification is made to fail on purpose. It proves that the verification compares with SAP, that the test stops at the right step, and that the clean-up still runs. Its result is Failed, and that is correct.
+
+This is not a negative test. A negative test passes when SAP refuses (`10-negative-test.md`).
+
+## Use when
+A test case is green for the first time, a new kind of verification was added, or the clean-up was changed.
+
+## Needs first
+`08-run-and-read-evidence.md`
+
+## Do
+1. Pick one step whose verification compares a value or a screen title. Prefer a step in the middle of the test. For a test that saves, also do one proof after the save.
+2. Choose a wrong expected value for that step, for example another screen title or another quantity.
+3. Pass the wrong value as an input argument for this run only. Do not edit any file.
+4. Show the command and wait for a yes. Run the test.
+5. Read the result:
+   - the verifications before the step passed;
+   - the verification of the step failed, and its message names the expected value and the value SAP shows;
+   - the steps after it did not run (nothing was submitted after the failed check);
+   - the clean-up ran, and anything the test had created was removed.
+6. If the test stayed green, the verification compares nothing. Repair it with `07-verifications.md`, then run both ways again: green with the right value, red with the wrong one.
+
+## Done when
+- One run with the right values is green.
+- One run with one wrong expected value is red at exactly that step.
+- No file differs between the two runs.
+- After the red run, SAP holds nothing from the test.
+
+## Report back
+The step where the test stopped, the title and message of the failed verification, whether later steps ran, and what the clean-up did.
+
+## Never
+- Do not change the test data sent to SAP for this proof. Change only an expected value.
+- Do not leave the wrong value in a file or an argument default.
+- Do not record this run as the result of the requirement.
+
+## Example code
+- `examples/cli-commands.md`: a run with one wrong expected value as an input argument, no file changed.
+
+## Next
+`10-negative-test.md`, `12-create-and-clean-up.md`

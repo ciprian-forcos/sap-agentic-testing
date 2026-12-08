@@ -1,0 +1,79 @@
+<!--
+  ReadStatusBar.xaml.example
+  What it is: a shared workflow. It reads the SAP status bar with the SAP activity Read Status Bar
+  (message type, number and text), writes one log line, and stops the test on type E or A when in_FailOnError is True.
+  An empty status bar is a valid result: all three outputs are then empty.
+  Used by: skills 05 (status bar), 06 (shared workflows), 07 (status bar check), 10, 12.
+  Copy to: Framework\SAP\ReadStatusBar.xaml. Keep x:Class = Framework_SAP_ReadStatusBar.
+  Use in_FailOnError = False when the next step verifies the message itself (after Save, in a negative test).
+  Replace:
+    REPLACE_SESSION_WINDOW_SELECTOR the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH  the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace the whole uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml" for your session window screen.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_ReadStatusBar" this:Framework_SAP_ReadStatusBar.in_StepName="SAP step" this:Framework_SAP_ReadStatusBar.in_FailOnError="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_StepName" Type="InArgument(x:String)" />
+    <x:Property Name="in_FailOnError" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_MessageType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Read SAP status bar">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="f13c3ee6-9101-4988-ae61-fffb11dfce34" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPReadStatusbar MessageData="{x:Null}" MessageId="{x:Null}" DisplayName="Read status bar message" MessageNumber="[out_MessageNumber]" MessageText="[out_MessageText]" MessageType="[out_MessageType]" ScopeIdentifier="f13c3ee6-9101-4988-ae61-fffb11dfce34" Version="V5" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log status bar message" Level="Info" Message="[in_StepName &amp; &quot; - status bar: [&quot; &amp; If(out_MessageType, &quot;&quot;) &amp; &quot;] &quot; &amp; If(out_MessageNumber, &quot;&quot;) &amp; &quot; &quot; &amp; If(out_MessageText, &quot;&quot;)]" />
+    <If Condition="[in_FailOnError AndAlso (If(out_MessageType, &quot;&quot;) = &quot;E&quot; OrElse If(out_MessageType, &quot;&quot;) = &quot;A&quot;)]" DisplayName="If SAP reported an error">
+      <If.Then>
+        <Throw DisplayName="Stop with the SAP error message" Exception="[New BusinessRuleException(in_StepName &amp; &quot; failed: SAP status bar [&quot; &amp; out_MessageType &amp; &quot;] &quot; &amp; If(out_MessageNumber, &quot;&quot;) &amp; &quot; &quot; &amp; If(out_MessageText, &quot;&quot;))]" />
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

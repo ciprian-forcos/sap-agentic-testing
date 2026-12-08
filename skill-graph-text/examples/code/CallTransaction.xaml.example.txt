@@ -1,0 +1,84 @@
+<!--
+  CallTransaction.xaml.example
+  What it is: a shared workflow. It opens a transaction by its code with the SAP activity Call Transaction
+  (prefix /n: same session, leaves the current transaction without saving), then reads the status bar
+  and stops the test on a message of type E or A.
+  It does not verify the screen title. Call VerifyScreenTitle.xaml.example directly after it, as its own numbered step.
+  Used by: skills 04 (step 5), 06 (shared workflows), 12 (display and change transactions).
+  Copy to: Framework\SAP\CallTransaction.xaml. Keep x:Class = Framework_SAP_CallTransaction.
+  Needs: Framework\SAP\ReadStatusBar.xaml in the project.
+  Replace:
+    REPLACE_SESSION_WINDOW_SELECTOR the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH  the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace the whole uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml" for your session window screen.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_CallTransaction" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TransactionCode" Type="InArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Call SAP transaction">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="statusType" />
+      <Variable x:TypeArguments="x:String" Name="statusNumber" />
+      <Variable x:TypeArguments="x:String" Name="statusText" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="6e39fbe7-9500-49c8-8c24-ab7aaa888997" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPCallTransaction DisplayName="Start the transaction" Prefix="/n" ScopeIdentifier="6e39fbe7-9500-49c8-8c24-ab7aaa888997" Transaction="[in_TransactionCode]" Version="V5" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Check the status bar for errors" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">["Call transaction " &amp; in_TransactionCode]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">True</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[statusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[statusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[statusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

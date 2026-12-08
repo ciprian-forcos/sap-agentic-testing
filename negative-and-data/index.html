@@ -1,0 +1,1263 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Participant handbook for building an SAP test project with a coding agent, from a requirement in Test Manager to the results of the run">
+      
+      
+      
+      
+        <link rel="prev" href="../failed-check/">
+      
+      
+        <link rel="next" href="../suites/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>6 Negative Case and Data - SAP Agentic Testing with Coding Agents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#negative-case-and-data" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-header__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SAP Agentic Testing with Coding Agents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6 Negative Case and Data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../agenda/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agenda
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../setup/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Setup
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sap-tests-in-brief/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SAP Tests in Brief
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../requirement/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  1 Requirement
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../test-case/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  2 Test Case
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../build/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  3 Build
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../results/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  4 Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../failed-check/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  5 A Failed Check
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  6 Negative Case and Data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../suites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  7 Suites and the Queue
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../next-steps/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Next Steps
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-nav__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    SAP Agentic Testing with Coding Agents
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sap-tests-in-brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAP Tests in Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requirement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Requirement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Test Case
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../failed-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 A Failed Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Negative Case and Data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Negative Case and Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-negative-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⛔ The negative case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⛔ The negative case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-watch-an-order-without-a-sold-to-party" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👀 Step 1 · Watch: an order without a sold-to party
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-your-turn-write-your-negative-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 Step 2 · Your turn: write your negative case
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-build-it-stretch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧗 Step 3 · Build it (stretch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-variations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Data variations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📊 Data variations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-4-watch-one-test-several-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👀 Step 4 · Watch: one test, several rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-your-turn-stretch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧗 Step 5 · Your turn (stretch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Suites and the Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../next-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Next Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p class="eyebrow">Session 4 · Block 6 of 7 · Demo, hands-on and stretch</p>
+<h1 id="negative-case-and-data">⛔ Negative Case and Data<a class="headerlink" href="#negative-case-and-data" title="Permanent link">&para;</a></h1>
+<p class="promise">A test that passes when SAP refuses, and the same test with other data</p>
+
+<div class="need">
+<p>WHAT YOU NEED</p>
+<ul>
+<li>Your test case from <a href="../build/">Build</a>, green</li>
+<li><code>my-test-case.md</code> and <code>sap-testing-conventions.md</code> in the project folder</li>
+<li>One way to make your transaction refuse an input, with a clear SAP message</li>
+</ul>
+</div>
+<h2 id="the-negative-case">⛔ The negative case<a class="headerlink" href="#the-negative-case" title="Permanent link">&para;</a></h2>
+<p>A positive test proves that SAP accepts valid data. A negative test proves that SAP <strong>refuses</strong> wrong data, with the right message. It is green when SAP says no.</p>
+<p>It starts like every test: with a requirement and numbered steps.</p>
+<h3 id="step-1-watch-an-order-without-a-sold-to-party">👀 Step 1 · Watch: an order without a sold-to party<a class="headerlink" href="#step-1-watch-an-order-without-a-sold-to-party" title="Permanent link">&para;</a></h3>
+<p class="watch">Watch</p>
+
+<p>The trainer's requirement: <em>"A standard order without a sold-to party is refused in VA01."</em> His test case uses the same screens as the positive test, with one difference in the test data: the sold-to party is empty.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Should …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>open the SAP interface and log on, so that SAP GUI shows the screen 'SAP Easy Access'</td>
+</tr>
+<tr>
+<td>02</td>
+<td>open transaction VA01</td>
+</tr>
+<tr>
+<td>03</td>
+<td>enter the test data on the VA01 initial screen and read it back before Continue: Order Type - OR</td>
+</tr>
+<tr>
+<td>04</td>
+<td>open the order overview after Continue</td>
+</tr>
+<tr>
+<td>05</td>
+<td>enter the test data in the order header and read it back before Enter: Sold-To Party - (empty); Customer Reference</td>
+</tr>
+<tr>
+<td>06</td>
+<td>stay on the order overview after Enter without a sold-to party</td>
+</tr>
+<tr>
+<td>07</td>
+<td>refuse the standard order without a sold-to party: the status bar message has type E</td>
+</tr>
+<tr>
+<td>08</td>
+<td>say that the sold-to party is missing: the status bar shows message 112, "Please enter sold-to party or ship-to party"</td>
+</tr>
+</tbody>
+</table>
+<p>Note three things:</p>
+<ul>
+<li><strong>Steps 01 to 05 are reused</strong> from the positive test. Only the data differs.</li>
+<li><strong>The type is checked before the text.</strong> Type E does not depend on the logon language. The text does.</li>
+<li><strong>Nothing is saved</strong>, so there is nothing to clean up. The postcondition says so.</li>
+</ul>
+<h3 id="step-2-your-turn-write-your-negative-case">🚀 Step 2 · Your turn: write your negative case<a class="headerlink" href="#step-2-your-turn-write-your-negative-case" title="Permanent link">&para;</a></h3>
+<p class="yourturn">Your turn · on your SAP, by hand</p>
+
+<ol>
+<li>Make your transaction refuse an input <strong>once by hand</strong>: a required field left empty, an unknown value, a quantity of zero. Copy the status bar message exactly, with its type.</li>
+<li>In <code>my-test-case.md</code>, add a second test case below the first one, with the same sections: a requirement ("… is refused …"), a name, the test data with the wrong value, the steps, and the postcondition "Nothing was created by this test".</li>
+<li>The last two steps are always: <strong>SAP refuses</strong> (message type E), and <strong>SAP says why</strong> (the fixed part of the text).</li>
+</ol>
+<p class="marker">Post in the chat: <code>B6 done</code> or <code>B6 stuck: &lt;one line&gt;</code></p>
+
+<h3 id="step-3-build-it-stretch">🧗 Step 3 · Build it (stretch)<a class="headerlink" href="#step-3-build-it-stretch" title="Permanent link">&para;</a></h3>
+<p><span class="pill amber">Stretch</span></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Read my-test-case.md and sap-testing-conventions.md in this folder.
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Create a second test case for the negative test case in my-test-case.md.
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Reuse the screens and the steps of the existing test case where they are the
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>same. Use the wrong value from its Test data table.
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>After the submit, read the SAP status bar. Add one verification that the
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>message type is E, and one that the text contains the expected text from the
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>steps. One verification per step, with the same number as the step, and with
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>the title and the message as the conventions say.
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Do not change the existing test case. Do not press Save. Validate and build.
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>Do not run it. Report back: each step, and the title and the message of its
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>verification.
+</code></pre></div>
+<p>Run it: it is <strong>green</strong>, because SAP refused. Then prove it as in <a href="../failed-check/">A Failed Check</a>: run it once with the valid value. It must go <strong>red</strong> at the step "SAP refuses".</p>
+<h2 id="data-variations">📊 Data variations<a class="headerlink" href="#data-variations" title="Permanent link">&para;</a></h2>
+<p>The same steps often have to hold for several sets of data: another customer, another material, another order type. You do not write a new test case for each one.</p>
+<div class="circles">
+<div class="circle-item">
+<p><span class="num">1</span></p>
+<div class="ci-body">
+<p><strong>The test data is already in arguments.</strong> The steps do not contain values.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">2</span></p>
+<div class="ci-body">
+<p><strong>A data table has one row per variation</strong>, with one column per field.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">3</span></p>
+<div class="ci-body">
+<p><strong>Each row also holds its expected result.</strong> What SAP should show for this row is data too.</p>
+</div>
+</div>
+</div>
+<h3 id="step-4-watch-one-test-several-rows">👀 Step 4 · Watch: one test, several rows<a class="headerlink" href="#step-4-watch-one-test-several-rows" title="Permanent link">&para;</a></h3>
+<p class="watch">Watch</p>
+
+<p>The trainer shows the VA01 test with a data table: each row is one order with its own customer, material and quantity, and its own expected values. The test runs once per row. The result shows one line per row, each with its own list of numbered checks.</p>
+<p>A row that creates a document also cleans it up. A row with wrong data belongs to the negative test, not to this table: it has other steps at the end.</p>
+<h3 id="step-5-your-turn-stretch">🧗 Step 5 · Your turn (stretch)<a class="headerlink" href="#step-5-your-turn-stretch" title="Permanent link">&para;</a></h3>
+<p><span class="pill amber">Stretch</span></p>
+<p>Add a table "More test data" to <code>my-test-case.md</code>, with one row per variation and one column per field of your Test data table. Then:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Read my-test-case.md and sap-testing-conventions.md in this folder.
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Make my first test case data-driven. Use the table "More test data" in
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>my-test-case.md: one row per variation, one column per argument. The
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>expected values of the verifications come from the same row.
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Change only what is needed for this. Keep the steps and the verifications as
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>they are. Do not create a new test case. Validate and build.
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Do not run it. Report back: the test data file you created, its rows, and
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>what you changed in the test case.
+</code></pre></div>
+<p>Run it, and check that you get one result per row.</p>
+<details class="success">
+<summary>If you are stuck, take the checkpoint</summary>
+<p><strong>What the finished result looks like:</strong> <code>my-test-case.md</code> holds a second test case, for the refusal, with its own requirement, steps and postcondition. If you built it: a second test file that reuses the first screens, ends with the two checks "type E" and "the expected text", is green with the wrong value and red with a valid one.</p>
+<p><strong>To continue now:</strong> follow <a href="../suites/">Suites and the Queue</a> on the trainer's screen.</p>
+</details>
+<div class="admonition success">
+<p class="admonition-title">Negative case and data done</p>
+<p>Your requirement is now checked from both sides: SAP accepts what is valid, and refuses what is not.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../failed-check/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 5 A Failed Check">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                5 A Failed Check
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../suites/" class="md-footer__link md-footer__link--next" aria-label="Next: 7 Suites and the Queue">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                7 Suites and the Queue
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

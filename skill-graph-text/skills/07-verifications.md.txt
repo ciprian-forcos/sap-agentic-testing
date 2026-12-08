@@ -1,0 +1,67 @@
+# 07 Verifications as mini tests
+
+## Purpose
+Every verification is a small test of its own. Its title says what should happen. Its message says what happened. A person who reads only the list of verifications understands what the test did, without the code.
+
+## Use when
+Any step is built, and when the evidence of a run has a gap.
+
+## Needs first
+`02-test-case-steps.md`
+
+## Where verifications go
+1. After the start state is reached (step 01).
+2. After each new screen opens: verify its title.
+3. After a screen is filled and before the submit: verify the values read back.
+4. After each submit: verify the result (the next screen, a field value, the status bar).
+
+One verification per step of the test case, with the same number.
+
+## Do
+1. Use the verification activity of the UiPath testing package that compares an expression (Verify Expression). It works in every project type.
+2. Title: `<NN> Should <what the step does>, so that <what SAP shows or why>`.
+3. Message on pass: what was done, what SAP shows, and the expected value in brackets.
+4. Message on fail: what did not happen, the expected value, what SAP shows instead, and "The test stops here."
+5. The activity has one message for both outcomes. Write the message as an `If` expression on the same condition as the verification. Copy the condition; a message with another condition can say "opened" in a failed step.
+6. Read back, do not echo: after typing, read the value from the SAP field and compare that with the test data. Never compare an argument with itself.
+7. After a screen is filled, use one summary verification that lists every field: `Field label - value read back; Field label - value read back`.
+8. Expected values come from the arguments of the test case. Do not type them a second time inside the verification.
+9. Status bar: check the message type first (S, E, W, I, A), then the message number if available, then the fixed part of the text. No message after a save is a failure.
+10. Take a screenshot on pass and on fail.
+11. A failed verification stops the test (do not continue on failure). The clean-up still runs.
+
+## Examples
+Title:
+`04 Should open the order overview after Continue on the VA01 initial screen, so that SAP shows the screen 'Create Standard Order: Overview'`
+
+Message on pass:
+`Pressed Continue on the VA01 initial screen and opened the order overview: SAP shows the screen 'Create Standard Order: Overview' (expected screen 'Create Standard Order: Overview').`
+
+Message on fail:
+`Did not open the order overview after Continue on the VA01 initial screen: expected the screen 'Create Standard Order: Overview', but SAP shows the screen '<actual>'. The test stops here.`
+
+Summary verification before a submit:
+`05 Should enter the test data in the header of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter: Sold-To Party - <value>; Customer Reference - <value>`
+`Entered test data in the order header: Sold-To Party - <value read back>; Customer Reference - <value read back>. Every value read back from SAP equals the test data, so the test presses Enter.`
+
+## Done when
+- Every step of the test case has one verification with its number.
+- Every title starts with the number and "Should".
+- Every message contains the value SAP shows and the expected value.
+- Titles and messages are long enough to be understood alone. Long is fine.
+
+## Never
+- Do not write a title like "Verify title" or "Check 3".
+- Do not verify only that an activity ran without error.
+- Do not check a text alone when a message type or a field value is available.
+- Do not weaken, remove or skip a verification to make a run green.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/VerifyFieldValue.xaml.example`: one Verify Expression as a mini test: title, message with expected and actual value, screenshot on pass and fail, stop on failure.
+- `examples/code/Component_FillScreenReadBack.xaml.example`: the summary verification that lists every value read back.
+- `examples/code/VerifyStatusBarType.xaml.example`: status bar, message type first.
+
+## Next
+`04-build-one-screen.md`, `08-run-and-read-evidence.md`, `09-proof-of-check.md`

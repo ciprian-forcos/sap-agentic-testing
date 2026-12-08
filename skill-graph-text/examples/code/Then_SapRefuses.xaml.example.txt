@@ -1,0 +1,111 @@
+<!--
+  Then_SapRefuses.xaml.example
+  What it is: the "Then" block of a negative test. The test enters incomplete or wrong data on purpose, presses
+  Enter or Save, and passes when SAP refuses it in the expected way:
+    NN    SAP stays on the same screen (screen title).
+    NN+1  The status bar shows the expected message type (E for an error). Type first: it says whether SAP refused.
+    NN+2  The status bar shows the expected message number and the exact text.
+  All three stop the test on failure (ContinueOnFailure = False). A negative test that SAP accepts must fail.
+  If SAP saved a document anyway, the Save component has already recorded the number, and the Finally block of the
+  test case deletes it.
+  Standard example, VA01 initial screen without a sold-to party, after Enter:
+    in_ExpectedTitle = "Create Standard Order: Overview", in_ExpectedMessageType = "E",
+    in_ExpectedMessageNumber = "112", in_ExpectedMessageText = "Please enter sold-to party or ship-to party".
+  Take the exact message from SAP on your system once (read the status bar after a manual try, or from a run log),
+  then keep it as test data. The text depends on the logon language.
+  Used by: skill 10 (negative test), skill 07 (status bar: type first, then number and text).
+  Copy to: Framework\SAP\Then_SapRefuses.xaml. Keep x:Class = Framework_SAP_Then_SapRefuses.
+  Needs: Framework\SAP\VerifyScreenTitle.xaml, Framework\SAP\VerifyStatusBarType.xaml. No selectors of its own.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_Then_SapRefuses" this:Framework_SAP_Then_SapRefuses.in_FirstVerificationNumber="5" this:Framework_SAP_Then_SapRefuses.in_ExpectedMessageType="E" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_FirstVerificationNumber" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_ActionText" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedMessageType" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedMessageNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedMessageText" Type="InArgument(x:String)" />
+    <x:Property Name="out_MessageType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Then SAP refuses: same screen, expected message type, number and exact text">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="actualTitle" />
+      <Variable x:TypeArguments="x:String" Name="statusShown" />
+      <Variable x:TypeArguments="x:Boolean" Name="messageAsExpected" />
+    </Sequence.Variables>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Verify that SAP stays on the same screen" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">[in_FirstVerificationNumber.ToString("00") &amp; " Should stay on '" &amp; in_ExpectedTitle &amp; "' after " &amp; in_ActionText &amp; ", so that SAP does not accept the incomplete data"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">[in_ExpectedTitle]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">[&quot;Stayed on the same screen after &quot; &amp; in_ActionText]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">[&quot;Did not stay on the same screen after &quot; &amp; in_ActionText]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Verify the message type in the status bar" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyStatusBarType.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">[(in_FirstVerificationNumber + 1).ToString("00") &amp; " Should show a message of type " &amp; in_ExpectedMessageType &amp; " in the SAP status bar after " &amp; in_ActionText &amp; ", so that the test proves SAP refused the data"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedType">[in_ExpectedMessageType]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">[&quot;Refused the data after &quot; &amp; in_ActionText]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">[&quot;Did not refuse the data after &quot; &amp; in_ActionText]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[out_MessageType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[out_MessageNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[out_MessageText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Put the status bar message SAP shows into one text">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[statusShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["[" &amp; If(out_MessageType, "") &amp; "] " &amp; If(out_MessageNumber, "") &amp; " '" &amp; If(out_MessageText, "") &amp; "'"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Decide whether number and text are the expected ones">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[messageAsExpected]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[If(out_MessageNumber, "") = in_ExpectedMessageNumber AndAlso If(out_MessageText, "").Trim() = in_ExpectedMessageText]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[(in_FirstVerificationNumber + 2).ToString(&quot;00&quot;) &amp; &quot; Should show message &quot; &amp; in_ExpectedMessageNumber &amp; &quot; '&quot; &amp; in_ExpectedMessageText &amp; &quot;' in the SAP status bar after &quot; &amp; in_ActionText &amp; &quot;, so that the test proves SAP refused the data for the expected reason&quot;]" ContinueOnFailure="False" DisplayName="Verify the message number and the exact text in the status bar (stops the test if they differ)" Expression="[messageAsExpected]" KeepScreenshots="True" OutputMessageFormat="[If(messageAsExpected, &quot;Showed the expected refusal after &quot; &amp; in_ActionText &amp; &quot;: status bar &quot; &amp; statusShown &amp; &quot; (expected &quot; &amp; in_ExpectedMessageNumber &amp; &quot; '&quot; &amp; in_ExpectedMessageText &amp; &quot;').&quot;, &quot;Did not show the expected refusal after &quot; &amp; in_ActionText &amp; &quot;: expected &quot; &amp; in_ExpectedMessageNumber &amp; &quot; '&quot; &amp; in_ExpectedMessageText &amp; &quot;', but the status bar shows &quot; &amp; statusShown &amp; &quot;. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

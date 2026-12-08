@@ -1,0 +1,1526 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Participant handbook for building an SAP test project with a coding agent, from a requirement in Test Manager to the results of the run">
+      
+      
+      
+      
+        <link rel="prev" href="../test-case/">
+      
+      
+        <link rel="next" href="../results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>3 Build - SAP Agentic Testing with Coding Agents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#build" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-header__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SAP Agentic Testing with Coding Agents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3 Build
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../agenda/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agenda
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../setup/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Setup
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sap-tests-in-brief/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SAP Tests in Brief
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../requirement/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  1 Requirement
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../test-case/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  2 Test Case
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  3 Build
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../results/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  4 Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../failed-check/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  5 A Failed Check
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../negative-and-data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  6 Negative Case and Data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../suites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  7 Suites and the Queue
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../next-steps/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Next Steps
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-nav__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    SAP Agentic Testing with Coding Agents
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sap-tests-in-brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAP Tests in Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requirement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Requirement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Test Case
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Build
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-round-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 How a round works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#every-check-is-a-mini-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔎 Every check is a mini test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-1-the-rules-and-the-start-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Round 1 · The rules and the start state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rounds-2-to-4-one-screen-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Rounds 2 to 4 · One screen per round
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-5-the-last-screen-before-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Round 5 · The last screen before Save
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rounds-6-to-8-save-display-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Rounds 6 to 8 · Save, display, delete
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trainers-test-in-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📜 The trainer's test in full
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-it-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ If it fails
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../failed-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 A Failed Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../negative-and-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Negative Case and Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Suites and the Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../next-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Next Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p class="eyebrow">Sessions 3 and 4 · Block 3 of 7 · Build</p>
+<h1 id="build">▶️ Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h1>
+<p class="promise">The agent builds the automation one screen at a time, with one check for every numbered step</p>
+
+<div class="need">
+<p>WHAT YOU NEED</p>
+<ul>
+<li><code>my-test-case.md</code> in your project folder, reviewed (<a href="../test-case/">Test Case</a>)</li>
+<li>Your <code>&lt;YourName&gt;SapTests</code> project (<a href="../setup/">Setup</a>, item 10)</li>
+<li>SAP GUI logged on to your test system, on the start screen from your precondition</li>
+<li>Your coding agent started <strong>in the project folder</strong>, or the Autopilot panel open in Studio</li>
+<li><code>sap-testing-conventions.md</code> in the project folder (round 1)</li>
+</ul>
+</div>
+<h2 id="how-a-round-works">💡 How a round works<a class="headerlink" href="#how-a-round-works" title="Permanent link">&para;</a></h2>
+<p>Every round is <strong>one screen</strong> of the transaction. The trainer shows the round on his VA01 test. Then you give the same prompt for the matching steps of your own test case.</p>
+<div class="circles cols-4">
+<div class="circle-item">
+<p><span class="num">1</span></p>
+<div class="ci-body">
+<p><strong>Watch</strong> the trainer's round.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">2</span></p>
+<div class="ci-body">
+<p><strong>Prompt</strong> for the next steps of your test case.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">3</span></p>
+<div class="ci-body">
+<p><strong>Run</strong> what exists so far. Hands off the mouse.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">4</span></p>
+<div class="ci-body">
+<p><strong>Read</strong> the checks against your steps. Post your marker.</p>
+</div>
+</div>
+</div>
+<h2 id="every-check-is-a-mini-test">🔎 Every check is a mini test<a class="headerlink" href="#every-check-is-a-mini-test" title="Permanent link">&para;</a></h2>
+<p>The agent adds a <strong>verification</strong> for every step. Each one is a small test of its own, with a verdict and a screenshot.</p>
+<ul>
+<li><strong>The title says what should happen</strong>, with the number of the step: <em>"04 Should open the order overview after Continue on the VA01 initial screen, so that SAP shows the screen 'Create Standard Order: Overview'"</em>.</li>
+<li><strong>The message says what happened</strong>, with the expected and the actual value: <em>"Pressed Continue on the VA01 initial screen and opened the order overview: SAP shows the screen 'Create Standard Order: Overview' (expected screen 'Create Standard Order: Overview')."</em></li>
+<li><strong>On failure it says what SAP shows instead:</strong> <em>"Did not open the order overview: expected the screen '…', but SAP shows the screen '…'. The test stops here."</em></li>
+<li><strong>After a screen is filled, the values are read back from SAP</strong>, and one check lists them all: <em>"Entered test data in the order header: Sold-To Party - (value); Customer Reference - (value). Every value read back from SAP equals the test data, so the test presses Enter."</em></li>
+<li><strong>A long title is fine.</strong> A person who reads only the list of checks must understand what the test did.</li>
+</ul>
+<p>The check is placed <strong>after each new screen</strong>, <strong>after a screen is filled and before the submit</strong>, and <strong>after the submit</strong>. A failed check stops the test before the next submit.</p>
+<h2 id="round-1-the-rules-and-the-start-state">🧱 Round 1 · The rules and the start state<a class="headerlink" href="#round-1-the-rules-and-the-start-state" title="Permanent link">&para;</a></h2>
+<p class="watch">Watch</p>
+
+<p>The trainer shows the start of his test: SAP is open and logged on, and check <strong>01</strong> confirms the screen 'SAP Easy Access'. In his project a set-up step starts SAP and logs on with a credential that is stored in Orchestrator. That belongs to the environment, not to the test case.</p>
+<p class="yourturn">Your turn · in your project folder</p>
+
+<ol>
+<li>Create <strong><code>sap-testing-conventions.md</code></strong> in your project folder, and copy the conventions from <a href="../resources/#conventions-file">Resources</a> into it. Every prompt from now on reads this file.</li>
+<li>Log on to SAP <strong>by hand</strong> and go to the start screen from your precondition.</li>
+<li>Run <code>uip login status --output json</code>. Sign in again if it does not show <code>Logged in</code>.</li>
+<li>Start your agent in the project folder and paste the prompt below as it is.</li>
+</ol>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">With your coding agent</label><label for="__tabbed_1_2">With Autopilot in Studio</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Paste the prompt. Answer the agent's questions (see the table below). Read each command before you approve it.</p>
+</div>
+<div class="tabbed-block">
+<p>Open the <strong>Autopilot</strong> panel. Attach <code>my-test-case.md</code> and <code>sap-testing-conventions.md</code>, then paste the prompt. Review what Autopilot proposes before you accept it. Autopilot depends on your Studio version and your organisation's settings.</p>
+</div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Read my-test-case.md and sap-testing-conventions.md in this folder.
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>In this Studio test automation project, create one test case with the name
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>from "Test case name" in my-test-case.md. Build only step 01 for now.
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>SAP GUI is already open and logged on, on the start screen of the
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>precondition. Do not log on, and do not ask me for a password.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>For step 01, add one verification that the SAP window shows the screen named
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>in the expected result of step 01. Write its title and its message as the
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>conventions say, with the step number 01.
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>Put the expected screen title in an argument of the test case. Capture the
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>SAP window from my open SAP GUI session. Do not write selectors by hand.
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>Inspect the project before you change it, use the packages it already has,
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>then validate and build it.
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>Do not run the test. Report back: the file name, and the title and the
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>message of the verification you added.
+</code></pre></div>
+<p>Then run the test case in Studio (for example with <strong>Run File</strong>, labels can differ between Studio versions). Check 01 is green.</p>
+<p class="marker">Post in the chat: <code>R1 done</code> or <code>R1 stuck: &lt;one line&gt;</code></p>
+
+<div class="admonition info">
+<p class="admonition-title">Questions from the agent are not errors</p>
+<p>The agent stops and asks when it needs a decision. Look for the question before you report a problem.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>If the agent asks…</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a new project?</td>
+<td>No. Use the project in this folder.</td>
+</tr>
+<tr>
+<td>Windows or cross-platform?</td>
+<td>Keep what the project already has.</td>
+</tr>
+<tr>
+<td>Install or upgrade packages?</td>
+<td>Keep the versions in the project. Install a missing package at its latest stable version.</td>
+</tr>
+<tr>
+<td>May it use the mouse and keyboard to capture SAP screens?</td>
+<td>Yes. Keep SAP GUI on the screen it needs, then do not touch the mouse until it says it is finished.</td>
+</tr>
+<tr>
+<td>Build the next steps too?</td>
+<td>No. One round at a time.</td>
+</tr>
+<tr>
+<td>Run the test now?</td>
+<td>Not yet. I run it myself.</td>
+</tr>
+<tr>
+<td>It cannot see SAP GUI</td>
+<td>Check that SAP GUI is open and logged on, and that scripting is on (<a href="../setup/">Setup</a>, item 3). Then tell it to try again.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rounds-2-to-4-one-screen-per-round">🧱 Rounds 2 to 4 · One screen per round<a class="headerlink" href="#rounds-2-to-4-one-screen-per-round" title="Permanent link">&para;</a></h2>
+<p class="watch">Watch</p>
+
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>The trainer's VA01 test</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Open transaction VA01 with its transaction code</td>
+<td>02: SAP shows 'Create Sales Documents'</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enter order type OR on the initial screen, read it back, press Continue</td>
+<td>03: the value read back equals OR. 04: SAP shows 'Create Standard Order: Overview'</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Enter the sold-to party and the customer reference in the header, read them back, press Enter</td>
+<td>05: both values read back equal the test data. 06: SAP stays on the overview</td>
+</tr>
+</tbody>
+</table>
+<p class="yourturn">Your turn · on your SAP</p>
+
+<p>For each round, bring SAP to the screen the round starts from, and give the same prompt with the step numbers of <strong>your</strong> next screen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Read my-test-case.md and sap-testing-conventions.md in this folder.
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Continue the test case you are building. Add only steps &lt;NN&gt; to &lt;NN&gt; of
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>my-test-case.md: one SAP screen.
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Start a transaction with its transaction code, not with menu clicks. Take
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>the values from the Test data table and put each one in an argument of the
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>test case. After the screen is filled and before the submit, read every
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>value back from SAP and add one verification that lists each field with the
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>value read back. After the submit, add one verification of the expected
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>result of that step.
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>One verification per step, with the same number as the step, and with the
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>title and the message as the conventions say. A failed verification stops
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>the test. Take a screenshot on pass and on fail.
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>Capture the screen from my open SAP GUI session. Do not write selectors by
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>hand. Do not change the steps that already work. Do not press Save. Validate
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>and build.
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>Do not run the test. Report back: each step you added, and the title and the
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>message of its verification.
+</code></pre></div>
+<p>After each round, go back to the start screen in SAP and run the test in Studio. Read the list of checks: one per step so far, all green.</p>
+<p class="marker">Post in the chat: <code>R2 done</code>, <code>R3 done</code>, <code>R4 done</code>, or <code>R3 stuck: &lt;one line&gt;</code></p>
+
+<p><strong>A step has no check, or the title does not say what should happen?</strong> Fix it with one short follow-up prompt, then run again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>In the test case you are building, step 05 has no verification before the
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>submit. Add it as the conventions say: read the values back from SAP and
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>list them. Change nothing else. Validate and build. Do not run it. Report
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>back what you changed.
+</code></pre></div>
+<details class="success">
+<summary>If you are stuck, take the checkpoint</summary>
+<p><strong>What the finished result looks like after round 4:</strong> one test case file in your project, named as in <code>my-test-case.md</code>. It opens your transaction with its code, fills one or two screens from arguments, and has one verification per step, numbered like your steps. Each "screen filled" verification lists the fields with the values read back from SAP. A run shows the checks in order, all green, each with a screenshot. Nothing was saved in SAP.</p>
+<p><strong>To continue now:</strong> finish the rounds after the session with the same prompt. They need nothing from the trainer.</p>
+</details>
+<h2 id="round-5-the-last-screen-before-save">🧱 Round 5 · The last screen before Save<a class="headerlink" href="#round-5-the-last-screen-before-save" title="Permanent link">&para;</a></h2>
+<p class="watch">Watch</p>
+
+<p>The trainer adds the item: material and quantity in the first line, read back, Enter. Checks <strong>07</strong> to <strong>10</strong> confirm the values, the screen, the line that SAP completed from the material (unit, description, net value), and that the status bar shows no error.</p>
+<p class="yourturn">Your turn · on your SAP</p>
+
+<p>Use the prompt of rounds 2 to 4 for the last screen of your test case. Add one more step to <code>my-test-case.md</code> first if it is missing: <em>"The status bar shows no message of type E or A"</em>.</p>
+<p class="marker">Post in the chat: <code>R5 done</code> or <code>R5 stuck: &lt;one line&gt;</code></p>
+
+<div class="admonition warning">
+<p class="admonition-title">Stop before Save</p>
+<p>Your test stops here, unless the owner of your SAP test system agreed that your test may save. A test that saves must also clean up, as rounds 6 to 8 show.</p>
+</div>
+<h2 id="rounds-6-to-8-save-display-delete">🧱 Rounds 6 to 8 · Save, display, delete<a class="headerlink" href="#rounds-6-to-8-save-display-delete" title="Permanent link">&para;</a></h2>
+<p class="watch">Watch</p>
+
+<p><span class="pill navy">Demo</span> <span class="pill amber">Stretch</span></p>
+<p>The trainer's second test goes on after the item. It creates a real order, proves it, and removes it.</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>The trainer's VA01 test</th>
+<th>Checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Press Save, close the credit check pop-up with Continue</td>
+<td>11: the pop-up shows SAP's credit check messages. 12: the status bar confirms the saved order with a new order number. 13: the order is recorded in the queue of created documents</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Open VA03 with that order number</td>
+<td>14 to 17: the order opens, and VA03 shows the sold-to party, the customer reference, the material and the quantity that were entered</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Clean-up: open the order in VA02, delete it, look for it in VA03</td>
+<td>C01 to C08: only the order this test created is opened, SAP confirms the deletion, and VA03 no longer finds the order. C09: the queue entry is closed</td>
+</tr>
+</tbody>
+</table>
+<p>Three things to take from it:</p>
+<ul>
+<li><strong>The order number is kept and passed on.</strong> The test never searches for "the last order".</li>
+<li><strong>The clean-up always runs</strong>, also when a check fails in the middle. It deletes only what this test created.</li>
+<li><strong>The clean-up is verified too.</strong> "Deleted" is proven by looking for the order again.</li>
+</ul>
+<p>If your test may save, build these rounds with the same prompt, one round at a time, and replace "Do not press Save" with the step numbers that save and clean up.</p>
+<h2 id="the-trainers-test-in-full">📜 The trainer's test in full<a class="headerlink" href="#the-trainers-test-in-full" title="Permanent link">&para;</a></h2>
+<p>The titles of the verifications of the test that saves and cleans up. <code>&lt;n&gt;</code> is the order number of the run.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Should …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>open the SAP interface and log on, so that SAP GUI shows the screen 'SAP Easy Access'</td>
+</tr>
+<tr>
+<td>02</td>
+<td>open transaction VA01, so that SAP shows the VA01 initial screen 'Create Sales Documents'</td>
+</tr>
+<tr>
+<td>03</td>
+<td>enter the test data on the VA01 initial screen and read the same values back from SAP before pressing Continue: Order Type - OR</td>
+</tr>
+<tr>
+<td>04</td>
+<td>open the order overview after Continue on the VA01 initial screen, so that SAP shows the screen 'Create Standard Order: Overview'</td>
+</tr>
+<tr>
+<td>05</td>
+<td>enter the test data in the header of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter: Sold-To Party; Customer Reference</td>
+</tr>
+<tr>
+<td>06</td>
+<td>stay on the order overview after Enter in the order header, so that the item can be entered</td>
+</tr>
+<tr>
+<td>07</td>
+<td>enter the test data in item 10 of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter, so that SAP prices the item the test asked for: Material; Order Quantity</td>
+</tr>
+<tr>
+<td>08</td>
+<td>stay on the order overview after Enter on the item, so that SAP shows the priced item</td>
+</tr>
+<tr>
+<td>09</td>
+<td>determine item 10 from the material after Enter, so that the order line shows the material, the quantity, the unit, the item description and a net value</td>
+</tr>
+<tr>
+<td>10</td>
+<td>show no error in the SAP status bar after Enter in the header and on the item, so that the order can be saved (no message of type E or A)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>show the pop-up 'SAP Credit Management: Messages from Credit Check' after Save, so that the test can close it with Continue and SAP finishes saving the order</td>
+</tr>
+<tr>
+<td>12</td>
+<td>save the standard order, so that SAP confirms it in the status bar with a new order number</td>
+</tr>
+<tr>
+<td>13</td>
+<td>record the saved order in the queue of created documents, so that it can be verified and reversed later</td>
+</tr>
+<tr>
+<td>14</td>
+<td>open transaction VA03, so that SAP shows the screen 'Display Sales Documents' to look up order <code>&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>enter order <code>&lt;n&gt;</code> in the Order field and read the same value back from SAP before pressing Enter, so that SAP opens the order this test created</td>
+</tr>
+<tr>
+<td>16</td>
+<td>display order <code>&lt;n&gt;</code> after Enter, so that SAP shows the screen 'Display Standard Order <code>&lt;n&gt;</code>: Overview'</td>
+</tr>
+<tr>
+<td>17</td>
+<td>display the data that was saved in order <code>&lt;n&gt;</code>, so that VA03 shows the sold-to party, the customer reference, the material and the order quantity</td>
+</tr>
+<tr>
+<td>C01</td>
+<td>open 'Change Sales Documents' for order <code>&lt;n&gt;</code>, so that the test can open the order it created for deletion</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>enter order <code>&lt;n&gt;</code> in the Order field and read the same value back from SAP before pressing Enter, so that only the order this test created is opened for deletion</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>open 'Change Standard Order <code>&lt;n&gt;</code>: Overview', so that the delete function acts on the order this test created</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>ask 'Do you really want to delete' for order <code>&lt;n&gt;</code>, so that the test confirms the deletion of its own order only</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>delete order <code>&lt;n&gt;</code>, so that SAP confirms '<code>&lt;n&gt;</code> deleted' in the status bar</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>open 'Display Sales Documents', so that the test can check that order <code>&lt;n&gt;</code> no longer exists</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>enter order <code>&lt;n&gt;</code> in the Order field and read the same value back from SAP before pressing Enter</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>not find order <code>&lt;n&gt;</code> in VA03 after the delete, so that the test leaves no order behind</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>close the queue entry of order <code>&lt;n&gt;</code>, because the order is deleted</td>
+</tr>
+</tbody>
+</table>
+<h2 id="if-it-fails">🛠️ If it fails<a class="headerlink" href="#if-it-fails" title="Permanent link">&para;</a></h2>
+<div class="fix-grid">
+<div class="fix">
+<p><span class="f-title">The agent cannot attach to SAP GUI</span></p>
+<p><span class="lbl">Cause</span> SAP GUI scripting is off, or SAP is not logged on.</p>
+<p><span class="lbl">Fix</span> [Setup](setup.md), item 3. Log on, go to the screen the round needs, tell the agent to try again.</p>
+</div>
+<div class="fix">
+<p><span class="f-title">Studio cannot open the project</span></p>
+<p><span class="lbl">Cause</span> The agent changed package versions to ones your Studio does not support.</p>
+<p><span class="lbl">Fix</span> Tell the agent your Studio version (**Help** &gt; **About**) and ask it to go back to the versions the project had.</p>
+</div>
+<div class="fix">
+<p><span class="f-title">"Not logged in" or 401</span></p>
+<p><span class="lbl">Cause</span> Your CLI sign-in expired.</p>
+<p><span class="lbl">Fix</span> `uip login`, then tell the agent to continue.</p>
+</div>
+<div class="fix">
+<p><span class="f-title">The agent built the whole test at once</span></p>
+<p><span class="lbl">Cause</span> The prompt did not name the step numbers.</p>
+<p><span class="lbl">Fix</span> Keep it, but review it round by round: run it, and read each check against its step before you go on.</p>
+</div>
+<div class="fix">
+<p><span class="f-title">"Element not found" on a field</span></p>
+<p><span class="lbl">Cause</span> The screen differs from the one captured (another layout, a pop-up).</p>
+<p><span class="lbl">Fix</span> Copy the error from Studio's Output panel and paste it to the agent: "The run failed with this error. Find the cause, show me the fix, then apply it."</p>
+</div>
+<div class="fix">
+<p><span class="f-title">A pop-up appears that is not in your steps</span></p>
+<p><span class="lbl">Cause</span> Your transaction asks a question (a warning, a print dialog).</p>
+<p><span class="lbl">Fix</span> Add it to `my-test-case.md` as a step with its expected result, then ask the agent to build that step.</p>
+</div>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Build done</p>
+<p>Your manual steps are now an automated test. Every step has a check with the same number.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../test-case/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2 Test Case">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2 Test Case
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../results/" class="md-footer__link md-footer__link--next" aria-label="Next: 4 Results">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                4 Results
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

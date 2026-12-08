@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <title>How every round runs: watch one step, give the prompt for one screen, the agent builds it with a check per step, you run it, you read the checks against your steps, you post your marker</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16213e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="210" fill="#ffffff"/>
+  <g>
+    <rect x="10" y="40" width="140" height="110" rx="12" fill="#faf8f6" stroke="#16213e" stroke-width="2"/>
+    <rect x="10" y="40" width="140" height="8" rx="4" fill="#16213e"/>
+    <text x="80" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">1 · Watch</text>
+    <text x="80" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">one step of the</text>
+    <text x="80" y="124" text-anchor="middle" font-size="12" fill="#4a4a4a">trainer's VA01 test</text>
+  </g>
+  <g>
+    <rect x="168" y="40" width="140" height="110" rx="12" fill="#faf8f6" stroke="#FA4616" stroke-width="2"/>
+    <rect x="168" y="40" width="140" height="8" rx="4" fill="#FA4616"/>
+    <text x="238" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">2 · Prompt</text>
+    <text x="238" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">one screen of</text>
+    <text x="238" y="124" text-anchor="middle" font-size="12" fill="#4a4a4a">your transaction</text>
+  </g>
+  <g>
+    <rect x="326" y="40" width="140" height="110" rx="12" fill="#faf8f6" stroke="#1E6482" stroke-width="2"/>
+    <rect x="326" y="40" width="140" height="8" rx="4" fill="#1E6482"/>
+    <text x="396" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">3 · Agent builds</text>
+    <text x="396" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">one screen, one check</text>
+    <text x="396" y="124" text-anchor="middle" font-size="12" fill="#4a4a4a">per numbered step</text>
+  </g>
+  <g>
+    <rect x="484" y="40" width="140" height="110" rx="12" fill="#faf8f6" stroke="#E8A33D" stroke-width="2"/>
+    <rect x="484" y="40" width="140" height="8" rx="4" fill="#E8A33D"/>
+    <text x="554" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">4 · Run</text>
+    <text x="554" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">on your SAP,</text>
+    <text x="554" y="124" text-anchor="middle" font-size="12" fill="#4a4a4a">hands off the mouse</text>
+  </g>
+  <g>
+    <rect x="642" y="40" width="140" height="110" rx="12" fill="#faf8f6" stroke="#2E8B57" stroke-width="2"/>
+    <rect x="642" y="40" width="140" height="8" rx="4" fill="#2E8B57"/>
+    <text x="712" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">5 · Read</text>
+    <text x="712" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">the checks against</text>
+    <text x="712" y="124" text-anchor="middle" font-size="12" fill="#4a4a4a">your numbered steps</text>
+  </g>
+  <g>
+    <rect x="800" y="40" width="150" height="110" rx="12" fill="#ffffff" stroke="#FA4616" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="875" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#16213e">6 · Post</text>
+    <text x="875" y="106" text-anchor="middle" font-size="12" fill="#4a4a4a">in the chat:</text>
+    <text x="875" y="126" text-anchor="middle" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b73a10">R3 done</text>
+  </g>
+  <g stroke="#16213e" stroke-width="2" marker-end="url(#arr)">
+    <line x1="151" y1="95" x2="166" y2="95"/>
+    <line x1="309" y1="95" x2="324" y2="95"/>
+    <line x1="467" y1="95" x2="482" y2="95"/>
+    <line x1="625" y1="95" x2="640" y2="95"/>
+    <line x1="783" y1="95" x2="798" y2="95"/>
+  </g>
+  <path d="M712 152 C712 192 238 192 238 156" fill="none" stroke="#A32200" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="475" y="200" text-anchor="middle" font-size="12" fill="#A32200">a step without a check? a short follow-up prompt, then run again</text>
+  <text x="480" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#16213e">You write the steps. The agent builds. You review the evidence.</text>
+</svg>

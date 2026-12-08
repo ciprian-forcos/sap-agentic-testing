@@ -1,0 +1,92 @@
+<!--
+  VerifyFieldValue.xaml.example
+  What it is: the Verify Expression as a mini test, in its smallest complete form. It reads one value from SAP
+  (Get Text) and compares it with the expected value from an argument.
+    Title    : "NN Should <what should happen>, so that <what SAP shows or why>"  (in_VerificationTitle)
+    Message  : one If expression on the same condition. Pass: what was done, what SAP shows, expected value in brackets.
+               Fail: what did not happen, expected value, what SAP shows instead, "The test stops here."
+    Evidence : screenshot on pass and on fail (TakeScreenshotInCaseOfSucceedingAssertion / ...FailingAssertion = True).
+    Stop     : ContinueOnFailure = False. The test stops here; the Finally clean-up of the test case still runs.
+  Use it for a "Then" check after a submit (a field that SAP kept or determined). Copy the file once per field,
+  or paste the Get Text and the Verify Expression into your component.
+  Used by: skill 07 (all rules), skill 04 (step 8f), skill 09 (the check that must fail on purpose).
+  Copy to: Framework\SAP\VerifyFieldValue_REPLACE_FieldName.xaml and set x:Class to
+  Framework_SAP_VerifyFieldValue_REPLACE_FieldName (x:Class must be unique in the project).
+  Example call: in_VerificationTitle = "07 Should keep the Sold-To Party after Enter in the order header, so that the field still shows '" & in_SoldToParty & "'",
+                in_ExpectedValue = in_SoldToParty, in_FieldLabel = "Sold-To Party",
+                in_DoneText = "Kept the Sold-To Party after Enter", in_NotDoneText = "Did not keep the Sold-To Party after Enter".
+  Replace:
+    REPLACE_FIELD_SELECTOR          the captured element of the field (for example the SAP field ID that ends in KUAGV-KUNNR).
+    REPLACE_SESSION_WINDOW_SELECTOR the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH  the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace the whole uix:TargetAnchorable element with the output of
+  "uip rpa uia object-repository get-elements-xaml", and the uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml".
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_VerifyFieldValue_REPLACE_FieldName" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_VerificationTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_FieldLabel" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedValue" Type="InArgument(x:String)" />
+    <x:Property Name="in_DoneText" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotDoneText" Type="InArgument(x:String)" />
+    <x:Property Name="out_ActualValue" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Read one field from SAP and verify it">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to read the field" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="eeab8849-d9cc-4e3d-8378-ca01298d6f0f" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NGetText DisplayName="Read the value SAP shows in the field" HealingAgentBehavior="SameAsCard" ScopeIdentifier="eeab8849-d9cc-4e3d-8378-ca01298d6f0f" TextString="[out_ActualValue]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationTitle]" ContinueOnFailure="False" DisplayName="Verify the value read back from SAP against the expected value (stops the test if it differs)" Expression="[If(out_ActualValue, &quot;&quot;).Trim() = in_ExpectedValue]" KeepScreenshots="True" OutputMessageFormat="[If(If(out_ActualValue, &quot;&quot;).Trim() = in_ExpectedValue, in_DoneText &amp; &quot;: SAP shows &quot; &amp; in_FieldLabel &amp; &quot; '&quot; &amp; If(out_ActualValue, &quot;&quot;).Trim() &amp; &quot;' (expected '&quot; &amp; in_ExpectedValue &amp; &quot;').&quot;, in_NotDoneText &amp; &quot;: expected &quot; &amp; in_FieldLabel &amp; &quot; '&quot; &amp; in_ExpectedValue &amp; &quot;', but SAP shows '&quot; &amp; If(out_ActualValue, &quot;&quot;).Trim() &amp; &quot;'. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

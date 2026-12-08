@@ -1,0 +1,38 @@
+# 03 Conditions
+
+## Purpose
+The precondition and the postcondition of a test case say what the test needs and what it leaves, in the words of the business process. The environment is a given: it is not described in the test case.
+
+## Use when
+A test case is written or changed.
+
+## Needs first
+None.
+
+## Do
+1. Precondition: write the application state and the data the test starts from.
+   - Who is logged on, and on which screen.
+   - Which master data must exist, and in which role.
+2. Postcondition: write the business state after the test.
+   - Test stops before Save: "No document was created by this test."
+   - Test saves and cleans up: "No document from this test is left in SAP."
+   - Test saves and keeps the document: "A <document> with reference <x> exists; its number is in the test result."
+3. Remove everything that describes the machine or the tooling.
+
+## Examples
+Belongs in the test case:
+- "The sales user is logged on to SAP and is on the screen 'SAP Easy Access'. The test customer exists and can be the sold-to party of a standard order."
+- "No sales order was created by this test: the test stops on the screen 'Create Standard Order: Overview' before Save."
+
+Does not belong in the test case (it is the environment):
+- "SAP GUI is installed." "Scripting is on." "The robot is connected." "The credential asset exists." "SAP GUI is closed afterwards."
+
+## Done when
+- Both conditions can be read and checked by a person who knows the business process and nothing about the automation.
+- The postcondition says what happens to every document the test creates.
+
+## Never
+- Do not list software, connections, robots or assets in a condition. They belong in the set-up notes of the project.
+
+## Next
+`02-test-case-steps.md`

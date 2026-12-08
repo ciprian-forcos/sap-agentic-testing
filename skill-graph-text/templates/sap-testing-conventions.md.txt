@@ -1,0 +1,52 @@
+# SAP testing conventions
+
+1. Source: build the test case from the numbered steps of my-test-case.md.
+   Build only the steps the prompt names. Do not add steps of your own.
+2. Logon and credentials: a test case never contains a user name or a
+   password. It starts with SAP GUI open and logged on. The agent never asks
+   for a password.
+3. Start: every transaction starts with its transaction code, not with menu
+   clicks.
+4. One verification per step, with the same number as the step.
+5. Title of a verification: the step number, then what should happen and
+   why, for example "04 Should open the order overview after Continue on the
+   VA01 initial screen, so that SAP shows the screen 'Create Standard Order:
+   Overview'". A long title is fine.
+6. Message of a verification: what happened, with the expected value and the
+   value SAP shows. On failure: what was expected, what SAP shows instead,
+   and "The test stops here."
+7. New screen: after each new screen opens, verify its title.
+8. Read back: after a screen is filled and before the submit, read every
+   value back from SAP. One verification lists each field with the value
+   read back. Never compare the input with itself.
+9. Status bar: after every save or post, read the SAP status bar. Check the
+   message type first, then the fixed part of the text. No message after a
+   save is a technical failure, never a pass.
+10. Evidence: take a screenshot at every verification, on pass and on fail.
+11. Stop at the first failure: a failed verification stops the test before
+    the next submit. The clean-up still runs.
+12. Data: test data lives in arguments or in a data file, never inside the
+    steps. Expected values come from the same arguments.
+13. Test data is synthetic or non-sensitive: test customers and test
+    materials only, no personal data.
+14. Save: do not press Save or post anything unless a step of the test case
+    says so.
+15. Document numbers: keep the number from the success message and pass it
+    on. Never search for "the last document".
+16. Clean-up: a test that creates a document removes it at the end, also
+    after a failed step, and verifies that it is gone. It touches only the
+    document it created.
+17. Business errors: never change a test so that it passes when SAP refuses
+    a valid business process. Report it.
+18. Names: <transaction code>_<scenario>, for example
+    VA01_CreateStandardOrder_ReachOverview.
+19. Package versions: every project of the team uses the versions below.
+    Nobody upgrades a package alone.
+
+## Package versions
+
+| Package | Version |
+|---|---|
+| System activities |  |
+| Testing activities |  |
+| UI automation activities |  |

@@ -1,0 +1,82 @@
+# 12 Create and clean up
+
+## Purpose
+A test that saves a real document in SAP records it, proves it, removes it, and proves that it is gone. It leaves nothing behind, also when a step fails.
+
+## Use when
+A step of the test case says Save or Post.
+
+## Needs first
+`06-setup-components-cleanup.md`, `09-proof-of-check.md`
+
+## Before you build
+1. Ask the person: "Did the owner of this SAP test system agree that this test saves and deletes this kind of document?" Continue only after a yes.
+2. Ask the person to do the save and the deletion once by hand, and to note: the pop-ups, the save message, how the document is deleted, the delete message, and what the display transaction answers for a deleted document.
+
+## Order of work
+The clean-up is built and proven before the test saves on its normal path. A test that can save but cannot delete leaves documents behind with every run.
+
+1. Add two input arguments to the test case first:
+   - "save" (default: no). While it is "no", the test stops before the Save step and closes without saving. Every run during the build uses "no".
+   - "existing document number" (default: empty). When it is filled, the run skips the creation and goes directly to the clean-up of that number.
+2. Build the Save step, the reading of the status bar and the recording of the number. Run it once with "save: yes". This one document stays in SAP for the moment. Write its number down for the person at once.
+3. Build the clean-up. Prove it on that one document with "existing document number". The document is gone, and the display transaction no longer finds it.
+4. Only now run the whole test with "save: yes". From here on, every run removes its own document.
+5. A save message can end with a full stop or carry other text around the number. Check that the message contains the expected words and a number. Do not compare the whole text.
+6. If the time for the session ends while a document is still in SAP: stop, write the number and the unique reference into the report, and say that it still exists. The person removes it or starts the clean-up run later.
+7. Never have more than one document in SAP that the clean-up has not removed. If a run saved and the number is unknown, stop and tell the person: the unique reference of the run identifies the document in the display transaction.
+
+## Do
+1. Unique reference: give every run its own reference value (a prefix plus date and time), in a field of the document. Then each run's document can be found, and repeated runs do not meet a duplicate warning. Write the reference to the log before the Save step.
+2. Save. Handle the pop-ups that the manual try showed, each with its own step and verification.
+3. Read the status bar: type and text. Write both to the log at once, as they are, before any check.
+4. Take the document number from the message and record it: add it to the list of documents created by this run, and write a log line with the number. The clean-up works from this list. Recording comes before the verification of the save message: a verification that fails must not lose the number.
+5. Verify the save message: type S, and a number in the text.
+6. Prove the save: open the display transaction with that number and verify the values that were entered.
+7. Clean-up, in the part that always runs: for each document on the list, delete it in the change transaction, verify the delete message, then look for it in the display transaction and verify that SAP no longer finds it. If the list is empty, the clean-up skips the deletion.
+8. Before a deletion, the clean-up reads the unique reference of the document in SAP and compares it with the reference of the run. If they differ, it does not delete and reports it.
+9. The "not found" check is an SAP error used as a pass condition. Verify the exact message, for the exact number. It is only a proof because the test displayed the same number successfully before.
+10. Number the clean-up verifications separately (C01, C02, …) and add them as steps to the test case.
+11. A document that cannot be removed is reported as a failed clean-up verification, with its number.
+12. Prove it with `09-proof-of-check.md`: a run that fails after the save must still delete the document. If the failed run leaves the document and SAP GUI open, the clean-up did not run: the exception was not caught before the `Finally` (`06-setup-components-cleanup.md`, step 9). Remove the document with a clean-up run on its number, then repair the structure and prove it again.
+
+## Example
+Save, display, delete of a standard order:
+- Save in VA01, close the credit check pop-up, status bar: "Standard Order `<n>` has been saved", type S.
+- VA03 with `<n>`: 'Display Standard Order `<n>`: Overview' shows the sold-to party, the customer reference, the material and the quantity.
+- VA02 with `<n>`, menu Sales Document > Delete, confirm: "Standard Order `<n>` deleted", type S.
+- VA03 with `<n>`: SAP answers with an error that the document is not in the database, and stays on the initial screen.
+
+The full list of verifications is in `examples/va01-standard-order.md`.
+
+## Limits
+- A document can be deleted only while no later document exists for it. An order with a delivery, a goods issue or an invoice is reversed, not deleted (`14-suites.md`).
+- Some documents cannot be deleted at all. Their reversal creates further documents that stay in the system.
+
+## Done when
+- The document number is recorded directly after the save.
+- The saved values are verified in the display transaction.
+- After a green run and after a run that failed on purpose, the display transaction no longer finds the document.
+
+## Report back
+Every document the run created, with its number and its final state (deleted and verified, or left behind and why).
+
+## Never
+- Do not save without the person's yes for this test.
+- Do not run with "save: yes" a second time before the clean-up has removed the first document.
+- Do not leave the document of a capture run behind: a run that saved and left SAP GUI open for a capture did not clean up. Delete that document with the clean-up, by its number, before the next run that saves.
+- Do not touch a document number that is in no log line of your runs, even if it lies between two of your numbers. Other people work on the same system. Report it as unknown.
+- Do not search for "the last document". Use only the number from the save message of this run.
+- Do not delete, change or reverse a document that is not on this run's list.
+- Do not post follow-on documents (delivery, goods issue, invoice) in this skill.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/Component_SaveAndRecordNumber.xaml.example`: save, take the number from the status bar, record it at once (steps 2 to 4).
+- `examples/code/Component_OpenInDisplay.xaml.example`: open the document in the display transaction and verify the stored values (step 5).
+- `examples/code/CleanUp_DeleteDocument.xaml.example`: delete in the change transaction, verify the delete message, verify "not found" in the display transaction, numbered C01 to C08 (steps 6 to 8).
+- `examples/code/TestCase_Skeleton.xaml.example`: the clean-up for every document on the list, and the summary of what could not be deleted (step 9).
+
+## Next
+`13-queue-ledger.md`

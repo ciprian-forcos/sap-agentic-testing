@@ -1,0 +1,70 @@
+# 04 Build one screen
+
+## Purpose
+Add the automation for one SAP screen of the test case: the steps of that screen, and one verification per step. Then stop.
+
+## Use when
+The person asks to build or continue the test case, and names step numbers (or "the next screen").
+
+## Needs first
+`00-project.md`, `02-test-case-steps.md`, `05-sap-elements.md`, `07-verifications.md`
+
+## Inputs
+- `my-test-case.md`: the steps to build, the Test data table, the test case name.
+- `sap-testing-conventions.md`, if it is in the project folder.
+- SAP GUI open, logged on, and on the screen where these steps start.
+
+## Do
+1. Read `my-test-case.md`. Write down the step numbers you will build. If the person named none, take the steps of the next screen only, and say which ones.
+2. Inspect the project before you change it: project type, packages and versions, existing test cases, existing workflows for SAP screens, existing captured elements. Reuse what exists.
+3. Confirm that SAP GUI shows the screen where the steps start. If not, stop and ask the person to bring SAP to that screen.
+4. First round only: create the test case file with the name from "Test case name". Use the project's test case template if there is one. Structure it as Given (start state), When (the actions), Then (the checks after the last submit).
+5. Open a transaction with its transaction code, not with menu clicks.
+6. Capture the elements of this screen as `05-sap-elements.md` says.
+7. Put every value of this screen in an argument of the test case, with the value from the Test data table as its default. Put every expected value (screen titles, messages) in an argument too. An expected title comes from the manual run in `my-test-case.md`, or from `environment.md`. If nobody wrote it down, read it from the capture of this screen (step 6) and show it to the person. Do not guess it, and do not take it from a failed run.
+8. Build the actions of this screen in this order:
+   a. verify that the new screen opened (title);
+   b. type the values;
+   c. read every value back from SAP;
+   d. verify the values read back, in one verification that lists them;
+   e. submit (Enter, Continue);
+   f. verify the result of the submit.
+9. Write every verification as `07-verifications.md` says, with the number of its step.
+10. A path to another workflow is written from the project folder (`Framework\SAP\CallTransaction.xaml`), also inside a workflow that lies in a subfolder. A path with `..` validates and then fails in the run with "cannot be found".
+11. Validate the changed files and build the project with the `uipath-rpa` skill (`uip rpa validate`, `uip rpa build`). Fix every error.
+12. Do not run the test. Report.
+
+## Done when
+- Only the named steps were added. Earlier steps are unchanged.
+- Every added step has exactly one verification with the same number.
+- No value is typed inside an activity: values come from arguments.
+- No selector was written by hand.
+- Validation and build pass.
+- Nothing was saved in SAP.
+
+## Report back
+For each step added: the step number, the title and the message of its verification. Then: the files changed, the arguments added, and anything on the screen that the steps do not describe (a pop-up, a warning).
+
+## Never
+- Do not build more than one screen in one task.
+- Do not press Save unless the step you were asked to build says so. If it does, read `12-create-and-clean-up.md` first.
+- Do not log on. Do not ask for a password.
+- Do not create a new project and do not change the project type. A missing project is a task for `00-project.md`.
+- Do not upgrade packages. Add a missing package only, and say so.
+- Do not continue past a pop-up or a message that the steps do not describe. Report it, so that the person can add a step.
+
+## Why one screen at a time
+Element references change after every screen change, and SAP shows messages and pop-ups that are known only when the step is tried on the live system. Validation and build do not find these. A run does.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/TestCase_Skeleton.xaml.example`: the test case frame (step 4): arguments, Given / When / Then, clean-up in `Finally`.
+- `examples/code/CallTransaction.xaml.example` and `examples/code/VerifyScreenTitle.xaml.example`: open a transaction (step 5) and verify the new screen (step 8a).
+- `examples/code/Component_FillScreenReadBack.xaml.example`: type, read back, one verification that lists all values, submit (steps 8b to 8e).
+- `examples/code/Component_TableItem.xaml.example`: the same for the cells of a table.
+- `examples/code/VerifyStatusBarType.xaml.example` and `examples/code/VerifyFieldValue.xaml.example`: verify the result of the submit (step 8f).
+- `examples/cli-commands.md`: validate and build (step 11).
+
+## Next
+`08-run-and-read-evidence.md`

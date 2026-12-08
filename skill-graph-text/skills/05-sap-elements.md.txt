@@ -1,0 +1,81 @@
+# 05 SAP elements
+
+## Purpose
+The captured screens and fields of SAP GUI in the Object Repository of the project. Every action and every verification reads through them. An element that holds a value of one run passes once and then breaks.
+
+## Use when
+A screen is built for the first time, or a run fails with "element not found".
+
+## Needs first
+None.
+
+## Do
+1. Look in the Object Repository of the project first. Reuse an element that already exists for the field.
+2. Capture new elements from the open SAP GUI session with the capture flow of the `uipath-rpa` skill. Do not type selectors.
+3. Structure: one application ("SAP GUI"); one screen per kind of window (the session window, each pop-up); one element per field.
+4. Name each element after the field label on the screen, for example "Order Type", "Sold-To Party", "Title Bar", "Status Bar".
+5. After capturing, read each selector and check it against the rules below. Correct it through the capture flow if a rule is broken.
+
+## Capturing from the live session
+- A capture and a run cannot work at the same time. Capture only when no run is active.
+- To capture a screen that only the automation reaches: run the steps up to that screen and leave SAP GUI open, wait until the run has ended, then capture. Do not edit the test case for this. Give the clean-up an input argument that says "leave SAP open" (default: close), or use a separate probe workflow that calls the same components. Close SAP GUI afterwards if the test starts from scratch.
+- Element references of a capture are valid until the next capture. Capture the window you want to act on again, directly before you act on it.
+- SAP GUI can show two kinds of windows: the list of connections and the session window. Only the session window has the SAP field IDs. Capture the connection list as its own screen, and use it only to open the connection.
+- If a captured element cannot be attached to an activity, use the fallback of the `uipath-rpa` skill: take the element definition from the Object Repository and put it into the activity. This is still a captured selector, not a typed one. Say so in the report.
+- Command options differ between commands. When a command refuses an option, read its `--help` instead of guessing.
+- A command that acts on a window (for example to call a transaction) needs the window reference from a capture of the top level taken directly before it. An older reference is refused as stale.
+- An element outside the visible part of the screen (a tab at the edge, a row further down) cannot be clicked or captured. Scroll its container first, then capture again.
+- To register captured elements you need one definition file per element. Each entry of the list you pass has three parts: the reference from the capture, a name, and the path of the definition file. `examples/cli-commands.md` has the lines.
+- A keyboard step (Enter, a function key) copied from another screen keeps the element of that screen as its target, and fails on the new screen with "element not found". Give every keyboard step an element of the screen it runs on.
+
+## Keys and expressions
+- Prefer a toolbar button or a menu path over a keyboard shortcut. If a shortcut is the only way (Save), take its exact format from the keyboard shortcut page of the activity documentation in the project folder. A wrong format fails at run time, not at validation.
+- A cross-platform project does not have every Visual Basic function. If the build reports that a function is not declared (for example a numeric check), use a .NET method instead (for example a parse method or a regular expression).
+- The exact commands for capture and for the Object Repository are in `examples/cli-commands.md`.
+
+## Rules for selectors
+- Use the SAP field ID of the element (for example the ID that ends in the technical field name), not its position or its text.
+- Put a wildcard on everything that changes between runs or sessions: the session number in a window title, a screen number inside an ID, a document number in a title.
+- Keep fixed what identifies the screen or the field: the field ID, the title of a pop-up.
+- One element can serve several transactions when the field is the same (the order header in create, change and display). Do not capture it three times.
+- The title bar and the status bar are elements too. Capture them once and reuse them in every verification.
+- Read the status bar with the SAP status bar activity of the UI automation package. It returns the message type and the message text. An empty status bar is a valid result when the step expects no message.
+- Before you write an activity for the first time, get its default definition with the `uipath-rpa` skill. Activities do not all have the same properties.
+
+## Tables
+- Do not capture the cells of an SAP table. An empty row has no cell elements, and a cell element of one row is not valid for the next row. Capture one element only: the table itself.
+- Use the table cell scope activity of the SAP group in the UI automation package (Table Cell Scope). Its target is the table element. It takes the column by the text of its header ("Material", "Order Quantity") and the row by index, or the first empty row.
+- Put the actions for the cell inside the scope: type the value, then read it back. These inner activities have no target of their own. They work on the cell that the scope selected.
+- One scope per cell: one for the material, one for the quantity. Read every cell back before Enter and verify them in one verification.
+- The column headers are not in the captured element tree. Read the header text from the screen (a screenshot, or ask the person) and write it exactly as shown. The design-time warning that the column name is "not a valid SAP selector" is expected for a header text and does not stop the run.
+- The row output of the scope ("first empty row") needs a variable of the unsigned integer type that the activity documents. Use the type from `examples/code/Component_TableItem.xaml.example`.
+- The row is always a variable. The first line is not always row 1: check on the live screen.
+- A grid inside a pop-up may not return text. Read its row count attribute instead.
+- The SAP activities of the package are: logon and login, call transaction, read status bar, table cell scope, select menu item, click toolbar button. After the first build, the project folder holds one documentation page per activity under `.local/docs/packages/`. Read the page of an activity before you use it for the first time.
+
+## Pop-ups
+- A pop-up is its own screen with its own title. Capture it as a separate screen with its buttons and text lines.
+- Check for the pop-up through its own window, not through an element of the main window.
+- A pop-up can be seen only while it is open. Reach it with a probe run that stops on it and does not answer it, then capture.
+- Window references of a capture change with every new capture. List the windows again before you capture one.
+
+## Done when
+- Every field used by the round has one named element.
+- No selector contains a document number, a session number or another value of this run.
+- The round runs twice in a row without "element not found".
+
+## Never
+- Do not write or edit selector text by hand.
+- Do not capture the same field again under a new name.
+- Do not fix "element not found" by adding a delay. Find out what is different on the screen.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/Component_TableItem.xaml.example`: two Table Cell Scopes on one captured table, first empty row and row by index.
+- `examples/code/Component_PopUpCheckAndClose.xaml.example`: a pop-up checked through its own window and closed as its own step.
+- `examples/code/ReadStatusBar.xaml.example`: the SAP status bar activity.
+- `examples/cli-commands.md`: capture, register elements, get the element XAML for an activity, get the default XAML of an activity.
+
+## Next
+`04-build-one-screen.md`, `06-setup-components-cleanup.md`

@@ -1,0 +1,244 @@
+<!--
+  TestCase_Skeleton.xaml.example
+  What it is: the frame of one test case. Copy it, rename it, fill in the "When" and "Then" blocks.
+    Arguments  Every value the test types and every value it expects is an argument (in_...). The run arguments
+               file sets them. Logon values have no default: they come from the arguments file only.
+    Given      SetUp (close SAP GUI, start it, log on), then verification 01: the start screen title.
+    When       Call the transaction, verification 02: its first screen title, then your components
+               (fill, read back, verify, Enter; Save records the document number at once).
+    Then       Your final checks (VerifyFieldValue, VerifyStatusBarType, or Then_SapRefuses for a negative test).
+    Catch      Only keeps the exception in testError. Nothing else.
+    Finally    Always runs: deletes every document in createdDocuments (CleanUp_DeleteDocument, numbered C01 to C08
+               per document), one clean-up summary that does not stop the run, then closes SAP GUI unless
+               in_LeaveSapOpen = True.
+    After      If testError is set, it is thrown again, so the test fails with the first real error and the clean-up
+               has still run.
+  in_LeaveSapOpen = True is for a capture probe: run the test up to the screen you need, the test leaves SAP open
+  on that screen, and you capture after the run has ended (a capture cannot run while the test runs).
+  The two empty sequences named "REPLACE: ..." mark where your component calls go. Delete the marker sequence when you
+  fill it.
+  Used by: skill 04 (build a test case), skill 06 (start state), skill 12 (clean-up), skill 08 (run with arguments file).
+  Copy to: Tests\REPLACE_TestCaseName.xaml (for example Tests\VA01_CreateStandardOrder.xaml) and set
+  x:Class to Tests_REPLACE_TestCaseName, and the five "this:" default attributes on the first line to the same name.
+  Needs: Framework\SAP\SetUp_StartSapAndLogOn.xaml, Framework\SAP\CallTransaction.xaml,
+  Framework\SAP\VerifyScreenTitle.xaml, Framework\SAP\CleanUp_DeleteDocument.xaml (and what they need:
+  Framework\SAP\ReadStatusBar.xaml, Components\SAP\VA03_OpenInDisplay.xaml). No selectors of its own.
+  Replace:
+    REPLACE_TestCaseName                  the test case name, in x:Class and in the "this:" attributes.
+    in_TransactionCode, titles            defaults for your transaction, or set them in the arguments file.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Tests_REPLACE_TestCaseName" this:Tests_REPLACE_TestCaseName.in_ExpectedStartTitle="SAP Easy Access" this:Tests_REPLACE_TestCaseName.in_TransactionCode="VA01" this:Tests_REPLACE_TestCaseName.in_ExpectedInitialScreenTitle="Create Sales Documents" this:Tests_REPLACE_TestCaseName.in_LeaveSapOpen="False" this:Tests_REPLACE_TestCaseName.in_LogonTimeoutSeconds="60" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ExpectedStartTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_TransactionCode" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedInitialScreenTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_LeaveSapOpen" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_SapGuiProcessName" Type="InArgument(x:String)" />
+    <x:Property Name="in_UserName" Type="InArgument(x:String)" />
+    <x:Property Name="in_PasswordAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_PasswordAssetFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_Client" Type="InArgument(x:String)" />
+    <x:Property Name="in_Language" Type="InArgument(x:String)" />
+    <x:Property Name="in_LogonTimeoutSeconds" Type="InArgument(x:Double)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="REPLACE_TestCaseName: Given, When, Then; clean-up in Finally">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:Exception" Name="testError" />
+      <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String)]" Name="createdDocuments" />
+      <Variable x:TypeArguments="scg:List(x:String)" Default="[New List(Of String)]" Name="undeletedDocuments" />
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="cleanUpNumber" />
+      <Variable x:TypeArguments="x:String" Name="actualTitle" />
+    </Sequence.Variables>
+    <TryCatch DisplayName="Run the test; always clean up">
+      <TryCatch.Try>
+        <Sequence DisplayName="Test body">
+          <Sequence DisplayName="Given a logged-on SAP session">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetUp: close SAP GUI, start it, log on" UnSafe="False" WorkflowFileName="Framework\SAP\SetUp_StartSapAndLogOn.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_SapGuiProcessName">[in_SapGuiProcessName]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_UserName">[in_UserName]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_PasswordAssetName">[in_PasswordAssetName]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_PasswordAssetFolder">[in_PasswordAssetFolder]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Client">[in_Client]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_Language">[in_Language]</InArgument>
+                <InArgument x:TypeArguments="x:Double" x:Key="in_LogonTimeoutSeconds">[in_LogonTimeoutSeconds]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="01 Should open the SAP interface and log on: verify the screen title" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">["01 Should open the SAP interface and log on, so that SAP shows '" &amp; in_ExpectedStartTitle &amp; "'"]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">[in_ExpectedStartTitle]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">Logged on to SAP</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">Did not log on to SAP</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+          <Sequence DisplayName="When REPLACE_what the user does">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Call the transaction" UnSafe="False" WorkflowFileName="Framework\SAP\CallTransaction.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_TransactionCode">[in_TransactionCode]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="02 Should open the transaction: verify the screen title" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">["02 Should open transaction " &amp; in_TransactionCode &amp; ", so that SAP shows '" &amp; in_ExpectedInitialScreenTitle &amp; "'"]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">[in_ExpectedInitialScreenTitle]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">[&quot;Opened transaction &quot; &amp; in_TransactionCode]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">[&quot;Did not open transaction &quot; &amp; in_TransactionCode]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+            <Sequence DisplayName="REPLACE: call your components here (fill, read back, verify, Enter; Save with in_CreatedDocuments = createdDocuments)" />
+          </Sequence>
+          <Sequence DisplayName="Then REPLACE_what SAP shows">
+            <Sequence DisplayName="REPLACE: call your final checks here (VerifyFieldValue, VerifyStatusBarType, Then_SapRefuses)" />
+          </Sequence>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Keep the failure; it is thrown again after the clean-up">
+              <Assign DisplayName="Keep the failure">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="s:Exception">[testError]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="s:Exception">[exception]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally: delete what the test created, then close SAP GUI">
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each document this test created" Values="[createdDocuments]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="documentNumber" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Delete one document and confirm it is gone">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:Boolean" Default="False" Name="documentDeleted" />
+                  </Sequence.Variables>
+                  <TryCatch DisplayName="Delete the document; a failure here does not stop the clean-up of the others">
+                    <TryCatch.Try>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Delete the document and verify that SAP no longer finds it" UnSafe="False" WorkflowFileName="Framework\SAP\CleanUp_DeleteDocument.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_DocumentNumber">[documentNumber]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_FirstVerificationNumber">[cleanUpNumber]</InArgument>
+                          <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Deleted">[documentDeleted]</OutArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="deleteError" />
+                          </ActivityAction.Argument>
+                          <ui:LogMessage DisplayName="Log why the document could not be deleted" Level="Warn" Message="[&quot;Clean-up - document &quot; &amp; documentNumber &amp; &quot; could not be deleted: &quot; &amp; deleteError.Message]" />
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                  <If Condition="[Not documentDeleted]" DisplayName="If the document was not deleted">
+                    <If.Then>
+                      <InvokeMethod DisplayName="Record the document that could not be deleted" MethodName="Add">
+                        <InvokeMethod.TargetObject>
+                          <InArgument x:TypeArguments="scg:List(x:String)">[undeletedDocuments]</InArgument>
+                        </InvokeMethod.TargetObject>
+                        <InArgument x:TypeArguments="x:String">[documentNumber]</InArgument>
+                      </InvokeMethod>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Move the clean-up verification numbers past this document">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[cleanUpNumber]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[cleanUpNumber + 8]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+          </ui:ForEach>
+          <If Condition="[createdDocuments.Count &gt; 0]" DisplayName="If the test created documents">
+            <If.Then>
+              <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[&quot;C&quot; &amp; cleanUpNumber.ToString(&quot;00&quot;) &amp; &quot; Should delete every document this test created (&quot; &amp; String.Join(&quot;, &quot;, createdDocuments) &amp; &quot;), so that the next run starts from the same data&quot;]" ContinueOnFailure="True" DisplayName="Verify that the clean-up deleted every document this test created (does not stop the clean-up)" Expression="[undeletedDocuments.Count = 0]" KeepScreenshots="True" OutputMessageFormat="[If(undeletedDocuments.Count = 0, &quot;Deleted every document this test created: &quot; &amp; String.Join(&quot;, &quot;, createdDocuments) &amp; &quot;.&quot;, &quot;Did not delete every document this test created: still to delete by hand &quot; &amp; String.Join(&quot;, &quot;, undeletedDocuments) &amp; &quot; (created: &quot; &amp; String.Join(&quot;, &quot;, createdDocuments) &amp; &quot;).&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            </If.Then>
+          </If>
+          <If Condition="[Not in_LeaveSapOpen]" DisplayName="If SAP is not to be left open">
+            <If.Then>
+              <TryCatch DisplayName="Try to close SAP GUI">
+                <TryCatch.Try>
+                  <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="All" DisplayName="Close SAP GUI" ProcessName="[in_SapGuiProcessName]" />
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="closeError" />
+                      </ActivityAction.Argument>
+                      <ui:LogMessage DisplayName="Log that SAP GUI could not be closed" Level="Warn" Message="[&quot;Clean-up - closing SAP GUI failed: &quot; &amp; closeError.Message]" />
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+            </If.Then>
+            <If.Else>
+              <ui:LogMessage DisplayName="Log that SAP is left open for a capture" Level="Info" Message="SAP is left open on the last screen (in_LeaveSapOpen = True). Capture after the run has ended." />
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <If Condition="[testError IsNot Nothing]" DisplayName="If the test failed, fail the run after the clean-up">
+      <If.Then>
+        <Throw DisplayName="Throw the test failure again" Exception="[testError]" />
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

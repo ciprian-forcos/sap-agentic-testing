@@ -1,0 +1,57 @@
+# 06 Set-up, components, clean-up
+
+## Purpose
+The three parts around the test steps. Set-up brings SAP to one known start state. Components do one screen each and are reused by every test. Clean-up returns SAP and the machine to the state before the test, also after a failed step.
+
+## Use when
+A second test case is built for the same transaction, a test must run without a person preparing SAP, or a test creates data.
+
+## Needs first
+`05-sap-elements.md`
+
+## Do
+
+### Start state
+1. Simple form (a person prepares SAP): the test begins with a verification that SAP shows the start screen of the precondition. If it does not, the test stops with a clear message.
+2. Full form (a robot prepares SAP): a set-up workflow closes any running SAP GUI, starts it, opens the connection and logs on. The password is read from an Orchestrator credential asset inside the logon step. Only the asset name and its Orchestrator folder are in the project settings. The person creates the asset.
+   - On a run from the local machine, the activity that reads the credential needs the folder of the asset in its folder property (`FolderPath`). Without it the run stops with "A folder is required for this action".
+   - The password stays a secure value from the asset to the logon activity. It is never converted to text and never written to the log.
+   - A robot needs an unlocked desktop. If SAP GUI starts but no window can be found, check first that the screen is not locked, that no screen saver is active, and that the session of the user is the active one. Do not change the test for this. Tell the person.
+3. Prefer "close and start from scratch" over "attach to whatever is open". A test that attaches to a found state inherits its leftovers.
+
+### Components
+4. One workflow per SAP screen, named `<transaction>_<what it does>`, for example `VA01_FillOverviewHeader`.
+5. Each component: fills the screen from its arguments, reads the values back, verifies them, then submits. The verification before the submit is inside the component.
+6. Small shared workflows for what every test needs: call a transaction, read the status bar, verify a screen title, return to the start screen.
+7. A test case calls components. It does not repeat their activities.
+
+### Clean-up
+8. The clean-up runs after a pass and after a fail. Put it in the `Finally` part around the test steps.
+9. A `Finally` alone is not enough. When a verification fails and nothing catches the exception, the test ends and the `Finally` does not run. Use this structure: `Try` holds the steps; `Catch` keeps the exception in a variable and does nothing else; `Finally` holds the clean-up; after the whole block, throw the kept exception, so that the test still fails. A rethrow inside the catch can end the workflow before the clean-up. The structure is in `examples/code/TestCase_Skeleton.xaml.example`. The exception thrown after the block does not name the activity that failed: write one log line before each step ("Step 13: open the order in display"), so the last line in the log shows where it stopped.
+10. A capture probe that leaves SAP GUI open must not start the clean-up: with "leave SAP open" set, the clean-up skips the deletion and the closing, and writes a warning to the log that names any document that still exists.
+11. The clean-up removes what the test created (`12-create-and-clean-up.md`), returns SAP to the start screen or closes it, and reports anything left behind as a failed verification ("Cleanup left …").
+12. Prove the clean-up with a run that fails on purpose (`09-proof-of-check.md`). A clean-up that does not run after a failure looks correct in every passing run.
+
+## Done when
+- The test starts from one known state, verified in step 01.
+- Each SAP screen has one component, used by every test that passes that screen.
+- A run that fails in the middle still runs the clean-up, and the result shows it.
+
+## Report back
+The components created or reused, how the start state is reached, and what the clean-up does and verifies.
+
+## Never
+- Do not put a user name or a password in a workflow, a settings file or an argument default.
+- Do not create or read the content of a credential asset. Ask the person to create it.
+- Do not let a clean-up delete anything that is not on the list of documents created by this run.
+
+## Example code
+Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
+
+- `examples/code/SetUp_StartSapAndLogOn.xaml.example`: the full start state, with the password read as a secure value from an Orchestrator asset (`FolderPath` set).
+- `examples/code/CallTransaction.xaml.example`, `examples/code/ReadStatusBar.xaml.example`, `examples/code/VerifyScreenTitle.xaml.example`: the shared workflows.
+- `examples/code/Component_FillScreenReadBack.xaml.example`: one component for one screen.
+- `examples/code/TestCase_Skeleton.xaml.example`: the clean-up in `Finally`, the kept exception thrown again after it, and the input argument `in_LeaveSapOpen`.
+
+## Next
+`04-build-one-screen.md`, `12-create-and-clean-up.md`

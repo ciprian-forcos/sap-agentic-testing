@@ -1,0 +1,280 @@
+<!--
+  CleanUp_DeleteDocument.xaml.example
+  What it is: delete one document that the test created, and prove that it is gone. The test case calls it in
+  Finally, once per number in the list of created documents (see TestCase_Skeleton.xaml.example). Every step is a numbered
+  verification with the prefix "C" (clean-up), so the clean-up shows in the run result like the test steps.
+    C01  VA02: SAP shows 'Change Sales Documents'.
+    C02  The document number SAP shows equals the number to delete (read back before Continue).
+    C03  SAP shows the change overview of the document ('Change Standard Order <n>: Overview').
+         Then the menu Sales Document > Delete (SAP activity Select Menu Item).
+    C04  The pop-up 'Delete Order Processing' asks to delete the document. It is checked through its own window and
+         closed with Yes as its own step.
+    C05  The status bar confirms the deletion: type S, text "<n> deleted"
+         (standard text: "Standard Order <n> deleted").
+    C06  VA03: SAP shows 'Display Sales Documents'.
+    C07  The document number is read back before Continue (in Component_OpenInDisplay.xaml.example).
+    C08  SAP no longer finds the document: type E, number 302,
+         text "SD document <n> is not in the database or has been archived".
+  Used by: skill 12 (Do, steps 6 to 9), skill 06 (Clean-up), TestCase_Skeleton.xaml.example.
+  Copy to: Framework\SAP\CleanUp_DeleteDocument.xaml. Keep x:Class = Framework_SAP_CleanUp_DeleteDocument.
+  Needs: Framework\SAP\CallTransaction.xaml, Framework\SAP\VerifyScreenTitle.xaml, Framework\SAP\ReadStatusBar.xaml,
+  Components\SAP\VA03_OpenInDisplay.xaml (copy of Component_OpenInDisplay.xaml.example, which needs
+  Framework\SAP\ReadStatusBar.xaml).
+  Replace:
+    REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR the captured document number field of the VA02 initial screen (VBAK-VBELN).
+    REPLACE_CONTINUE_BUTTON_SELECTOR       the captured Enter / Continue button of the toolbar.
+    REPLACE_SESSION_WINDOW_SELECTOR        the captured SAP session window (wildcard on the session number).
+    REPLACE_POPUP_WINDOW_SELECTOR          the captured pop-up window 'Delete Order Processing'.
+    REPLACE_POPUP_LINE1_SELECTOR           the captured first text line of the pop-up (SPOP-TEXTLINE1).
+    REPLACE_POPUP_LINE2_SELECTOR           the captured second text line of the pop-up (SPOP-TEXTLINE2).
+    REPLACE_POPUP_YES_BUTTON_SELECTOR      the captured Yes button of the pop-up (SPOP-OPTION1).
+    REPLACE_SAPGUI_EXECUTABLE_PATH         the path of the SAP GUI program on the robot machine.
+    Titles and message texts, if your logon language is not English.
+  Selectors come from your own capture only: replace each uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml", and uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml". Capture the pop-up while it is open, as its own screen.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_CleanUp_DeleteDocument" this:Framework_SAP_CleanUp_DeleteDocument.in_VerificationPrefix="C" this:Framework_SAP_CleanUp_DeleteDocument.in_FirstVerificationNumber="1" this:Framework_SAP_CleanUp_DeleteDocument.in_ChangeTitleFormat="Change Standard Order {0}: Overview" this:Framework_SAP_CleanUp_DeleteDocument.in_DeletedTextFormat="{}{0} deleted" this:Framework_SAP_CleanUp_DeleteDocument.in_NotFoundNumber="302" this:Framework_SAP_CleanUp_DeleteDocument.in_NotFoundTextFormat="SD document {0} is not in the database or has been archived" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DocumentNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_VerificationPrefix" Type="InArgument(x:String)" />
+    <x:Property Name="in_FirstVerificationNumber" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_ChangeTitleFormat" Type="InArgument(x:String)" />
+    <x:Property Name="in_DeletedTextFormat" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotFoundNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotFoundTextFormat" Type="InArgument(x:String)" />
+    <x:Property Name="out_Deleted" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Delete the document in VA02 and verify in VA03 that SAP no longer finds it">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="readDocumentNumber" />
+      <Variable x:TypeArguments="x:String" Name="questionLine1" />
+      <Variable x:TypeArguments="x:String" Name="questionLine2" />
+      <Variable x:TypeArguments="x:String" Name="actualTitle" />
+      <Variable x:TypeArguments="x:String" Name="changeTitle" />
+      <Variable x:TypeArguments="x:String" Name="statusType" />
+      <Variable x:TypeArguments="x:String" Name="statusNumber" />
+      <Variable x:TypeArguments="x:String" Name="statusText" />
+      <Variable x:TypeArguments="x:String" Name="statusShown" />
+      <Variable x:TypeArguments="x:String" Name="expectedNotFoundText" />
+      <Variable x:TypeArguments="x:Boolean" Name="found" />
+    </Sequence.Variables>
+    <Assign DisplayName="Start as not deleted">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_Deleted]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Build the expected change screen title">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[changeTitle]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Format(in_ChangeTitleFormat, in_DocumentNumber)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Call transaction VA02" UnSafe="False" WorkflowFileName="Framework\SAP\CallTransaction.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TransactionCode">VA02</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="C01 Verify that SAP shows 'Change Sales Documents'" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">[in_VerificationPrefix &amp; in_FirstVerificationNumber.ToString("00") &amp; " Should open 'Change Sales Documents' for document " &amp; in_DocumentNumber &amp; ", so that the test can open the document it created for deletion"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">Change Sales Documents</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">Opened the VA02 initial screen</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">Did not open the VA02 initial screen</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to enter the document number" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="1b6f4d28-9e3a-4c57-a2d8-6c0e7f5b3a19" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type the document number" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_DocumentNumber]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NGetText DisplayName="Read back the document number SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readDocumentNumber]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 1).ToString(&quot;00&quot;) &amp; &quot; Should enter document &quot; &amp; in_DocumentNumber &amp; &quot; in 'Change Sales Documents' and read the same value back from SAP before pressing Continue, so that the delete acts on the document this test created&quot;]" ContinueOnFailure="False" DisplayName="C02 Verify that the document number SAP shows equals the number to delete (stops the clean-up of this document if it differs)" Expression="[If(readDocumentNumber, &quot;&quot;).Trim() = in_DocumentNumber]" KeepScreenshots="True" OutputMessageFormat="[If(If(readDocumentNumber, &quot;&quot;).Trim() = in_DocumentNumber, &quot;Entered document &quot; &amp; in_DocumentNumber &amp; &quot; in VA02: SAP shows '&quot; &amp; If(readDocumentNumber, &quot;&quot;).Trim() &amp; &quot;' (expected '&quot; &amp; in_DocumentNumber &amp; &quot;').&quot;, &quot;Did not enter the document number correctly in VA02: expected '&quot; &amp; in_DocumentNumber &amp; &quot;', but SAP shows '&quot; &amp; If(readDocumentNumber, &quot;&quot;).Trim() &amp; &quot;'. The clean-up of this document stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Continue" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_CONTINUE_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="C03 Verify that SAP shows the change overview of the document" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 2).ToString("00") &amp; " Should open '" &amp; changeTitle &amp; "', so that the delete function acts on the document this test created"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">[changeTitle]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">[&quot;Opened document &quot; &amp; in_DocumentNumber &amp; &quot; in VA02&quot;]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">[&quot;Did not open document &quot; &amp; in_DocumentNumber &amp; &quot; in VA02&quot;]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to choose Delete" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="6d2a9f13-7b45-4e80-9c1d-3f8b2e6a0c74" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPSelectMenuItem DisplayName="Choose Sales Document &gt; Delete" Item="Sales Document/Delete" Version="V5" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use the Delete Order Processing pop-up" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="a83c5e60-1d9b-4f27-b4e6-8e2d0c7a5f91" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NGetText DisplayName="Read the first line of the delete question" HealingAgentBehavior="SameAsCard" TextString="[questionLine1]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_POPUP_LINE1_SELECTOR" ScopeSelectorArgument="REPLACE_POPUP_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uix:NGetText DisplayName="Read the second line of the delete question" HealingAgentBehavior="SameAsCard" TextString="[questionLine2]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_POPUP_LINE2_SELECTOR" ScopeSelectorArgument="REPLACE_POPUP_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 3).ToString(&quot;00&quot;) &amp; &quot; Should ask 'Do you really want to delete' for document &quot; &amp; in_DocumentNumber &amp; &quot; in the pop-up 'Delete Order Processing', so that the test confirms the deletion of the right document with Yes&quot;]" ContinueOnFailure="False" DisplayName="C04 Verify the delete question in the pop-up (stops the clean-up of this document before Yes if it differs)" Expression="[(If(questionLine1, &quot;&quot;) &amp; &quot; &quot; &amp; If(questionLine2, &quot;&quot;)).Contains(&quot;delete&quot;)]" KeepScreenshots="True" OutputMessageFormat="[If((If(questionLine1, &quot;&quot;) &amp; &quot; &quot; &amp; If(questionLine2, &quot;&quot;)).Contains(&quot;delete&quot;), &quot;Showed the pop-up 'Delete Order Processing' with the question '&quot; &amp; If(questionLine1, &quot;&quot;).Trim() &amp; &quot; &quot; &amp; If(questionLine2, &quot;&quot;).Trim() &amp; &quot;'. The test confirms with Yes.&quot;, &quot;Did not show the delete question: expected a text that contains 'delete', but the pop-up shows '&quot; &amp; If(questionLine1, &quot;&quot;).Trim() &amp; &quot; &quot; &amp; If(questionLine2, &quot;&quot;).Trim() &amp; &quot;'. The clean-up of this document stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Yes in the delete pop-up" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_POPUP_YES_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_POPUP_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_POPUP_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read the status bar message after Yes" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">VA02 delete document</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">False</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[statusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[statusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[statusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Note whether SAP confirms the deletion">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_Deleted]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[If(statusType, "") = "S" AndAlso If(statusText, "").Contains(String.Format(in_DeletedTextFormat, in_DocumentNumber))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Describe the status bar message for the verification">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[statusShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["[" &amp; If(statusType, "") &amp; "] " &amp; If(statusNumber, "") &amp; " '" &amp; If(statusText, "") &amp; "'"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 4).ToString(&quot;00&quot;) &amp; &quot; Should delete document &quot; &amp; in_DocumentNumber &amp; &quot;, so that SAP confirms '&quot; &amp; String.Format(in_DeletedTextFormat, in_DocumentNumber) &amp; &quot;' in the status bar with a message of type S&quot;]" ContinueOnFailure="False" DisplayName="C05 Verify that SAP confirms the deletion in the status bar (stops the clean-up of this document if it does not)" Expression="[out_Deleted]" KeepScreenshots="True" OutputMessageFormat="[If(out_Deleted, &quot;Deleted document &quot; &amp; in_DocumentNumber &amp; &quot;: status bar &quot; &amp; statusShown &amp; &quot; (expected type S with '&quot; &amp; String.Format(in_DeletedTextFormat, in_DocumentNumber) &amp; &quot;').&quot;, &quot;Did not delete document &quot; &amp; in_DocumentNumber &amp; &quot;: expected type S with '&quot; &amp; String.Format(in_DeletedTextFormat, in_DocumentNumber) &amp; &quot;', but the status bar shows &quot; &amp; statusShown &amp; &quot;. The clean-up of this document stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Call transaction VA03" UnSafe="False" WorkflowFileName="Framework\SAP\CallTransaction.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TransactionCode">VA03</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="C06 Verify that SAP shows 'Display Sales Documents'" UnSafe="False" WorkflowFileName="Framework\SAP\VerifyScreenTitle.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationTitle">[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 5).ToString("00") &amp; " Should open 'Display Sales Documents', so that the test can check that document " &amp; in_DocumentNumber &amp; " no longer exists"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ExpectedTitle">Display Sales Documents</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DoneText">Opened the VA03 initial screen</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_NotDoneText">Did not open the VA03 initial screen</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ActualTitle">[actualTitle]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="C07 Try to open the deleted document in VA03" UnSafe="False" WorkflowFileName="Components\SAP\VA03_OpenInDisplay.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DocumentNumber">[in_DocumentNumber]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VerificationNumber">[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 6).ToString("00")]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_CheckStoredData">False</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_Found">[found]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusType">[statusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusNumber">[statusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusText">[statusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Build the expected not-found message">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[expectedNotFoundText]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[String.Format(in_NotFoundTextFormat, in_DocumentNumber)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Describe the status bar message of the VA03 try for the verification">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[statusShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["[" &amp; If(statusType, "") &amp; "] " &amp; If(statusNumber, "") &amp; " '" &amp; If(statusText, "") &amp; "'"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationPrefix &amp; (in_FirstVerificationNumber + 7).ToString(&quot;00&quot;) &amp; &quot; Should no longer find document &quot; &amp; in_DocumentNumber &amp; &quot; in VA03, so that SAP answers with message type E, number &quot; &amp; in_NotFoundNumber &amp; &quot; and the text '&quot; &amp; expectedNotFoundText &amp; &quot;'&quot;]" ContinueOnFailure="True" DisplayName="C08 Verify that SAP no longer finds the deleted document (message type E, number and exact text)" Expression="[If(statusType, &quot;&quot;) = &quot;E&quot; AndAlso If(statusNumber, &quot;&quot;) = in_NotFoundNumber AndAlso If(statusText, &quot;&quot;).Trim() = expectedNotFoundText]" KeepScreenshots="True" OutputMessageFormat="[If(If(statusType, &quot;&quot;) = &quot;E&quot; AndAlso If(statusNumber, &quot;&quot;) = in_NotFoundNumber AndAlso If(statusText, &quot;&quot;).Trim() = expectedNotFoundText, &quot;Did not find document &quot; &amp; in_DocumentNumber &amp; &quot; any more: status bar &quot; &amp; statusShown &amp; &quot; (expected [E] &quot; &amp; in_NotFoundNumber &amp; &quot; '&quot; &amp; expectedNotFoundText &amp; &quot;').&quot;, &quot;Still found document &quot; &amp; in_DocumentNumber &amp; &quot; or showed another message: expected [E] &quot; &amp; in_NotFoundNumber &amp; &quot; '&quot; &amp; expectedNotFoundText &amp; &quot;', but the status bar shows &quot; &amp; statusShown &amp; &quot;.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

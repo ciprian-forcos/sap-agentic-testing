@@ -1,0 +1,84 @@
+<!--
+  VerifyScreenTitle.xaml.example
+  What it is: a shared workflow. It reads the SAP title bar and checks it against the expected screen title
+  in one Verify Expression (a mini test: title, message for pass and fail, screenshot on pass and fail,
+  the test stops on failure).
+  Used by: skills 04 (step 8a, 8f), 06 (shared workflows), 07 (new screen), 10, 12.
+  Copy to: Framework\SAP\VerifyScreenTitle.xaml in the project. Keep x:Class = Framework_SAP_VerifyScreenTitle.
+  How to call it: Invoke Workflow File with in_VerificationTitle ("NN Should ..., so that SAP shows the screen '...'"),
+  in_ExpectedTitle (from an argument of the test case), in_DoneText, in_NotDoneText. See TestCase_Skeleton.xaml.example.
+  Replace:
+    REPLACE_TITLE_BAR_SELECTOR      the captured title bar element of the SAP session window (Object Repository).
+    REPLACE_SESSION_WINDOW_SELECTOR the captured SAP session window. A window title holds the system ID, the session
+                                    number and the client: put a wildcard on the session number.
+    REPLACE_SAPGUI_EXECUTABLE_PATH  the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only. Best: replace the whole uix:TargetAnchorable element with the output of
+  "uip rpa uia object-repository get-elements-xaml" and the whole uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml" (see examples/cli-commands.md). Do not type a selector by hand.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_VerifyScreenTitle" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_VerificationTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_DoneText" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotDoneText" Type="InArgument(x:String)" />
+    <x:Property Name="out_ActualTitle" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Verify that SAP shows the expected screen">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="e4619ede-4a3e-4ce2-80ae-80a3398fc78b" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NGetText DisplayName="Read the screen title from the SAP title bar" HealingAgentBehavior="SameAsCard" TextString="[out_ActualTitle]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="Toolbar" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_TITLE_BAR_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationTitle]" ContinueOnFailure="False" DisplayName="Verify that the SAP title bar shows the expected screen title (stops the test if it does not)" Expression="[If(out_ActualTitle, &quot;&quot;) = in_ExpectedTitle]" KeepScreenshots="True" OutputMessageFormat="[If(If(out_ActualTitle, &quot;&quot;) = in_ExpectedTitle, in_DoneText &amp; &quot;: SAP shows the screen '&quot; &amp; If(out_ActualTitle, &quot;&quot;) &amp; &quot;' (expected screen '&quot; &amp; in_ExpectedTitle &amp; &quot;').&quot;, in_NotDoneText &amp; &quot;: expected the screen '&quot; &amp; in_ExpectedTitle &amp; &quot;', but SAP shows the screen '&quot; &amp; If(out_ActualTitle, &quot;&quot;) &amp; &quot;'. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

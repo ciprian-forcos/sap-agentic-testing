@@ -1,0 +1,102 @@
+<!--
+  VerifyStatusBarType.xaml.example
+  What it is: a shared workflow for one numbered step. It reads the SAP status bar (type, number, text) and verifies
+  the message type in one Verify Expression.
+    in_ExpectedType = "S" (or "W", "I", "E"): the type must be exactly this.
+    in_ExpectedType = ""                     : the type must not be E or A. An empty status bar passes.
+  The message names the expected type and the full status bar text that SAP shows.
+  Used by: skills 05 (status bar), 07 (status bar: type first), 04 (step 8f).
+  Copy to: Framework\SAP\VerifyStatusBarType.xaml. Keep x:Class = Framework_SAP_VerifyStatusBarType.
+  Call it with in_VerificationTitle, for example:
+    "09 Should show no error in the SAP status bar after Enter in the order header (no message of type E or A)"
+  and in_DoneText / in_NotDoneText, for example "Showed no error after Enter" / "Showed an error after Enter".
+  Replace:
+    REPLACE_SESSION_WINDOW_SELECTOR the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH  the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace the whole uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml" for your session window screen.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_VerifyStatusBarType" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_VerificationTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedType" Type="InArgument(x:String)" />
+    <x:Property Name="in_DoneText" Type="InArgument(x:String)" />
+    <x:Property Name="in_NotDoneText" Type="InArgument(x:String)" />
+    <x:Property Name="out_MessageType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_MessageText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Read the SAP status bar and verify the message type">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="statusShown" />
+      <Variable x:TypeArguments="x:Boolean" Name="typeAsExpected" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="3b2ee1b8-5de3-45f9-94bb-2e65b9e1fb6f" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPReadStatusbar MessageData="{x:Null}" MessageId="{x:Null}" DisplayName="Read status bar message" MessageNumber="[out_MessageNumber]" MessageText="[out_MessageText]" MessageType="[out_MessageType]" ScopeIdentifier="3b2ee1b8-5de3-45f9-94bb-2e65b9e1fb6f" Version="V5" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <Assign DisplayName="Put the status bar message SAP shows into one text">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[statusShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["[" &amp; If(out_MessageType, "") &amp; "] " &amp; If(out_MessageNumber, "") &amp; " '" &amp; If(out_MessageText, "") &amp; "'"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Decide whether the message type is the expected one">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[typeAsExpected]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[If(String.IsNullOrEmpty(in_ExpectedType), If(out_MessageType, "") &lt;&gt; "E" AndAlso If(out_MessageType, "") &lt;&gt; "A", If(out_MessageType, "") = in_ExpectedType)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationTitle]" ContinueOnFailure="False" DisplayName="Verify the status bar message type read from SAP (stops the test if it is not the expected type)" Expression="[typeAsExpected]" KeepScreenshots="True" OutputMessageFormat="[If(typeAsExpected, in_DoneText &amp; &quot;: status bar &quot; &amp; statusShown &amp; &quot; (expected &quot; &amp; If(String.IsNullOrEmpty(in_ExpectedType), &quot;no message of type E or A; an empty status bar counts as no error&quot;, &quot;a message of type '&quot; &amp; in_ExpectedType &amp; &quot;'&quot;) &amp; &quot;).&quot;, in_NotDoneText &amp; &quot;: expected &quot; &amp; If(String.IsNullOrEmpty(in_ExpectedType), &quot;no message of type E or A&quot;, &quot;a message of type '&quot; &amp; in_ExpectedType &amp; &quot;'&quot;) &amp; &quot;, but the status bar shows &quot; &amp; statusShown &amp; &quot;. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

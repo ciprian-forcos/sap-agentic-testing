@@ -1,0 +1,140 @@
+<!--
+  SetUp_StartSapAndLogOn.xaml.example
+  What it is: the full start state (skill 06, "Full form"). It closes any running SAP GUI, starts SAP GUI,
+  opens the connection from the connection list, and logs on.
+  The password is read inside the logon step from an Orchestrator Secret asset (Get Secret) into a SecureString
+  variable and handed to SAP Login as SecurePassword with IsSecure = True. It is never converted to text and never logged.
+  Get Secret has FolderPath set: a run from the local machine has no Orchestrator folder of its own and stops with
+  "A folder is required for this action" without it.
+  Used by: skill 06 (start state, full form). The test case calls it first, inside Try (see TestCase_Skeleton.xaml.example).
+  Copy to: Framework\SAP\SetUp_StartSapAndLogOn.xaml. Keep x:Class = Framework_SAP_SetUp_StartSapAndLogOn.
+  Arguments (all from the run arguments file or your project settings; never put a value as a default in a workflow, except in_LogonTimeoutSeconds = 60):
+    in_SapGuiProcessName      process name of SAP GUI, used to close it.
+    in_UserName               SAP user of the tests (not a secret, but keep it out of workflows and defaults).
+    in_PasswordAssetName      name of the Orchestrator Secret asset that holds the password. The person creates it.
+    in_PasswordAssetFolder    Orchestrator folder of that asset.
+    in_Client, in_Language    SAP client and logon language.
+    in_LogonTimeoutSeconds    seconds to wait for the logon screen.
+  Replace:
+    REPLACE_CONNECTION_LIST_WINDOW_SELECTOR the captured window that lists the SAP connections.
+    REPLACE_CONNECTION_ENTRY_SELECTOR       the captured entry of your connection in that list.
+    REPLACE_LOGON_WINDOW_SELECTOR           the captured logon window of the connection (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH          the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace each uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml" and the uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml". Capture the connection list as its own screen.
+  SAP GUI for Windows: the SAP activity Logon can open a connection by name instead of the double click.
+  It is not part of this file; get its default XAML with "uip rpa activities get-default-xaml" first.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_SetUp_StartSapAndLogOn" this:Framework_SAP_SetUp_StartSapAndLogOn.in_LogonTimeoutSeconds="60" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_SapGuiProcessName" Type="InArgument(x:String)" />
+    <x:Property Name="in_UserName" Type="InArgument(x:String)" />
+    <x:Property Name="in_PasswordAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_PasswordAssetFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_Client" Type="InArgument(x:String)" />
+    <x:Property Name="in_Language" Type="InArgument(x:String)" />
+    <x:Property Name="in_LogonTimeoutSeconds" Type="InArgument(x:Double)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Set up: close SAP GUI, start it, open the connection, log on">
+    <TryCatch DisplayName="Close any running SAP GUI so the test starts from scratch">
+      <TryCatch.Try>
+        <Sequence DisplayName="Close SAP GUI and wait">
+          <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="All" DisplayName="Close SAP GUI (start from scratch)" ProcessName="[in_SapGuiProcessName]" />
+          <Delay DisplayName="Wait for SAP GUI to close" Duration="00:00:03" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <ui:LogMessage DisplayName="Log that SAP GUI could not be closed" Level="Warn" Message="[&quot;SetUp - closing SAP GUI failed: &quot; &amp; exception.Message]" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Start SAP GUI and open the connection from the connection list" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="IfNotOpen" ScopeGuid="e326d807-1d47-465e-b3ee-7a3c54484ca7" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NClick ActivateBefore="True" ClickType="Double" DisplayName="Double-click the SAP connection" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_CONNECTION_ENTRY_SELECTOR" ScopeSelectorArgument="REPLACE_CONNECTION_LIST_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_CONNECTION_LIST_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP logon screen" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="756a6003-e8f6-4ce7-9f07-5742f63b6933" Timeout="[in_LogonTimeoutSeconds]" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="ss:SecureString" Name="sapPassword" />
+              <Variable x:TypeArguments="x:String" Name="statusType" />
+              <Variable x:TypeArguments="x:String" Name="statusNumber" />
+              <Variable x:TypeArguments="x:String" Name="statusText" />
+            </Sequence.Variables>
+            <ui:GetSecret TimeoutMS="{x:Null}" AssetName="[in_PasswordAssetName]" DisplayName="Get SAP password from Orchestrator (secure value)" FolderPath="[in_PasswordAssetFolder]" Secret="[sapPassword]" />
+            <uix:NSAPLogin Client="[in_Client]" DisplayName="Log on to SAP" IsSecure="True" Language="[in_Language]" Option="Multiple" SecurePassword="[sapPassword]" Username="[in_UserName]" Version="V5" />
+            <uix:NSAPReadStatusbar MessageData="{x:Null}" MessageId="{x:Null}" DisplayName="Read the logon result" MessageNumber="[statusNumber]" MessageText="[statusText]" MessageType="[statusType]" Version="V5" />
+            <If Condition="[If(statusType, &quot;&quot;) = &quot;E&quot; OrElse If(statusType, &quot;&quot;) = &quot;A&quot;]" DisplayName="If SAP refused the logon">
+              <If.Then>
+                <Throw DisplayName="Stop with the logon error" Exception="[New BusinessRuleException(&quot;SAP logon failed: [&quot; &amp; statusType &amp; &quot;] &quot; &amp; If(statusNumber, &quot;&quot;) &amp; &quot; &quot; &amp; If(statusText, &quot;&quot;))]" />
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_LOGON_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

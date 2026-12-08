@@ -1,0 +1,206 @@
+<!--
+  Component_TableItem.xaml.example
+  What it is: one item line in an SAP table control, with the SAP activity Table Cell Scope. Only ONE element is captured:
+  the table itself. Each cell is one Table Cell Scope with the table as its target:
+    scope 1: column by header text "Material", row = first empty row (RowType FirstEmptyRow). The found row index is
+             written to itemRow (TableRow output; the variable type must be s:UInt32, x:UInt32 does not load).
+    scope 2: column "Order Quantity", row by index (RowType Index, RowIndex = itemRow).
+  Inside each scope: Type Into, then Get Text, with NO target of their own. They work on the cell the scope selected.
+  Then one Verify Expression lists every value read back ("mismatches" pattern), then Enter, then the status bar,
+  then the cells are read again by row index after Enter (SAP may change or determine values).
+  For a known row use RowType="Index" with RowIndex="[CUInt(in_RowIndex)]" on scope 1 too. The first line is not always row 0:
+  check on the live screen.
+  Validation may warn "The entered selector is not a valid SAP selector" on the column names of an empty table.
+  The run resolves the header texts; keep them.
+  Example screen: item lines of 'Create Standard Order: Overview' in VA01.
+  Used by: skill 05 (Tables), skill 04 (step 8b to 8f).
+  Copy to: Components\SAP\REPLACE_TCODE_AddItem.xaml (for example VA01_AddItem.xaml) and set x:Class to the same path
+  with underscores. x:Class must be unique in the project.
+  Needs: Framework\SAP\ReadStatusBar.xaml.
+  Replace:
+    REPLACE_ITEM_TABLE_SELECTOR      the captured table element (the SAP table control ID of the item lines, on all four scopes).
+    REPLACE_ENTER_BUTTON_SELECTOR    the captured Enter / Continue button of the toolbar.
+    REPLACE_SESSION_WINDOW_SELECTOR  the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH   the path of the SAP GUI program on the robot machine.
+    ColumnName values, if your column headers have other texts (logon language).
+  Selectors come from your own capture only: replace each uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml" for the table element, and uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml". An empty table has no cell elements: capture and register the table only.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Components_SAP_REPLACE_TCODE_AddItem" this:Components_SAP_REPLACE_TCODE_AddItem.in_VerificationNumber="07" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Material" Type="InArgument(x:String)" />
+    <x:Property Name="in_Quantity" Type="InArgument(x:String)" />
+    <x:Property Name="in_VerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="out_Material" Type="OutArgument(x:String)" />
+    <x:Property Name="out_Quantity" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Add one item line: type and read back per cell, verify, Enter, read again">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:UInt32" Name="itemRow" />
+      <Variable x:TypeArguments="x:String" Name="readMaterial" />
+      <Variable x:TypeArguments="x:String" Name="readQuantity" />
+      <Variable x:TypeArguments="x:String" Name="enteredData" />
+      <Variable x:TypeArguments="x:String" Name="mismatches" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to enter the item" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="941eab2b-e0bd-4718-8c92-a8010f103c3f" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPTableCellScope ColumnNames="{x:Null}" ColumnName="Material" DisplayName="Material cell of the first empty row" HealingAgentBehavior="SameAsCard" RowType="FirstEmptyRow" TableRow="[itemRow]" Version="V5">
+              <uix:NSAPTableCellScope.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do">
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type material" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_Material]" Version="V5" />
+                    <uix:NGetText DisplayName="Read back the material SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readMaterial]" Version="V5" />
+                  </Sequence>
+                </ActivityAction>
+              </uix:NSAPTableCellScope.Body>
+              <uix:NSAPTableCellScope.Target>
+                <uix:TargetAnchorable ElementType="Table" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ITEM_TABLE_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NSAPTableCellScope.Target>
+            </uix:NSAPTableCellScope>
+            <uix:NSAPTableCellScope ColumnNames="{x:Null}" ColumnName="Order Quantity" DisplayName="Order quantity cell of the same row" HealingAgentBehavior="SameAsCard" RowIndex="[itemRow]" RowType="Index" Version="V5">
+              <uix:NSAPTableCellScope.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do">
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type order quantity" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_Quantity]" Version="V5" />
+                    <uix:NGetText DisplayName="Read back the order quantity SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readQuantity]" Version="V5" />
+                  </Sequence>
+                </ActivityAction>
+              </uix:NSAPTableCellScope.Body>
+              <uix:NSAPTableCellScope.Target>
+                <uix:TargetAnchorable ElementType="Table" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ITEM_TABLE_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NSAPTableCellScope.Target>
+            </uix:NSAPTableCellScope>
+            <Assign DisplayName="List the item data SAP shows before Enter">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[enteredData]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["Material - " &amp; If(readMaterial, "").Trim() &amp; "; Order Quantity - " &amp; If(readQuantity, "").Trim()]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="List every item field whose value differs from the test data">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[mismatches]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Join("; ", New String() { If(If(readMaterial, "").Trim() = in_Material, Nothing, "Material: expected '" &amp; in_Material &amp; "', SAP shows '" &amp; If(readMaterial, "").Trim() &amp; "'"), If(If(readQuantity, "").Trim() = in_Quantity, Nothing, "Order Quantity: expected '" &amp; in_Quantity &amp; "', SAP shows '" &amp; If(readQuantity, "").Trim() &amp; "'") }.Where(Function(m) m IsNot Nothing))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should enter the test data in the item line (table row &quot; &amp; (itemRow + 1UI).ToString() &amp; &quot;) of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter, so that SAP prices the item the test asked for: Material - &quot; &amp; in_Material &amp; &quot;; Order Quantity - &quot; &amp; in_Quantity]" ContinueOnFailure="False" DisplayName="Verify that every value SAP shows in the item line equals the test data before Enter is pressed (stops the test before Enter if one differs)" Expression="[String.IsNullOrEmpty(mismatches)]" KeepScreenshots="True" OutputMessageFormat="[If(String.IsNullOrEmpty(mismatches), &quot;Entered test data in the item line: &quot; &amp; enteredData &amp; &quot;. Every value read back from SAP equals the test data, so the test presses Enter.&quot;, &quot;Did not enter the test data correctly in the item line: &quot; &amp; mismatches &amp; &quot;. Values read back from SAP: &quot; &amp; enteredData &amp; &quot;. The test stops before Enter.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Enter" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ENTER_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read the status bar message after Enter" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">Item line after Enter</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">False</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[out_StatusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[out_StatusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[out_StatusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to read the item line after Enter" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="4837bfe4-89e7-4318-858a-4509f78fdf4a" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NSAPTableCellScope ColumnNames="{x:Null}" ColumnName="Material" DisplayName="Material cell of the item row after Enter" HealingAgentBehavior="SameAsCard" RowIndex="[itemRow]" RowType="Index" Version="V5">
+              <uix:NSAPTableCellScope.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do">
+                    <uix:NGetText DisplayName="Read the material SAP shows after Enter" HealingAgentBehavior="SameAsCard" TextString="[out_Material]" Version="V5" />
+                  </Sequence>
+                </ActivityAction>
+              </uix:NSAPTableCellScope.Body>
+              <uix:NSAPTableCellScope.Target>
+                <uix:TargetAnchorable ElementType="Table" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ITEM_TABLE_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NSAPTableCellScope.Target>
+            </uix:NSAPTableCellScope>
+            <uix:NSAPTableCellScope ColumnNames="{x:Null}" ColumnName="Order Quantity" DisplayName="Order quantity cell of the item row after Enter" HealingAgentBehavior="SameAsCard" RowIndex="[itemRow]" RowType="Index" Version="V5">
+              <uix:NSAPTableCellScope.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do">
+                    <uix:NGetText DisplayName="Read the order quantity SAP shows after Enter" HealingAgentBehavior="SameAsCard" TextString="[out_Quantity]" Version="V5" />
+                  </Sequence>
+                </ActivityAction>
+              </uix:NSAPTableCellScope.Body>
+              <uix:NSAPTableCellScope.Target>
+                <uix:TargetAnchorable ElementType="Table" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ITEM_TABLE_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NSAPTableCellScope.Target>
+            </uix:NSAPTableCellScope>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

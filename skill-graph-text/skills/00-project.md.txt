@@ -1,0 +1,43 @@
+# 00 Project and packages
+
+## Purpose
+One Studio test project that the whole team can open and build: the agreed project type, the agreed package versions, and the files every skill reads.
+
+## Use when
+Before the first build round, or when the project does not validate after it was opened on another machine.
+
+## Needs first
+None.
+
+## Inputs
+- The package versions the team agreed on (from `sap-testing-conventions.md`, or ask the person).
+- The Studio version on this machine.
+
+## Do
+1. If a project exists: read `project.json`. Report the project type, the language, and the version of each package. Change nothing yet.
+2. If no project exists and the person asked for one: create a test automation project with the `uipath-rpa` skill (`uip rpa init`; check the options with `--help`). Use the standard test automation template, cross-platform, unless the person names another one. The project folder is the folder that holds `project.json`. If `skill-graph/` was pulled before the project existed, move it into the project folder now, so that it sits beside `project.json`.
+3. Compare the package versions with the agreed versions. A new project takes the newest versions, which may differ. Set the agreed versions with the `uipath-rpa` skill and say which ones you changed. The agreed versions are in the table "Package versions" of `sap-testing-conventions.md`. The person may also name a project to take them from: read its `project.json`. If no versions are agreed, keep what is there. In every case write the versions of this project into that table, and tell the person.
+4. Check that the UI automation package is in the project. The SAP activities (logon, status bar, table) are part of it.
+5. Copy `templates/my-test-case.md`, `templates/sap-testing-conventions.md` and `templates/environment.md` into the project folder, if they are not there. Never overwrite a file that is there.
+6. Copy the shared workflows from `examples/code/` into the project, at the paths their header comments name, and remove `.example` from the file name: call a transaction, verify a screen title, read the status bar. The other examples call them.
+7. Validate the project with the `uipath-rpa` skill. Fix every error before the first round. An error in a file under `skill-graph/` means that an example was copied without filling its `REPLACE_` values, or that an example lost its `.example` ending.
+
+## Done when
+- `project.json` shows the agreed versions, and no package was changed without a line in the report.
+- The project validates.
+- `my-test-case.md`, `sap-testing-conventions.md` and `environment.md` are in the project folder.
+- If `environment.md` is empty, the person was told that `15-environment.md` comes next.
+
+## Report back
+Project type, language, each package with its version, what you changed.
+
+## Never
+- Do not change the project type or the language of an existing project.
+- Do not upgrade a package because a newer version exists.
+- Do not create a second project when one exists.
+
+## Example code
+- `examples/cli-commands.md`: the command lines for init, package versions, validate and build.
+
+## Next
+`15-environment.md`, `02-test-case-steps.md`, `04-build-one-screen.md`

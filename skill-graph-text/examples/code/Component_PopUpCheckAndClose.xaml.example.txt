@@ -1,0 +1,160 @@
+<!--
+  Component_PopUpCheckAndClose.xaml.example
+  What it is: one SAP pop-up, handled as its own step through its own window. The pop-up is a separate window, so it
+  gets its own Use Application/Browser with the pop-up window as target, never the session window.
+    1. Look for the pop-up: Use Application/Browser on the pop-up window with a short Timeout, inside Try Catch.
+       If the window appears, out_PopupShown = True. If not, the Catch logs it and the test goes on.
+    2. If shown: read the pop-up text (Get Text), verify that it contains the expected part, then close the pop-up
+       with its button (Click). Closing is a step of its own, after the verification.
+    3. If not shown and in_PopupRequired = True: one Verify Expression fails and stops the test.
+  Example pop-ups: 'Delete Order Processing' after Sales Document > Delete in VA02 (text line SPOP-TEXTLINE1,
+  button Yes = SPOP-OPTION1), or the credit check pop-up after Save in VA01.
+  For a pop-up that shows a list (for example credit check messages), read the number of lines with
+  Get Attribute, attribute "rowCount", on the list element instead of Get Text.
+  Used by: skill 05 (Pop-ups), skill 12 (Do, step 2). CleanUp_DeleteDocument.xaml.example uses the same pattern.
+  Copy to: Components\SAP\REPLACE_TCODE_PopUp_REPLACE_Name.xaml and set x:Class to the same path with underscores.
+  x:Class must be unique in the project.
+  Replace:
+    REPLACE_POPUP_WINDOW_SELECTOR      the captured pop-up window (capture it while the pop-up is open; its own screen).
+    REPLACE_POPUP_TEXT_SELECTOR        the captured text line of the pop-up.
+    REPLACE_POPUP_BUTTON_SELECTOR      the captured button that closes the pop-up the way the test needs (Yes, Continue).
+    REPLACE_SAPGUI_EXECUTABLE_PATH     the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace each uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml", and uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml" for the pop-up screen.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Components_SAP_REPLACE_TCODE_PopUp_REPLACE_Name" this:Components_SAP_REPLACE_TCODE_PopUp_REPLACE_Name.in_PopupTimeoutSeconds="10" this:Components_SAP_REPLACE_TCODE_PopUp_REPLACE_Name.in_PopupRequired="True" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_PopupTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedTextPart" Type="InArgument(x:String)" />
+    <x:Property Name="in_ButtonName" Type="InArgument(x:String)" />
+    <x:Property Name="in_VerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_PopupTimeoutSeconds" Type="InArgument(x:Double)" />
+    <x:Property Name="in_PopupRequired" Type="InArgument(x:Boolean)" />
+    <x:Property Name="out_PopupShown" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_PopupText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Check the pop-up through its own window, then close it as its own step">
+    <Assign DisplayName="Start with no pop-up seen">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_PopupShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+      </Assign.Value>
+    </Assign>
+    <TryCatch DisplayName="Look for the pop-up window">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try">
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use the pop-up window if SAP shows it" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="2f6b0a4e-7c1d-4b8e-9a35-5d0c6e1f8a21" Timeout="[in_PopupTimeoutSeconds]" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do">
+                  <Assign DisplayName="Note that SAP shows the pop-up">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[out_PopupShown]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_POPUP_WINDOW_SELECTOR" Version="V3" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="notFound" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch">
+              <ui:LogMessage DisplayName="Note that SAP showed no pop-up" Level="Info" Message="[&quot;SAP showed no pop-up '&quot; &amp; in_PopupTitle &amp; &quot;' within &quot; &amp; in_PopupTimeoutSeconds.ToString() &amp; &quot; s.&quot;]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <If Condition="[out_PopupShown]" DisplayName="If SAP shows the pop-up">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use the pop-up window" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="8d3e5f17-2a64-4c9b-b0e8-6f4a1c7d2e93" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do">
+                  <uix:NGetText DisplayName="Read the text of the pop-up" HealingAgentBehavior="SameAsCard" TextString="[out_PopupText]" Version="V5">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_POPUP_TEXT_SELECTOR" ScopeSelectorArgument="REPLACE_POPUP_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should show the pop-up '&quot; &amp; in_PopupTitle &amp; &quot;' with a text that contains '&quot; &amp; in_ExpectedTextPart &amp; &quot;', so that the test can close it with &quot; &amp; in_ButtonName]" ContinueOnFailure="False" DisplayName="Verify the pop-up text read from SAP (stops the test before the pop-up is closed if it differs)" Expression="[If(out_PopupText, &quot;&quot;).Contains(in_ExpectedTextPart)]" KeepScreenshots="True" OutputMessageFormat="[If(If(out_PopupText, &quot;&quot;).Contains(in_ExpectedTextPart), &quot;Showed the pop-up '&quot; &amp; in_PopupTitle &amp; &quot;' with the text '&quot; &amp; If(out_PopupText, &quot;&quot;).Trim() &amp; &quot;' (expected it to contain '&quot; &amp; in_ExpectedTextPart &amp; &quot;'). The test closes it with &quot; &amp; in_ButtonName &amp; &quot;.&quot;, &quot;Did not show the expected text in the pop-up '&quot; &amp; in_PopupTitle &amp; &quot;': expected it to contain '&quot; &amp; in_ExpectedTextPart &amp; &quot;', but SAP shows '&quot; &amp; If(out_PopupText, &quot;&quot;).Trim() &amp; &quot;'. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Close the pop-up with its button" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_POPUP_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_POPUP_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_POPUP_WINDOW_SELECTOR" Version="V3" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <If Condition="[in_PopupRequired]" DisplayName="If the test needs the pop-up">
+          <If.Then>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should show the pop-up '&quot; &amp; in_PopupTitle &amp; &quot;', so that the test can close it with &quot; &amp; in_ButtonName]" ContinueOnFailure="False" DisplayName="Verify that SAP showed the pop-up the test needs (stops the test)" Expression="[out_PopupShown]" KeepScreenshots="True" OutputMessageFormat="[&quot;Did not show the pop-up '&quot; &amp; in_PopupTitle &amp; &quot;' within &quot; &amp; in_PopupTimeoutSeconds.ToString() &amp; &quot; s (expected it). The test stops here.&quot;]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+          </If.Then>
+        </If>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

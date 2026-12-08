@@ -1,0 +1,37 @@
+# 13 Queue as ledger
+
+## Purpose
+An Orchestrator queue that holds one entry per document created by a test. It answers one question at any time: what did our tests leave in SAP? It also hands document numbers from one test case to the next.
+
+## Use when
+Tests save documents, and the clean-up or the next test may run in another run, on another machine or on another day.
+
+## Needs first
+`12-create-and-clean-up.md`
+
+## Do
+1. The queue is created once, by the person or on their request with the `uipath-platform` skill: unique references enforced, no automatic retry.
+2. Add the entry directly after SAP confirms the save. Reference: the unique reference of the run. Content: document type, document number, the test data, date and time, the name of the test.
+3. Read the entry back and verify it, as a numbered step of the test ("Should record the saved document in the queue, so that it can be verified and reversed later"). The entry may not be readable at once: repeat the read a few times with a short wait.
+4. The clean-up closes the entry after it has verified the result in SAP:
+   - Successful: the document was removed or reversed, and that was verified. Put the SAP message in the output.
+   - Failed (business): the clean-up could not remove the document. Name the document and the reason.
+5. Meaning of the status: New = the document exists in SAP. Successful = removed or reversed. Failed = left behind.
+6. A later test case that needs the document reads its number from the queue by reference. It does not take it from a variable of another run and it does not search in SAP.
+7. Put the queue name and its folder in the project settings, not inside the workflows.
+
+## Done when
+- Every saved document has an entry, added before any later step can fail.
+- After a run, no entry of that run is New or In Progress, unless the document is meant to stay for a later test.
+- A person can list the queue and see which documents are still in SAP.
+
+## Report back
+The entry reference, its content, and its final status.
+
+## Never
+- Do not retry a failed entry automatically: a second run must not create a second copy.
+- Do not set an entry to Successful before the removal is verified in SAP.
+- Do not store passwords or personal data in an entry.
+
+## Next
+`14-suites.md`

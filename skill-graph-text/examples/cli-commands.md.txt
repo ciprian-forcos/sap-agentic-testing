@@ -1,0 +1,156 @@
+# Command lines for the build loop
+
+The `uip` commands for one round: check the project, write the code, validate, build, run, read the result. Then the commands for the live capture of SAP screens.
+
+Values in `<angle brackets>` are yours. Lines marked **Not confirmed** were not checked against the `--help` of the command. Check them with `--help` before you rely on them.
+
+## How to call the commands
+
+- Run every command from the project folder, or add `--project-dir <project folder>`. The `uip rpa uia …` commands appear in `--help` only when the current folder is a project folder.
+- When a command refuses an option, read its `--help`. Do not guess. The options differ between commands.
+- Use a bash shell for loops over several commands. In zsh an unquoted variable with spaces is not split into words.
+
+## Project
+
+Create a test automation project (only when the person asked for a new one):
+
+```bash
+uip rpa init --name <ProjectName> --template-id TestAutomationProjectTemplate --location <parent folder> --expression-language VisualBasic --target-framework Portable
+```
+
+Read the versions of a package, then pin the agreed version:
+
+```bash
+uip rpa packages versions --package-id UiPath.UIAutomation.Activities
+uip rpa packages install --packages 'id=UiPath.UIAutomation.Activities,version=<agreed version>,runtimeRule=strict'
+```
+
+A new project takes the newest package versions. Pin the agreed versions with `runtimeRule=strict` before the first round.
+
+## Validate and build
+
+Validate one file, then the whole project:
+
+```bash
+uip rpa validate --file-path "Tests\<TestCaseName>.xaml"
+uip rpa validate --min-severity error
+uip rpa build
+```
+
+Expected warnings: on a Table Cell Scope, validation can warn "The entered selector is not a valid SAP selector" for the column name. The run resolves the column by its header text. Keep the column name.
+
+## Run
+
+Run one test case with an arguments file:
+
+```bash
+uip rpa run --file-path "Tests\<TestCaseName>.xaml" --input-arguments-file <arguments file>.json
+```
+
+The arguments file is one JSON object with the argument names and values:
+
+```json
+{
+  "in_TransactionCode": "VA01",
+  "in_LeaveSapOpen": false
+}
+```
+
+**Not confirmed:** the help says that the file holds "the entire --input-arguments payload". The object form above is how the file is used in practice. Check it on your version with one argument first.
+
+One argument without a file:
+
+```bash
+uip rpa run --file-path "Tests\<TestCaseName>.xaml" --input-arguments 'in_ExpectedInitialScreenTitle=Create Sales Documents'
+```
+
+Use this for a proof of check (`skills/09-proof-of-check.md`): a wrong expected value for this run only, no file changed.
+
+Where the verifications are:
+- The result at the end of the output (`hasErrors`, `errorMessage`) gives only the overall verdict.
+- Every verification is one log line of level Information before that result, with its title and its message. Read the steps there.
+- Add `--execution-log-level Information` if your default level hides them. **Not confirmed:** the default level.
+
+## Capture SAP screens from the live session
+
+A capture and a run cannot work at the same time. A capture that starts during a run waits for Studio and stops after about a minute. To capture a screen that only the test reaches: run the test with `in_LeaveSapOpen = true`, wait until the run has ended, then capture.
+
+List the open windows (no argument):
+
+```bash
+uip rpa uia snapshot capture
+```
+
+Capture the element tree of one window, by its reference from the list:
+
+```bash
+uip rpa uia snapshot capture w3
+```
+
+The tree is written to a file in a new folder under `.local/.uia/.interact/output`, or to `--folder-path <folder>`.
+
+Read the SAP status bar of a window without a workflow:
+
+```bash
+uip rpa uia interact sap read-statusbar w3
+```
+
+Forget all references of earlier captures:
+
+```bash
+uip rpa uia reset
+```
+
+## Register elements in the Object Repository
+
+```bash
+uip rpa uia object-repository create-app --name "SAP GUI"
+uip rpa uia object-repository get-screens
+uip rpa uia object-repository create-screen --app-reference-id <app reference> --definition-file-path <screen definition file>
+uip rpa uia object-repository create-elements --screen-reference-id <screen reference> --definition-file-paths "<element 1 file>,<element 2 file>"
+uip rpa uia object-repository get-elements --screen-reference-id <screen reference>
+```
+
+Turn captured element references into definitions for the repository:
+
+```bash
+uip rpa uia target-anchorable resolve-defaults --refs '<JSON array>' --window-definition-file-path <screen definition file> --window-ref w3
+```
+
+**Not confirmed:** the form of one entry in the `--refs` array. The help does not describe it. In practice each entry needs a reference, a name and a definition file path; without the definition file path the command stops with "missing definitionFilePath". Read the `uipath-rpa` skill for the exact form.
+
+## Put a captured element into an activity
+
+Get the activity target (`uix:TargetAnchorable`) for one or more elements:
+
+```bash
+uip rpa uia object-repository get-elements-xaml --reference-ids "<element reference 1>,<element reference 2>"
+```
+
+Get the application target (`uix:TargetApp`) of a screen:
+
+```bash
+uip rpa uia object-repository get-screen-xaml --reference-id <screen reference>
+```
+
+Replace the whole `uix:TargetAnchorable` or `uix:TargetApp` element of the example files in `examples/code/` with this output.
+
+## Look up an activity before its first use
+
+```bash
+uip rpa activities find --query "SAP table cell"
+uip rpa activities get-default-xaml --activity-class-name UiPath.UIAutomationNext.Activities.NSAPTableCellScope
+```
+
+Use `--activity-class-name`, not `--class`. **Not confirmed:** whether the short class name (`NSAPTableCellScope`) is also accepted; use the full name that `activities find` returns.
+
+## Known traps
+
+- `uip rpa uia snapshot capture`, `uip rpa uia interact …` and `uip rpa uia object-repository …` do not take `--output`. Their output is plain text. To keep it, redirect it to a file: `… > capture.txt`. Commands such as `run`, `validate`, `build` and `activities …` take `--output`.
+- The Object Repository commands are under `uip rpa uia object-repository`, not `uip rpa object-repository`.
+- A capture and a run exclude each other. Capture only after the run has ended.
+- Element references (`w3`, `e12`) are valid until the next capture. A new capture of a top-level window replaces the references of the earlier capture. Capture again directly before you act on an element.
+- An empty table row has no cell elements in the capture. Register only the table and use Table Cell Scope (`examples/code/Component_TableItem.xaml.example`).
+- If a captured element cannot be attached to an activity, take its `get-elements-xaml` output and put it into the activity. It is still a captured selector.
+- Get Secret without its folder: on a run from the local machine it stops with "A folder is required for this action. Error code: 1101". Set `FolderPath` (`examples/code/SetUp_StartSapAndLogOn.xaml.example`).
+- In a workflow variable of type unsigned integer for a table row, write `s:UInt32` (with `xmlns:s` for System). `x:UInt32` does not load.

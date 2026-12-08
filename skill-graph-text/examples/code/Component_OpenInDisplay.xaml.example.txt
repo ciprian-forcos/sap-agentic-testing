@@ -1,0 +1,172 @@
+<!--
+  Component_OpenInDisplay.xaml.example
+  What it is: open a saved document in the display transaction (for example VA03) and read what SAP stored.
+    1. Type the document number, read it back, verify it (mini test), then Continue.
+    2. Read the status bar. out_Found = no message of type E or A.
+    3. If found and in_CheckStoredData = True: read the stored values and verify them all in one Verify Expression ("mismatches" pattern).
+       If not found: no verification here. The caller decides: after Save the caller stops the test,
+       after a delete the caller expects "not found" (see CleanUp_DeleteDocument.xaml.example).
+  The test case calls Framework\SAP\CallTransaction.xaml and VerifyScreenTitle.xaml.example ('Display Sales Documents')
+  before this component.
+  Used by: skill 12 (Do, steps 5 and 6).
+  Copy to: Components\SAP\VA03_OpenInDisplay.xaml. Keep x:Class = Components_SAP_VA03_OpenInDisplay.
+  CleanUp_DeleteDocument.xaml.example invokes this exact path. For another display transaction, copy it under another name
+  and set x:Class to the same path with underscores (x:Class must be unique in the project).
+  Needs: Framework\SAP\ReadStatusBar.xaml.
+  Replace:
+    REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR  the captured document number field of the initial screen (for example VBAK-VBELN).
+    REPLACE_CONTINUE_BUTTON_SELECTOR        the captured Enter / Continue button of the toolbar.
+    REPLACE_STORED_FIELD_SELECTOR           the captured field of the display screen to check (for example KUAGV-KUNNR).
+                                            Add one Get Text and one line in "mismatches" per field.
+    REPLACE_SESSION_WINDOW_SELECTOR         the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH          the path of the SAP GUI program on the robot machine.
+  Selectors come from your own capture only: replace each uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml", and uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml".
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Components_SAP_VA03_OpenInDisplay" this:Components_SAP_VA03_OpenInDisplay.in_VerificationNumber="12" this:Components_SAP_VA03_OpenInDisplay.in_CheckStoredData="True" this:Components_SAP_VA03_OpenInDisplay.in_StoredVerificationNumber="13" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DocumentNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_ExpectedStoredValue" Type="InArgument(x:String)" />
+    <x:Property Name="in_StoredFieldLabel" Type="InArgument(x:String)" />
+    <x:Property Name="in_VerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_CheckStoredData" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_StoredVerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="out_Found" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_StoredValue" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Open the document in the display transaction and read what SAP stored">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="readDocumentNumber" />
+      <Variable x:TypeArguments="x:String" Name="storedData" />
+      <Variable x:TypeArguments="x:String" Name="mismatches" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to enter the document number" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="c41d8a6e-3f27-4b95-8e0a-7d2c6b1f9e48" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type the document number" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_DocumentNumber]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NGetText DisplayName="Read back the document number SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readDocumentNumber]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_DOCUMENT_NUMBER_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should enter document &quot; &amp; in_DocumentNumber &amp; &quot; in the document number field and read the same value back from SAP before pressing Continue, so that SAP opens the document this test created&quot;]" ContinueOnFailure="False" DisplayName="Verify that the document number SAP shows equals the test data before Continue (stops the test if it differs)" Expression="[If(readDocumentNumber, &quot;&quot;).Trim() = in_DocumentNumber]" KeepScreenshots="True" OutputMessageFormat="[If(If(readDocumentNumber, &quot;&quot;).Trim() = in_DocumentNumber, &quot;Entered document &quot; &amp; in_DocumentNumber &amp; &quot;: SAP shows '&quot; &amp; If(readDocumentNumber, &quot;&quot;).Trim() &amp; &quot;' (expected '&quot; &amp; in_DocumentNumber &amp; &quot;'). The test presses Continue.&quot;, &quot;Did not enter the document number correctly: expected '&quot; &amp; in_DocumentNumber &amp; &quot;', but SAP shows '&quot; &amp; If(readDocumentNumber, &quot;&quot;).Trim() &amp; &quot;'. The test stops before Continue.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Continue" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_CONTINUE_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read the status bar message after Continue" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">Display: open document</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">False</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[out_StatusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[out_StatusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[out_StatusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Note whether SAP opened the document">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_Found]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[Not (If(out_StatusType, "") = "E" OrElse If(out_StatusType, "") = "A")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[out_Found AndAlso in_CheckStoredData]" DisplayName="If SAP opened the document and the caller wants the stored data checked">
+      <If.Then>
+        <Sequence DisplayName="Then">
+          <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to read the displayed document" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="7e9b2d40-58a1-4c3f-b6d7-1a0e9c8f4b25" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do">
+                  <uix:NGetText DisplayName="Read the stored value SAP shows" HealingAgentBehavior="SameAsCard" TextString="[out_StoredValue]" Version="V5">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_STORED_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+            </uix:NApplicationCard.TargetApp>
+          </uix:NApplicationCard>
+          <Assign DisplayName="List the stored data SAP shows">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[storedData]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_StoredFieldLabel &amp; " - " &amp; If(out_StoredValue, "").Trim()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="List every stored field whose value differs from the test data">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[mismatches]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[String.Join("; ", New String() { If(If(out_StoredValue, "").Trim() = in_ExpectedStoredValue, Nothing, in_StoredFieldLabel &amp; ": expected '" &amp; in_ExpectedStoredValue &amp; "', SAP shows '" &amp; If(out_StoredValue, "").Trim() &amp; "'") }.Where(Function(m) m IsNot Nothing))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_StoredVerificationNumber &amp; &quot; Should show the stored data of document &quot; &amp; in_DocumentNumber &amp; &quot; in the display transaction, so that the saved document holds the test data: &quot; &amp; in_StoredFieldLabel &amp; &quot; - &quot; &amp; in_ExpectedStoredValue]" ContinueOnFailure="False" DisplayName="Verify that every stored value SAP shows equals the test data (stops the test if one differs)" Expression="[String.IsNullOrEmpty(mismatches)]" KeepScreenshots="True" OutputMessageFormat="[If(String.IsNullOrEmpty(mismatches), &quot;Showed the stored data of document &quot; &amp; in_DocumentNumber &amp; &quot;: &quot; &amp; storedData &amp; &quot;. Every value equals the test data.&quot;, &quot;Did not store the test data in document &quot; &amp; in_DocumentNumber &amp; &quot;: &quot; &amp; mismatches &amp; &quot;. Values SAP shows: &quot; &amp; storedData &amp; &quot;. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

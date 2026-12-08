@@ -1,0 +1,56 @@
+# 02 Test case steps
+
+## Purpose
+A test case written as numbered manual steps with expected results. It is the agreement between the person who knows the process, the tester and the agent. It is reviewed before anything is built.
+
+## Use when
+The person asks for a test case, for manual steps, or wants to put the steps of `my-test-case.md` into Test Manager.
+
+## Needs first
+`01-requirement.md`, `03-conditions.md`
+
+## Inputs
+- `my-test-case.md` (template in `templates/my-test-case.md`).
+- The requirement key.
+
+## Do
+1. Read `my-test-case.md`. If the Steps table is empty, ask the person to run the transaction once by hand and to describe each action and what SAP showed. Do not invent steps, screen titles or messages.
+2. Write one step per action on a screen. Number the steps 01, 02, 03 in run order.
+3. Give every step an expected result that names something SAP shows: a screen title in quotes, a field value, a status bar message with its type.
+4. Make sure these steps exist:
+   - one step for the start state (step 01);
+   - one step after each new screen opens;
+   - one step after a screen is filled and before it is submitted ("the fields show the test data before Enter is pressed");
+   - one step after each submit.
+5. Put every value in the Test data table. A step refers to the field, not to the value.
+6. Write the precondition and the postcondition as `03-conditions.md` says.
+7. Check: if every expected result is met, is the requirement met? If not, add the missing step.
+8. Show the steps to the person and wait for a yes. This is the first review.
+9. On request, create the test case in Test Manager with the `uipath-test` skill: create the manual test case, set the precondition and postcondition, add one step per row with step text and expected result, keep the number at the start of the step text, assign the test case to the requirement.
+
+## Example
+| No. | Step | Expected result |
+|---|---|---|
+| 02 | Open transaction VA01 | SAP shows the initial screen 'Create Sales Documents' |
+| 03 | Enter the order type on the initial screen | The field shows the test data before Continue is pressed |
+| 04 | Press Continue | SAP shows the screen 'Create Standard Order: Overview' |
+
+The complete example is in `examples/va01-standard-order.md`.
+
+## Done when
+- Every step is one action and has an expected result.
+- Every expected result names something SAP shows.
+- No value is typed inside a step.
+- The person approved the steps.
+- If created in Test Manager: the test case has the same steps in the same order and is assigned to the requirement.
+
+## Report back
+The test case name, the number of steps, the key of the test case and the requirement it is assigned to.
+
+## Never
+- Do not build automation in this skill.
+- Do not write an expected result that cannot be seen on the screen ("the order is correct").
+- Do not put user names, passwords or personal data into the file.
+
+## Next
+`04-build-one-screen.md`, `07-verifications.md`

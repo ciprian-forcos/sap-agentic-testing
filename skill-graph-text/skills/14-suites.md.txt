@@ -1,0 +1,42 @@
+# 14 Suites, forward and reversal
+
+## Purpose
+A business process is a chain of documents. It is tested by a suite: several test cases that run in order. The removal of the chain is a second suite, the reversal, tested like any other process.
+
+## Use when
+A requirement covers more than one document, for example "A standard order is processed completely, from order to invoice."
+
+## Needs first
+`01-requirement.md`, `12-create-and-clean-up.md`, `13-queue-ledger.md`
+
+## Before you build
+1. Ask the person how far the suite may go on this SAP test system, and wait for the answer of the system owner. Each stage posts more:
+   - order and delivery: can be deleted again, nothing stays;
+   - goods issue: can only be reversed, material documents stay;
+   - invoice: can only be cancelled, billing and accounting documents stay.
+2. Check, read only, that the test user may open each transaction, that stock exists, and that the posting period is open. Opening a transaction proves only that the user may start it.
+
+## Do
+1. Two requirements: one for the forward process, one for the reversal ("A completed standard order can be reversed completely").
+2. One test case per document, each built with skills 02 to 09: its own steps, one screen per round, one verification per step.
+3. Forward suite, in order: create the order; create the delivery for the order; post the goods issue for the delivery; create the invoice for the delivery.
+4. Reversal suite, in the opposite order: cancel the invoice; reverse the goods issue; delete the delivery; delete the order. Each reversal is verified in the display transaction of its document.
+5. Hand-over: each test case reads the number of the preceding document from the ledger (`13-queue-ledger.md`) and records its own document there.
+6. In a suite, a test case does not delete what it created: the reversal suite does. Give the clean-up a switch for this.
+7. If a test case of the forward suite fails, its documents stay recorded as existing, and the reversal suite removes them.
+8. Put the test cases of each suite into one test set in Test Manager, in run order, assigned to the requirement.
+
+## Done when
+- After the forward suite and the reversal suite, the ledger shows no document that still exists without a reason.
+- Every document of the chain has a test case with numbered steps and verifications.
+
+## Report back
+For each run: every document created, its number, and its state after the reversal.
+
+## Never
+- Do not post a goods issue or an invoice without the person's yes for that stage.
+- Do not build a chain as one long test case.
+- Do not reverse or delete a document that the ledger does not list for these suites.
+
+## Next
+None. Go back to `01-requirement.md` for the next process.

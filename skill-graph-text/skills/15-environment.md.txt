@@ -1,0 +1,98 @@
+# 15 Environment
+
+## Purpose
+One file, `environment.md`, that holds the facts of the machine and the SAP system where the tests run. The skills read values from it. Workflow code never contains them. When the project moves to another system, this file changes and the workflows do not.
+
+## Use when
+- Before the first build in a project.
+- `environment.md` is missing, or a field is empty, or a line under "Permissions" is empty.
+- The project moves to another machine or to another SAP system (for example from the test system to the quality system).
+
+## Needs first
+`00-project.md`
+
+## Inputs
+- The project folder with `project.json`.
+- `environment.md` in the project folder. If it is not there, `templates/environment.md`.
+- The answers of the person, for what you cannot read.
+
+## Do
+
+### Read what can be read
+1. Look for `environment.md` in the project folder. If it is not there, copy `templates/environment.md` to the project folder. If it is there and filled in, show a summary of five lines and ask: "Is this still the machine and the SAP system where the tests will run?" If the answer is no, go to "Moving to another system".
+2. Read `project.json`. Note the project type, the compatibility, the expression language, each package with its version, and the Studio version if the file records it. Change nothing.
+3. Run `uip --version`.
+4. Run `uip login status`. Note only whether it is signed in. If it is not, write "no" and tell the person to sign in. Never sign in yourself.
+5. Detect the operating system: `uname -sm` on macOS and Linux, `ver` on Windows. Write the system, the version and the processor type. As a rule, Windows uses SAP GUI for Windows and macOS or Linux use SAP GUI for Java. Ask the person to confirm. Do not search the disk for SAP GUI.
+
+### Ask what cannot be read
+6. If the person already gave the answers in one message, take them from there and ask only what is missing. Otherwise ask one question at a time, in the order of the form: kind and version of SAP GUI; whether scripting is enabled on the machine and on the server; how a connection is opened; where the logon language is set; the connection entry name; system ID; client; logon language; release; title of the start screen; title of the session window; pop-ups after logon; number ranges; mandatory fields. Offer your guess for the person to confirm, if you have one. Accept "I do not know" and "n/a". Leave unknown fields empty and say who can answer (usually the administrator of the SAP system).
+7. Logon: ask whether a person logs on or a robot does. For a robot, ask for the name of the credential asset and the Orchestrator folder. Do not ask for the password, and do not read the asset. The person creates it.
+8. Permissions: ask each question of the section "Permissions" as written. If the test may save or delete, ask who agreed and on which date. If both answers are no, write `n/a: display only` in those two lines. Do not answer the questions yourself, and do not take an old answer from another system.
+9. Screen texts: do not invent them and do not ask the person to type them from memory. Fill a row when the person has run the step by hand (`02-test-case-steps.md`) or when a screen was built (`04-build-one-screen.md` reports the title and the message). A row that a step needs must be filled before that step is built.
+
+### Write and check
+10. Write the values into `environment.md` in the project folder. Keep the layout of the form.
+11. Read the file once more. There is no password, token or key. Every value belongs to one machine and one system. No field was filled with a guess that the person did not confirm.
+12. Show the file to the person and wait for a yes.
+
+### Stop rule
+13. If any line under "Permissions" is empty, stop. Write what is empty, ask the person the question, and do not build, capture or run anything. A "no" is a valid answer: then the steps that save or delete are not built (`12-create-and-clean-up.md`), and display-only work can start.
+14. Only the "Permissions" lines stop the work. Fields that can only be read with SAP open (scripting, the title of the start screen, the title of the session window, pop-ups, screen texts) may stay empty now. Fill each one in the round that first shows it, and list them as open in the report.
+
+## What changes between environments
+
+| What differs | Where it lives | Not here |
+|---|---|---|
+| Title of the SAP session window (system ID, client, session number) | One selector with a wildcard on the changing part (`05-sap-elements.md`). The pattern is in `environment.md`. | A fixed title in a selector or in a workflow |
+| Screen titles and messages (language, release) | The table "Screen texts" of `environment.md`. The test case takes them as arguments. | Text typed inside a verification |
+| Pop-ups at logon or on a screen (system configuration, user settings) | "Pop-ups after logon" in `environment.md`. Each pop-up is a captured screen with its own step. | A blind click that closes "whatever appears" |
+| Number ranges (internal or external, format) | `environment.md`. The unique reference is an argument. | A document number or a prefix in code |
+| Mandatory fields, hidden or renamed fields | `environment.md`, and the Test data table of `my-test-case.md`. Each value is an argument. | A field typed in a component for one system only |
+| Master data (customer, material, organisation) | The Test data table of `my-test-case.md`. | A value typed in an activity |
+| Credential asset and its folder | `environment.md` and the project settings. | A user name or a folder in a workflow |
+| Kind of SAP GUI (Windows or Java) | `environment.md`. Capture the elements again on the other kind, and do not assume that selectors carry over. | A selector copied by hand |
+| Package versions, project type | `project.json` and `sap-testing-conventions.md`. | |
+| What the test may save and delete | "Permissions" in `environment.md`. Asked again for every system. | An assumption from the last system |
+
+The rule: a difference between environments goes into `environment.md` or into an argument, never into workflow code. If you meet a difference that has no place yet in the form, add a row to the form, put the value there, and tell the person.
+
+## Moving to another system
+Use this when the project moves to another system, or to another machine.
+
+1. Change no workflow. Open `environment.md` and go through every section again with the person. Report each field as "same" or "changed".
+2. Re-read what can be read (steps 2 to 5). Re-ask everything under "SAP system", "Logon" and "Permissions". The agreement of the owner of the old system does not cover the new one.
+3. Re-capture:
+   - the connection entry, system ID, client and logon language;
+   - the credential asset name and folder;
+   - every text under "Screen texts": check each on the screen, because a title or a message can differ by release or language;
+   - the pop-ups after logon and on the screens;
+   - the number range and the mandatory fields;
+   - the test data: do the test customer and the test material exist in the new system under the same numbers?
+4. Do not capture all elements again. Ask whether the person wants a run of the smallest test case (`08-run-and-read-evidence.md`). Capture again only the screens that fail with "element not found" (`05-sap-elements.md`), and only the ones that differ.
+5. The expected texts changed, so prove the checks once more on the new system: a run that fails on purpose (`09-proof-of-check.md`).
+6. Update the value of `Filled in on`, and write the earlier label in `Moved from`.
+
+What stays: the workflows, the components, the structure of the verifications, the arguments. Only their values change.
+
+## Done when
+- `environment.md` is in the project folder and every field has a value, `n/a`, or an open question that the report lists.
+- No line under "Permissions" is empty.
+- It contains no password, token or key.
+- The person said yes to the content.
+- No workflow, selector or setting was changed by this skill.
+
+## Report back
+The environment in five lines. The fields that are still empty and who can answer them. The state of the "Permissions" lines. What was read and what the person told you. After a move: the fields that changed.
+
+## Never
+- Do not sign in to UiPath. Do not run a build, a validation, a capture or a test run in this skill.
+- Do not open SAP.
+- Do not ask for, read, type or store a password. Do not read the content of a credential asset.
+- Do not fill a permission line from a guess, from another system or from an earlier session.
+- Do not copy the values of another environment into this one without asking the person.
+- Do not put a value of this file into workflow code.
+- Do not continue to the build with an empty line under "Permissions".
+
+## Next
+`02-test-case-steps.md`, `04-build-one-screen.md`

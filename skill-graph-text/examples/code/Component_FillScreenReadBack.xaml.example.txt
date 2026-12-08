@@ -1,0 +1,144 @@
+<!--
+  Component_FillScreenReadBack.xaml.example
+  What it is: one component for one SAP screen (skill 06, "Components"). It types the test data into the fields,
+  reads every field back from SAP, verifies all values read back in ONE Verify Expression (the "mismatches" pattern),
+  and only then presses Enter. Then it reads the status bar and returns it to the caller.
+    enteredData : "Field label - value read back; Field label - value read back"
+    mismatches  : one entry per field whose value read back differs from the test data; empty when all are equal.
+  The verification title is "<in_VerificationNumber> Should enter the test data ... before pressing Enter: Label - value; ...".
+  A failed verification stops the test before Enter: nothing unverified is submitted.
+  Example screen: the header of 'Create Standard Order: Overview' in VA01 (Sold-To Party, Customer Reference).
+  Used by: skill 04 (step 8b to 8e), skill 06 (components), skill 07 (summary verification before a submit).
+  Copy to: Components\SAP\REPLACE_TCODE_REPLACE_What.xaml, for example Components\SAP\VA01_FillOverviewHeader.xaml,
+  and set x:Class to the same path with underscores (Components_SAP_VA01_FillOverviewHeader). x:Class must be unique.
+  To add a field: one Type Into, one Get Text, one part in enteredData, one entry in the mismatches array, one part in the title.
+  Needs: Framework\SAP\ReadStatusBar.xaml.
+  Replace:
+    REPLACE_SOLD_TO_PARTY_FIELD_SELECTOR      captured field (SAP field ID ending in KUAGV-KUNNR on this screen).
+    REPLACE_CUSTOMER_REFERENCE_FIELD_SELECTOR captured field (SAP field ID ending in VBKD-BSTKD on this screen).
+    REPLACE_ENTER_BUTTON_SELECTOR             captured Enter / Continue button of the toolbar (tbar[0]/btn[0] in SAP GUI).
+    REPLACE_SESSION_WINDOW_SELECTOR           captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH            path of the SAP GUI program on the robot machine.
+    The screen name in the title text, and the argument names, for your screen.
+  Selectors come from your own capture only: replace each uix:TargetAnchorable element with the output of
+  "uip rpa uia object-repository get-elements-xaml" and the uix:TargetApp element with the output of
+  "uip rpa uia object-repository get-screen-xaml". Use the same element for Type Into and Get Text of one field.
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Components_SAP_REPLACE_TCODE_REPLACE_What" this:Components_SAP_REPLACE_TCODE_REPLACE_What.in_VerificationNumber="05" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_SoldToParty" Type="InArgument(x:String)" />
+    <x:Property Name="in_CustomerReference" Type="InArgument(x:String)" />
+    <x:Property Name="in_VerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="out_StatusType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Fill the screen, read every value back, verify, then press Enter">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="readSoldToParty" />
+      <Variable x:TypeArguments="x:String" Name="readCustomerReference" />
+      <Variable x:TypeArguments="x:String" Name="enteredData" />
+      <Variable x:TypeArguments="x:String" Name="mismatches" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to fill the screen" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="3a763c1c-9bf2-4f03-8566-707ce5764074" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type sold-to party" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_SoldToParty]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_SOLD_TO_PARTY_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type customer reference" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" Text="[in_CustomerReference]" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_CUSTOMER_REFERENCE_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NGetText DisplayName="Read back the sold-to party SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readSoldToParty]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_SOLD_TO_PARTY_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uix:NGetText DisplayName="Read back the customer reference SAP shows" HealingAgentBehavior="SameAsCard" TextString="[readCustomerReference]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ElementType="InputBox" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_CUSTOMER_REFERENCE_FIELD_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <Assign DisplayName="List the test data SAP shows on the screen">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[enteredData]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">["Sold-To Party - " &amp; If(readSoldToParty, "").Trim() &amp; "; Customer Reference - " &amp; If(readCustomerReference, "").Trim()]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="List every field whose value differs from the test data">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[mismatches]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[String.Join("; ", New String() { If(If(readSoldToParty, "").Trim() = in_SoldToParty, Nothing, "Sold-To Party: expected '" &amp; in_SoldToParty &amp; "', SAP shows '" &amp; If(readSoldToParty, "").Trim() &amp; "'"), If(If(readCustomerReference, "").Trim() = in_CustomerReference, Nothing, "Customer Reference: expected '" &amp; in_CustomerReference &amp; "', SAP shows '" &amp; If(readCustomerReference, "").Trim() &amp; "'") }.Where(Function(m) m IsNot Nothing))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should enter the test data in the header of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter: Sold-To Party - &quot; &amp; in_SoldToParty &amp; &quot;; Customer Reference - &quot; &amp; in_CustomerReference]" ContinueOnFailure="False" DisplayName="Verify that every value SAP shows equals the test data before Enter is pressed (stops the test before Enter if one differs)" Expression="[String.IsNullOrEmpty(mismatches)]" KeepScreenshots="True" OutputMessageFormat="[If(String.IsNullOrEmpty(mismatches), &quot;Entered test data in the order header: &quot; &amp; enteredData &amp; &quot;. Every value read back from SAP equals the test data, so the test presses Enter.&quot;, &quot;Did not enter the test data correctly in the order header: &quot; &amp; mismatches &amp; &quot;. Values read back from SAP: &quot; &amp; enteredData &amp; &quot;. The test stops before Enter.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Enter" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_ENTER_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read the status bar message after Enter" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">REPLACE_TCODE screen after Enter</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">False</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[out_StatusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[out_StatusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[out_StatusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

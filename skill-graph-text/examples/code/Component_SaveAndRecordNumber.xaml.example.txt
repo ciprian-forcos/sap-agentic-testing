@@ -1,0 +1,138 @@
+<!--
+  Component_SaveAndRecordNumber.xaml.example
+  What it is: save the document, take the new document number from the status bar message, and record it at once
+  in the list of created documents, before any verification can stop the test. The Finally block of the test case
+  deletes every number in that list (see TestCase_Skeleton.xaml.example and CleanUp_DeleteDocument.xaml.example).
+    1. Click Save.
+    2. If SAP shows a pop-up after Save (for example a credit check), call your pop-up component here, between Save
+       and the status bar (see Component_PopUpCheckAndClose.xaml.example).
+    3. Read the status bar (type, number, text). Do not stop on an error here: the verification below reports it.
+    4. Take the number with a regular expression on the message text. The pattern has one group for the number.
+       Standard order example: "Standard Order 12345 has been saved" with the pattern "(\d+) has been saved".
+    5. If a number was found: add it to in_CreatedDocuments and write it to the log.
+    6. One Verify Expression: message type S and a number found.
+  Used by: skill 12 (Do, steps 2 to 4).
+  Copy to: Components\SAP\REPLACE_TCODE_Save.xaml and set x:Class to the same path with underscores.
+  x:Class must be unique in the project.
+  Needs: Framework\SAP\ReadStatusBar.xaml.
+  Replace:
+    REPLACE_SAVE_BUTTON_SELECTOR      the captured Save button of the toolbar.
+    REPLACE_SESSION_WINDOW_SELECTOR   the captured SAP session window (wildcard on the session number).
+    REPLACE_SAPGUI_EXECUTABLE_PATH    the path of the SAP GUI program on the robot machine.
+    in_SavedMessagePattern            if your logon language shows another text for the save message.
+  Selectors come from your own capture only: replace each uix:TargetAnchorable with the output of
+  "uip rpa uia object-repository get-elements-xaml", and uix:TargetApp with the output of
+  "uip rpa uia object-repository get-screen-xaml".
+-->
+<Activity mc:Ignorable="sap2010" x:Class="Components_SAP_REPLACE_TCODE_Save" this:Components_SAP_REPLACE_TCODE_Save.in_VerificationNumber="11" this:Components_SAP_REPLACE_TCODE_Save.in_SavedMessagePattern="(\d+) has been saved" this:Components_SAP_REPLACE_TCODE_Save.in_DocumentName="Standard Order" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_VerificationNumber" Type="InArgument(x:String)" />
+    <x:Property Name="in_SavedMessagePattern" Type="InArgument(x:String)" />
+    <x:Property Name="in_DocumentName" Type="InArgument(x:String)" />
+    <x:Property Name="in_CreatedDocuments" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="out_DocumentNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusType" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusNumber" Type="OutArgument(x:String)" />
+    <x:Property Name="out_StatusText" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Testing.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Runtime</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Save, take the document number from the status bar, record it at once, verify">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="statusShown" />
+    </Sequence.Variables>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use SAP session window to save" HealingAgentBehavior="Job" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="5a7c3e91-0b2d-4f68-a1c4-9e8d7b6f5a32" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Save" HealingAgentBehavior="SameAsCard" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="REPLACE_SAVE_BUTTON_SELECTOR" ScopeSelectorArgument="REPLACE_SESSION_WINDOW_SELECTOR" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" FilePath="REPLACE_SAPGUI_EXECUTABLE_PATH" Selector="REPLACE_SESSION_WINDOW_SELECTOR" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read the status bar message after Save" UnSafe="False" WorkflowFileName="Framework\SAP\ReadStatusBar.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_StepName">Save</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_FailOnError">False</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageType">[out_StatusType]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageNumber">[out_StatusNumber]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_MessageText">[out_StatusText]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <Assign DisplayName="Take the document number from the status bar message">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_DocumentNumber]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(If(out_StatusType, "") = "S" AndAlso Regex.IsMatch(If(out_StatusText, ""), in_SavedMessagePattern), Regex.Match(If(out_StatusText, ""), in_SavedMessagePattern).Groups(1).Value, "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not String.IsNullOrEmpty(out_DocumentNumber)]" DisplayName="If SAP gave a document number">
+      <If.Then>
+        <Sequence DisplayName="Record the number at once, so that the clean-up can delete it">
+          <InvokeMethod DisplayName="Add the number to the list of created documents" MethodName="Add">
+            <InvokeMethod.TargetObject>
+              <InArgument x:TypeArguments="scg:List(x:String)">[in_CreatedDocuments]</InArgument>
+            </InvokeMethod.TargetObject>
+            <InArgument x:TypeArguments="x:String">[out_DocumentNumber]</InArgument>
+          </InvokeMethod>
+          <ui:LogMessage DisplayName="Log the created document number" Level="Info" Message="[&quot;Created &quot; &amp; in_DocumentName &amp; &quot; &quot; &amp; out_DocumentNumber &amp; &quot;. It is recorded for the clean-up.&quot;]" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Describe the status bar message for the verification">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[statusShown]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["[" &amp; If(out_StatusType, "") &amp; "] " &amp; If(out_StatusNumber, "") &amp; " '" &amp; If(out_StatusText, "") &amp; "'"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uta:VerifyExpression Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="[in_VerificationNumber &amp; &quot; Should save the &quot; &amp; in_DocumentName &amp; &quot;, so that SAP confirms it in the status bar with a message of type S and a new document number&quot;]" ContinueOnFailure="False" DisplayName="Verify that SAP confirms the save with a document number (stops the test if it does not)" Expression="[Not String.IsNullOrEmpty(out_DocumentNumber)]" KeepScreenshots="True" OutputMessageFormat="[If(Not String.IsNullOrEmpty(out_DocumentNumber), &quot;Saved &quot; &amp; in_DocumentName &amp; &quot; &quot; &amp; out_DocumentNumber &amp; &quot;: status bar &quot; &amp; statusShown &amp; &quot; (expected type S and a number that matches '&quot; &amp; in_SavedMessagePattern &amp; &quot;').&quot;, &quot;Did not save the &quot; &amp; in_DocumentName &amp; &quot;: expected a message of type S that matches '&quot; &amp; in_SavedMessagePattern &amp; &quot;', but the status bar shows &quot; &amp; statusShown &amp; &quot;. The test stops here.&quot;)]" TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="True" />
+  </Sequence>
+</Activity>

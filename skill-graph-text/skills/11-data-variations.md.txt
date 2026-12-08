@@ -1,0 +1,42 @@
+# 11 Data variations
+
+## Purpose
+The same test case run once per row of a data table. Each row has its own input values and its own expected values. A new case is a new row, not a new test.
+
+## Use when
+The same steps must hold for several customers, materials, order types or quantities.
+
+## Needs first
+`04-build-one-screen.md`, `08-run-and-read-evidence.md`
+
+## Inputs
+- A green test case whose values and expected values are all in arguments.
+- A table "More test data" in `my-test-case.md`: one row per variation, one column per field of the Test data table, plus the expected values that differ per row.
+
+## Do
+1. Check that every value and every expected value of the test case is an argument. If one is typed inside an activity, move it to an argument first.
+2. Create the test data for the test case with the `uipath-rpa` skill: one row per row of "More test data", one column per argument.
+3. Keep the steps and the verifications as they are. The verifications already take their expected values from arguments.
+4. Each row runs from the start state and ends with its own clean-up.
+5. Validate and build. Do not run. Report.
+6. After the run, report one result per row, each with its list of numbered verifications.
+
+## Rules
+- A row whose data SAP must refuse does not belong in this table. It has other final steps: it is a negative test (`10-negative-test.md`).
+- A row that saves a document cleans it up (`12-create-and-clean-up.md`).
+- Rows must not depend on each other. Any row can run alone.
+- Data that gets used up (stock, a document that can be processed once) needs a fresh value per run, or a step that creates it.
+
+## Done when
+- One test case, several rows, one result per row.
+- Adding a row needs no change in the test case.
+
+## Report back
+The test data file, its rows, and what was changed in the test case.
+
+## Never
+- Do not copy the test case per variation.
+- Do not put personal data or real customer data into the rows.
+
+## Next
+`14-suites.md`

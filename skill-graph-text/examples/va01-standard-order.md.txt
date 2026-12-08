@@ -1,0 +1,84 @@
+# Example: a standard order in VA01
+
+One complete example of the method: a standard sales order is created, displayed and deleted again. Use it as a pattern for the wording and the numbering. The values in angle brackets are test data of the system where the test runs.
+
+## Requirement
+A standard sales order can be created in VA01 for an existing customer, displayed, and deleted again.
+
+## Test case name
+VA01_CreateStandardOrder_SaveAndDelete
+
+## Precondition
+The sales user is logged on to SAP and is on the screen 'SAP Easy Access'. The test customer exists and can be the sold-to party of a standard order (order type OR). The test material can be sold to that customer.
+
+## Test data
+| Field label as SAP shows it | Value |
+|---|---|
+| Order Type | OR |
+| Sold-To Party | `<test customer>` |
+| Customer Reference | `<prefix>-<date and time of the run>` |
+| Material | `<test material>` |
+| Order Quantity | 1 |
+
+## Postcondition
+No order from this test is left in SAP: the order is deleted by the test, and VA03 no longer finds it.
+
+## Steps and verifications
+Each row is one manual step and the title of its verification. `<n>` is the order number of the run. Steps C01 to C09 are the clean-up; they run also when an earlier step fails.
+
+| No. | Should … |
+|---|---|
+| 01 | open the SAP interface and log on, so that SAP GUI shows the screen 'SAP Easy Access' |
+| 02 | open transaction VA01, so that SAP shows the VA01 initial screen 'Create Sales Documents' |
+| 03 | enter the test data on the VA01 initial screen and read the same values back from SAP before pressing Continue: Order Type - OR |
+| 04 | open the order overview after Continue on the VA01 initial screen, so that SAP shows the screen 'Create Standard Order: Overview' |
+| 05 | enter the test data in the header of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter: Sold-To Party; Customer Reference |
+| 06 | stay on the order overview after Enter in the order header, so that the item can be entered |
+| 07 | enter the test data in item 10 of 'Create Standard Order: Overview' and read the same values back from SAP before pressing Enter, so that SAP prices the item the test asked for: Material; Order Quantity |
+| 08 | stay on the order overview after Enter on the item, so that SAP shows the priced item |
+| 09 | determine item 10 from the material after Enter, so that the order line shows the material, the quantity, the unit, the item description and a net value |
+| 10 | show no error in the SAP status bar after Enter in the header and on the item, so that the order can be saved (no message of type E or A) |
+| 11 | show the pop-up 'SAP Credit Management: Messages from Credit Check' after Save, so that the test can close it with Continue and SAP finishes saving the order |
+| 12 | save the standard order, so that SAP confirms it in the status bar with a new order number |
+| 13 | record the saved order in the queue of created documents, so that it can be verified and reversed later |
+| 14 | open transaction VA03, so that SAP shows the screen 'Display Sales Documents' to look up order `<n>` |
+| 15 | enter order `<n>` in the Order field and read the same value back from SAP before pressing Enter, so that SAP opens the order this test created |
+| 16 | display order `<n>` after Enter, so that SAP shows the screen 'Display Standard Order `<n>`: Overview' |
+| 17 | display the data that was saved in order `<n>`, so that VA03 shows the sold-to party, the customer reference, the material and the order quantity |
+| C01 | open 'Change Sales Documents' for order `<n>`, so that the test can open the order it created for deletion |
+| C02 | enter order `<n>` in the Order field and read the same value back from SAP before pressing Enter, so that only the order this test created is opened for deletion |
+| C03 | open 'Change Standard Order `<n>`: Overview', so that the delete function acts on the order this test created |
+| C04 | ask 'Do you really want to delete' for order `<n>`, so that the test confirms the deletion of its own order only |
+| C05 | delete order `<n>`, so that SAP confirms '`<n>` deleted' in the status bar |
+| C06 | open 'Display Sales Documents', so that the test can check that order `<n>` no longer exists |
+| C07 | enter order `<n>` in the Order field and read the same value back from SAP before pressing Enter |
+| C08 | not find order `<n>` in VA03 after the delete, so that the test leaves no order behind |
+| C09 | close the queue entry of order `<n>`, because the order is deleted |
+
+## Messages of two verifications, in full
+
+04, on pass:
+`Pressed Continue on the VA01 initial screen and opened the order overview: SAP shows the screen 'Create Standard Order: Overview' (expected screen 'Create Standard Order: Overview').`
+
+04, on fail:
+`Did not open the order overview after Continue on the VA01 initial screen: expected the screen 'Create Standard Order: Overview', but SAP shows the screen '<actual>'. The test stops here.`
+
+05, on pass:
+`Entered test data in the order header: Sold-To Party - <value read back>; Customer Reference - <value read back>. Every value read back from SAP equals the test data, so the test presses Enter.`
+
+17, on fail, in a run with a wrong expected quantity on purpose:
+`Did not display the saved data in VA03: Order Quantity: expected '2', SAP shows '1'`
+
+## The shorter test, without Save
+Requirement: "A standard sales order can be created in VA01 for an existing customer up to the order overview." It uses steps 01 to 06, then checks that the sold-to party is kept, that its name is shown, and that the status bar shows no error. Postcondition: "No sales order was created by this test: the test stops on the screen 'Create Standard Order: Overview' before Save."
+
+## The negative test
+Requirement: "A standard order without a sold-to party is refused in VA01." It uses steps 01 to 05 with an empty sold-to party, then:
+
+| No. | Should … |
+|---|---|
+| 06 | stay on the order overview after Enter without a sold-to party |
+| 07 | refuse the standard order without a sold-to party: the status bar message has type E |
+| 08 | say that the sold-to party is missing: the status bar shows message 112, "Please enter sold-to party or ship-to party" |
+
+Postcondition: "Nothing was created by this test."

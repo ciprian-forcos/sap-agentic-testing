@@ -1,0 +1,100 @@
+# Environment
+
+The facts of the machine and the SAP system where the tests run. Fill it in once per machine and system. A coding agent may fill what it can read and asks you for the rest.
+
+- Leave a field empty if you do not know it. Write `n/a` if it does not apply.
+- No passwords, no tokens, no keys. Only names.
+- Workflows never contain these values. They read them from arguments and project settings. If a value changes, change it here and in the argument.
+
+## Environment
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| Label of this environment |  | Your own short name for this system and machine. | `<environment label>` |
+| Filled in on |  | Date of the last full check. | `<yyyy-mm-dd>` |
+| Filled in by |  | Initials or role. | `<initials>` |
+| Moved from |  | Label of the earlier environment, if the project moved. | `<earlier label>` |
+
+## Machine and SAP GUI
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| Operating system and version |  | Read it from the machine. | `<operating system> <version>` |
+| Processor type |  | Needed to pick the right SAP GUI package. | `<processor type>` |
+| Kind of SAP GUI |  | Windows: SAP GUI for Windows. macOS or Linux: SAP GUI for Java. | `<SAP GUI for Windows or SAP GUI for Java>` |
+| SAP GUI version |  | As shown in the About window of SAP GUI. | `<SAP GUI version>` |
+| Scripting enabled on this machine |  | yes or no. The test cannot read SAP fields without it. | `<yes or no>` |
+| Scripting enabled on the SAP server |  | yes or no. The SAP administrator sets it. Ask if unsure. | `<yes or no>` |
+| How a connection is opened |  | One of: entry in the connection list of SAP GUI, shortcut file, command line, or the person opens it by hand. | `<how the connection is opened>` |
+| Where SAP GUI is installed |  | Only needed if a robot starts or closes it. | `<install folder of SAP GUI>` |
+| Name of the SAP GUI process |  | Only needed if a robot closes it before a run. | `<process name>` |
+| Where the logon language is set |  | In the connection entry, on the logon screen, or in the user defaults. | `<where the language is set>` |
+
+## SAP system
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| Connection entry name |  | Exactly as the connection list of SAP GUI shows it. | `<connection entry name>` |
+| System ID |  | Three characters, as shown in the title of the session window. | `<system ID>` |
+| Client |  | Three digits. | `<client number>` |
+| Logon language |  | Two-letter code. Screen texts follow it. | `<language code>` |
+| Release of the SAP system |  | Screen titles and messages can differ between releases. | `<SAP release>` |
+| Title of the first screen after logon |  | Used by the start-state check in step 01. | `<title of the start screen>` |
+| Title of the session window |  | As the title bar shows it, with the part that changes between runs as `*`. The session number changes; the client can be left to the wildcard too. Used in selectors. | `<system ID> (*)` |
+| Pop-ups after logon |  | List each pop-up and the button that closes it. Write `none` if there are none. | `<pop-up title> : <button>` |
+| Number ranges of the documents you test |  | Internal or external. If external, the format and how the test makes it unique. | `<internal or external>; <format>` |
+| Mandatory fields that differ from the standard |  | Fields that this system requires on a screen of your transactions. | `<screen> : <field>` |
+| Fields hidden or renamed |  | Fields the test case names that this system shows under another label or not at all. | `<field> : <label in this system>` |
+
+## Logon
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| Who logs on |  | `person` (logs on before the test starts) or `robot` (reads a credential asset). | `<person or robot>` |
+| Where the user name comes from |  | The credential asset, the person, or the connection entry. Never write the name of a real user here. | `<source of the user name>` |
+| Name of the credential asset |  | Robot only. The asset holds the user name and the password. The person creates it. | `<asset name>` |
+| Orchestrator folder of the asset |  | Robot only. A run from the local machine needs this folder. | `<orchestrator folder>` |
+| Who maintains the asset |  | Role or team, for the day the password changes. | `<role or team>` |
+| The user may open the test transactions |  | yes or no. Ask the SAP administrator if unsure. | `<yes or no>` |
+
+## Project
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| Project type |  | Read it from `project.json`. | `<project type>` |
+| Compatibility |  | Cross-platform or Windows. Read it from `project.json`. | `<compatibility>` |
+| Expression language |  | Read it from `project.json`. | `<expression language>` |
+| Package: system activities |  | Version from `project.json`. Do not upgrade without the team. | `<version>` |
+| Package: testing activities |  | Version from `project.json`. | `<version>` |
+| Package: UI automation activities |  | Version from `project.json`. | `<version>` |
+| Studio version |  | As shown in Studio, or in `project.json` if it is recorded there. | `<Studio version>` |
+| UiPath command line version |  | Output of `uip --version`. | `<version>` |
+| Signed in to UiPath |  | yes or no, from `uip login status`. The agent never signs in. | `<yes or no>` |
+
+## Permissions
+
+An empty line here stops the agent. Ask the owner of the SAP system, not the tester.
+
+| Field | Value | Hint | Example |
+|---|---|---|---|
+| The test may save documents |  | yes or no. | `<yes or no>` |
+| The test may delete documents it created |  | yes or no. It never deletes any other document. | `<yes or no>` |
+| Kinds of documents the test may save and delete |  | List them. Empty means none. | `<document kind>, <document kind>` |
+| Who agreed |  | Role of the owner of this SAP system. `n/a: display only` if the test saves and deletes nothing. | `<role of the owner>` |
+| Date of the agreement |  | The agreement is for this system only. Ask again for another system. | `<yyyy-mm-dd>` |
+| Transactions that are display only |  | The test only looks. It never presses Save in these. | `<transaction code>, <transaction code>` |
+| Test data is synthetic |  | yes or no. Test customers and test materials only, no personal data. | `<yes or no>` |
+
+## Screen texts
+
+Expected texts are data. The test case takes them from here as arguments. The same step on another language or release needs only new rows here, not new code. Add one row per text a verification compares. Write the fixed part of a message, not the part with a number.
+
+| Key | Text as this system shows it | Language | Where used |
+|---|---|---|---|
+| Title of the start screen |  | `<language code>` | step 01 |
+| Title of the initial screen of `<transaction code>` |  | `<language code>` | `<step number>` |
+| Title of the next screen after Continue |  | `<language code>` | `<step number>` |
+| Message type and fixed text after Save |  | `<language code>` | `<step number>` |
+| Message type and fixed text after delete |  | `<language code>` | `<clean-up step number>` |
+| Message when the display transaction does not find the document |  | `<language code>` | `<clean-up step number>` |
+| Title of pop-up `<name of the pop-up>` and the button to press |  | `<language code>` | `<step number>` |
