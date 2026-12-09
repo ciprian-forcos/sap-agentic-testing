@@ -1146,6 +1146,7 @@
 <ul>
 <li><strong>One tenant.</strong> Studio, the CLI sign-in, Test Manager and Orchestrator all use the <strong>same tenant</strong> of your company. Everyone in the training uses that same tenant.</li>
 <li><strong>One folder: My Workspace.</strong> In Orchestrator, everything for this training goes into <strong>My Workspace</strong>, your personal folder: the credential asset now, runs later. In the folder list it is named <code>&lt;your sign-in e-mail&gt;'s workspace</code>. Use that exact name when your agent asks for the folder.</li>
+<li>One exception: the default folder of a Test Manager project cannot be My Workspace. Leave it empty (item 9).</li>
 <li>If your team wants a shared folder instead, that is fine as a deliberate choice: then use that one folder everywhere this handbook says My Workspace.</li>
 </ul>
 </div>
@@ -1300,7 +1301,7 @@
 <p><img alt="The Create new project form with a name and a prefix filled in" class="screenshot" src="../assets/images/test-manager/create-new-project-form.png" /></p>
 <p>Select <strong>Create</strong>, then open the project from the <strong>Projects</strong> page. The menu on the left shows its sections, and the line at the top shows your prefix:</p>
 <p><img alt="An opened project: the menu with Dashboard, Requirements, Test Cases, Test Sets, Execution, Automation, Resources and Project Settings, and the prefix at the top" class="screenshot" src="../assets/images/test-manager/project-opened-sections.png" /></p>
-<p>Then open <strong>Project Settings</strong>, select the <strong>Automation</strong> tab, and set the <strong>Default Folder</strong> to <strong>My Workspace</strong>, if the list offers it. Select <strong>Save</strong>.</p>
+<p>The <strong>Automation</strong> tab of <strong>Project Settings</strong> holds the default folder. Leave the <strong>Default Folder</strong> empty for the training. Test Manager does not offer My Workspace in this list. The default folder is only used when a run is started from Test Manager, and that needs a standard Orchestrator folder with a robot of your own: a task for your UiPath administrator, after the training. Do not pick a folder that other people's robots use: a run started from Test Manager would go to their robot.</p>
 <p><img alt="Project Settings, Automation tab, with the Default Folder field" class="screenshot" src="../assets/images/test-manager/project-settings-default-folder.png" /></p>
 <p>For later projects, your coding agent can create the project for you after item 8: the prompt is on <a href="../test-manager/#set-up-your-project">Test Manager in Brief</a>.</p>
 <p><strong>Check:</strong> the project opens and shows your prefix.
