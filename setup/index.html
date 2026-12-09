@@ -14,7 +14,7 @@
         <link rel="prev" href="../agenda/">
       
       
-        <link rel="next" href="../sap-tests-in-brief/">
+        <link rel="next" href="../test-manager/">
       
       
         
@@ -231,6 +231,25 @@
     
   
   Setup
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../test-manager/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Test Manager in Brief
 
       </a>
     </li>
@@ -780,6 +799,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../test-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Manager in Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../sap-tests-in-brief/" class="md-nav__link">
         
   
@@ -1228,12 +1274,21 @@
 <p>Studio, the <code>uip</code> CLI and your browser must point at the <strong>same</strong> organisation and tenant. Otherwise the agent creates objects in a place Studio and Test Manager cannot see.</p>
 </div>
 <h2 id="9-your-test-manager-project">9. Your Test Manager project<a class="headerlink" href="#9-your-test-manager-project" title="Permanent link">&para;</a></h2>
-<p>In your browser, open <strong>Test Manager</strong> in the same tenant. Under <strong>Projects</strong>, create a project:</p>
+<p>New to Test Manager? Read <a href="../test-manager/">Test Manager in Brief</a> first: what it is, and this set-up step by step.</p>
+<p>In your browser, open <strong>Test Manager</strong> in the same tenant. On the <strong>Projects</strong> page, select <strong>Create new project</strong>:</p>
+<p><img alt="The Projects page in Test Manager, with the Create new project button at the top right" class="screenshot" src="../assets/images/test-manager/projects-create-new-project.png" /></p>
+<p>Screens can look slightly different in your tenant.</p>
+<p>Fill in:</p>
 <ul>
 <li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_Test</code>, for example <code>MariaK_SAP_Test</code>.</li>
 <li><strong>Prefix:</strong> 3 to 5 letters or digits, for example your initials and a digit. It must be free in the tenant, and you cannot change it later.</li>
 </ul>
-<p>Then open <strong>Project Settings</strong> &gt; <strong>Automation</strong>, and set the <strong>Default Folder</strong> to your Orchestrator folder, if you have one.</p>
+<p><img alt="The Create new project form with a name and a prefix filled in" class="screenshot" src="../assets/images/test-manager/create-new-project-form.png" /></p>
+<p>Select <strong>Create</strong>, then open the project from the <strong>Projects</strong> page. The menu on the left shows its sections, and the line at the top shows your prefix:</p>
+<p><img alt="An opened project: the menu with Dashboard, Requirements, Test Cases, Test Sets, Execution, Automation, Resources and Project Settings, and the prefix at the top" class="screenshot" src="../assets/images/test-manager/project-opened-sections.png" /></p>
+<p>Then open <strong>Project Settings</strong>, select the <strong>Automation</strong> tab, and set the <strong>Default Folder</strong> to your Orchestrator folder, if you have one. Select <strong>Save</strong>.</p>
+<p><img alt="Project Settings, Automation tab, with the Default Folder field" class="screenshot" src="../assets/images/test-manager/project-settings-default-folder.png" /></p>
+<p>Your coding agent can create the project for you after item 8: the prompt is on <a href="../test-manager/#set-up-your-project">Test Manager in Brief</a>.</p>
 <p><strong>Check:</strong> the project opens and shows your prefix.
 <strong>If it fails:</strong> if you cannot create projects, tell the trainer before Wednesday. You can still do every block: you write your requirement and your test case in a file.</p>
 <h2 id="10-your-studio-test-project">10. Your Studio test project<a class="headerlink" href="#10-your-studio-test-project" title="Permanent link">&para;</a></h2>
@@ -1396,13 +1451,13 @@
         
         
           
-          <a href="../sap-tests-in-brief/" class="md-footer__link md-footer__link--next" aria-label="Next: SAP Tests in Brief">
+          <a href="../test-manager/" class="md-footer__link md-footer__link--next" aria-label="Next: Test Manager in Brief">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                SAP Tests in Brief
+                Test Manager in Brief
               </div>
             </div>
             <div class="md-footer__button md-icon">

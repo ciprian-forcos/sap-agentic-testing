@@ -1,0 +1,1325 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Participant handbook for building an SAP test project with a coding agent, from a requirement in Test Manager to the results of the run">
+      
+      
+      
+      
+        <link rel="prev" href="../setup/">
+      
+      
+        <link rel="next" href="../sap-tests-in-brief/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Test Manager in Brief - SAP Agentic Testing with Coding Agents</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#test-manager-in-brief" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-header__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SAP Agentic Testing with Coding Agents
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Test Manager in Brief
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../agenda/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Agenda
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../setup/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Setup
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Test Manager in Brief
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../sap-tests-in-brief/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  SAP Tests in Brief
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../requirement/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  1 Requirement
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../test-case/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  2 Test Case
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../build/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  3 Build
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../results/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  4 Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../failed-check/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  5 A Failed Check
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../negative-and-data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  6 Negative Case and Data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../suites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  7 Suites and the Queue
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../next-steps/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Next Steps
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SAP Agentic Testing with Coding Agents" class="md-nav__button md-logo" aria-label="SAP Agentic Testing with Coding Agents" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    SAP Agentic Testing with Coding Agents
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Manager in Brief
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Manager in Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 What it is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-four-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 The four objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-each-object-appears-in-the-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Where each object appears in the training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-your-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ Set up your project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-your-first-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Set up your first requirement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-objects-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 How the objects connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-your-coding-agent-can-do-in-test-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 What your coding agent can do in Test Manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sap-tests-in-brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAP Tests in Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requirement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 Requirement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 Test Case
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../failed-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 A Failed Check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../negative-and-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 Negative Case and Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Suites and the Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../next-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Next Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p class="eyebrow">Before session 3 · No Test Manager knowledge needed</p>
+<h1 id="test-manager-in-brief">📋 Test Manager in Brief<a class="headerlink" href="#test-manager-in-brief" title="Permanent link">&para;</a></h1>
+<p class="promise">What Test Manager is, the four objects you will use, and how to set up your project and your first requirement</p>
+
+<p><strong>You do not need to know Test Manager before the training.</strong> This page is the short version. The trainer shows the same steps at the start of block 1.</p>
+<h2 id="what-it-is">💡 What it is<a class="headerlink" href="#what-it-is" title="Permanent link">&para;</a></h2>
+<p>Test Manager is the part of the UiPath platform where a team keeps <strong>what must be true</strong> (requirements), <strong>how it is checked</strong> (test cases) and <strong>what the last run said</strong> (results). You open it in your browser, in the same UiPath tenant as Orchestrator.</p>
+<p>In this training it is the place where your work starts and where the result ends up. The SAP test itself is built in Studio by your coding agent.</p>
+<h2 id="the-four-objects">🧩 The four objects<a class="headerlink" href="#the-four-objects" title="Permanent link">&para;</a></h2>
+<div class="circles cols-4">
+<div class="circle-item">
+<p><span class="num">1</span></p>
+<div class="ci-body">
+<p><strong>Requirement</strong></p>
+<p>What must be true. For example: "A sales order with a valid material is saved."</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">2</span></p>
+<div class="ci-body">
+<p><strong>Test case</strong></p>
+<p>How you check it, with numbered steps. Assigned to a requirement. Manual, or linked to an automation.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">3</span></p>
+<div class="ci-body">
+<p><strong>Test set</strong></p>
+<p>The test cases that run together, for example your SAP smoke tests.</p>
+</div>
+</div>
+<div class="circle-item">
+<p><span class="num">4</span></p>
+<div class="ci-body">
+<p><strong>Execution</strong></p>
+<p>One run of a test set, with one result per test case.</p>
+</div>
+</div>
+</div>
+<p>All four live inside a <strong>project</strong>. A project has a name and a short <strong>prefix</strong>. Every object gets a key made of the prefix and a number, for example <code>MK1:3</code>. You use the key to find an object and to tell your agent which one you mean.</p>
+<h2 id="where-each-object-appears-in-the-training">🗺️ Where each object appears in the training<a class="headerlink" href="#where-each-object-appears-in-the-training" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What you create</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before session 3</td>
+<td>Your project</td>
+<td>This page, below, and <a href="../setup/">Setup</a> item 9</td>
+</tr>
+<tr>
+<td>Block 1</td>
+<td>One requirement</td>
+<td><a href="../requirement/">Requirement</a></td>
+</tr>
+<tr>
+<td>Block 2</td>
+<td>One test case with manual steps, assigned to the requirement</td>
+<td><a href="../test-case/">Test Case</a></td>
+</tr>
+<tr>
+<td>Block 4</td>
+<td>One test set, and the result of your run</td>
+<td><a href="../results/">Results</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="set-up-your-project">🏗️ Set up your project<a class="headerlink" href="#set-up-your-project" title="Permanent link">&para;</a></h2>
+<p>You do this once, before session 3. It takes about five minutes.</p>
+<ol>
+<li>Open your UiPath tenant in the browser and open <strong>Test Manager</strong>. It is in the list of services, next to Orchestrator.</li>
+<li>
+<p>On the <strong>Projects</strong> page, select <strong>Create new project</strong>.</p>
+<p><img alt="The Projects page in Test Manager, with the Create new project button at the top right" class="screenshot" src="../assets/images/test-manager/projects-create-new-project.png" /></p>
+<ul>
+<li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_Test</code>, for example <code>MariaK_SAP_Test</code>.</li>
+<li><strong>Prefix:</strong> 3 to 5 letters or digits, for example your initials and a digit. It must be free in the tenant. You cannot change it later.</li>
+</ul>
+<p><img alt="The Create new project form with a name and a prefix filled in" class="screenshot" src="../assets/images/test-manager/create-new-project-form.png" /></p>
+<p>Select <strong>Create</strong>.
+3. Open the project from the <strong>Projects</strong> page. The menu on the left shows its sections: <strong>Dashboard</strong>, <strong>Requirements</strong>, <strong>Test Cases</strong>, <strong>Test Sets</strong>, <strong>Execution</strong>, <strong>Automation</strong>, <strong>Resources</strong> and <strong>Project Settings</strong>. You use Requirements, Test Cases, Test Sets and Execution in this training. They are empty now. The line at the top shows your prefix.</p>
+<p><img alt="An opened project: the menu with its sections, and the prefix at the top" class="screenshot" src="../assets/images/test-manager/project-opened-sections.png" /></p>
+</li>
+<li>
+<p>Open <strong>Project Settings</strong>, select the <strong>Automation</strong> tab, and set the <strong>Default Folder</strong> to your Orchestrator folder, if you have one. Select <strong>Save</strong>. Automated runs use this folder later. The hands-on works without it.</p>
+<p><img alt="Project Settings, Automation tab, with the Default Folder field" class="screenshot" src="../assets/images/test-manager/project-settings-default-folder.png" /></p>
+</li>
+<li>
+<p>Connect your Studio project to this project: <a href="../setup/">Setup</a> item 11.</p>
+</li>
+</ol>
+<p><strong>Or let your coding agent do steps 2 and 4.</strong> Sign in with the CLI first (<a href="../setup/">Setup</a> item 8). The same sign-in covers Test Manager: there is no second login. Then give your agent this prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Confirm `uip login status` first and show me the tenant.
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>List my Test Manager projects. If a project named &lt;YourName&gt;_SAP_Test
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>exists, show it and stop. If not, create it with the name
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>&lt;YourName&gt;_SAP_Test and the prefix &lt;your prefix&gt;.
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Then show me the permissions I have on this project.
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Do not set a default folder unless I name one. Create nothing else.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Report back the project name and prefix.
+</code></pre></div>
+<p>Open the project in the browser afterwards and look at it once. You will read results there in block 4.</p>
+<p><strong>Check:</strong> the project opens, shows your prefix, and you can open each of the four sections.</p>
+<table>
+<thead>
+<tr>
+<th>If this happens</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test Manager is not in your list of services</td>
+<td>It is not enabled for you in this tenant. Ask your UiPath administrator for access to Test Manager.</td>
+</tr>
+<tr>
+<td>You cannot create a project</td>
+<td>Ask your UiPath administrator to create the project <code>&lt;YourName&gt;_SAP_Test</code> for you and to give you the right to edit it.</td>
+</tr>
+<tr>
+<td>The prefix is refused</td>
+<td>It is already used in the tenant. Add a digit.</td>
+</tr>
+<tr>
+<td>None of this is solved before Wednesday</td>
+<td>Tell the trainer. You can do every block: you write your requirement and your test case in a file, and you see Test Manager on the trainer's screen.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="set-up-your-first-requirement">🎯 Set up your first requirement<a class="headerlink" href="#set-up-your-first-requirement" title="Permanent link">&para;</a></h2>
+<p>You do this in block 1, after the trainer shows his. You can try it before.</p>
+<p>A requirement has two fields that matter:</p>
+<ul>
+<li><strong>Name:</strong> one sentence that says what must be true. A colleague can answer it with yes or no after looking at SAP. Pattern: <strong>"A</strong> <em>document</em> <strong>can be</strong> <em>created or changed</em> <strong>in</strong> <em>transaction</em> <strong>for</strong> <em>condition</em>, <strong>up to</strong> <em>the point where your test stops</em>."</li>
+<li><strong>Description:</strong> how a person sees that it is met, in one sentence. For example: "SAP shows the order overview with the customer and the material."</li>
+</ul>
+<p>To create it:</p>
+<ol>
+<li>
+<p>Open your project, then <strong>Requirements</strong>, and select <strong>Create Requirement</strong>.</p>
+<p><img alt="The Requirements section of a project, empty, with the Create Requirement button at the top right" class="screenshot" src="../assets/images/test-manager/requirements-list.png" /></p>
+</li>
+<li>
+<p>Fill in the <strong>Name</strong> and the <strong>Description</strong>, and select <strong>Create</strong>.</p>
+<p><img alt="The Create Requirement form with a name and a description filled in" class="screenshot" src="../assets/images/test-manager/create-requirement-form.png" /></p>
+</li>
+<li>
+<p>The list shows your requirement with its key.</p>
+</li>
+</ol>
+<p>Screens can look slightly different in your tenant.</p>
+<p>You can also let your coding agent create it. The prompt is on <a href="../requirement/">Requirement</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">One requirement, one outcome</p>
+<p>Do not write the steps into the requirement. The steps belong to the test case. If your sentence needs "and" twice, it is two requirements.</p>
+</div>
+<h2 id="how-the-objects-connect">🔗 How the objects connect<a class="headerlink" href="#how-the-objects-connect" title="Permanent link">&para;</a></h2>
+<ol>
+<li>A <strong>test case</strong> is assigned to a <strong>requirement</strong>. The requirement then shows which test cases check it.</li>
+<li>A <strong>test set</strong> holds one or more test cases.</li>
+<li>An <strong>execution</strong> of the test set gives each test case a result: passed or failed.</li>
+<li>The requirement shows the last result of its test cases. This is what your team reads: is this requirement met, yes or no.</li>
+</ol>
+<p>A test case starts as <strong>manual</strong>: a list of steps for a person. Later it can be <strong>linked to an automation</strong>, the test your agent builds in Studio. Then a robot can run it and Test Manager collects the result.</p>
+<h2 id="what-your-coding-agent-can-do-in-test-manager">🧰 What your coding agent can do in Test Manager<a class="headerlink" href="#what-your-coding-agent-can-do-in-test-manager" title="Permanent link">&para;</a></h2>
+<p>With <code>uip login</code> done (<a href="../setup/">Setup</a> item 8), your agent can create and read these objects for you: requirements, test cases with steps, test sets and results. It works as you, with your rights. It cannot do what you may not do yourself.</p>
+<p>Always name the project and the key in your prompt, and ask it to report back the key of what it created. Then open the object in the browser and read it.</p>
+<div class="admonition success">
+<p class="admonition-title">You know enough</p>
+<p>A project with a prefix, a requirement as one sentence, a test case with steps, a test set, an execution with results. The rest you see in the session.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../setup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Setup">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Setup
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sap-tests-in-brief/" class="md-footer__link md-footer__link--next" aria-label="Next: SAP Tests in Brief">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                SAP Tests in Brief
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
