@@ -14,7 +14,7 @@ The person asks for a test case, for manual steps, or wants to put the steps of 
 - The requirement key.
 
 ## Do
-1. Read `my-test-case.md`. If the Steps table is empty, ask the person to run the transaction once by hand and to describe each action and what SAP showed. Do not invent steps, screen titles or messages.
+1. Read `my-test-case.md`. If the Steps table is empty, there are two ways to fill it. The person runs the transaction once by hand and describes each action and what SAP showed. Or you look at the steps in the open SAP session yourself, inside the limits of "How to explore" in `16-from-requirement-to-recorded-test.md`: this is allowed only for steps that display or that come before a Save. Do not invent steps, screen titles or messages.
 2. Write one step per action on a screen. Number the steps 01, 02, 03 in run order.
 3. Give every step an expected result that names something SAP shows: a screen title in quotes, a field value, a status bar message with its type.
 4. Make sure these steps exist:

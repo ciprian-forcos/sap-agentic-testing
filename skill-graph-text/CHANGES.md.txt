@@ -1,5 +1,14 @@
 # Changes
 
+## 1.1
+
+- New skill `16-from-requirement-to-recorded-test.md`: the entry point. From one requirement (a Test Manager key or one sentence) to a test that is built, run, proven and recorded. It holds the fixed questions to the person, among them "Shall I create the requirement, the test case and the test set in Test Manager?" and "Shall I record the result?".
+- The agent may look at display steps in the open SAP session itself and write the Steps table from what SAP shows ("How to explore" in skill 16). Steps after a Save still come from the person.
+- Skills 01, 02, 04 and 08 and the hub point to skill 16. Skill 01 reads a requirement that exists instead of creating a second one. Skill 04 may bring SAP to the start screen of a round when the way there only displays.
+- `examples/cli-commands.md`: new sections "Operate the open SAP session" and "Test Manager" (requirement, test case, steps, test set, result per step).
+- `templates/my-test-case.md`: new section "Decisions". A project file made from the older template does not have it: add the section by hand.
+- `install/AGENTS.md` and `install/CLAUDE.md`: one line that names skill 16.
+
 ## 1.0
 
 - First version: 16 skills (00 to 15) with the same sections in each: Purpose, Use when, Needs first, Inputs, Do, Done when, Report back, Never, Next.

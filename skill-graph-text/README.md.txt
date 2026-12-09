@@ -7,7 +7,7 @@ Put this folder in your Studio project folder as `skill-graph/`. It is yours: ch
 ## For the agent: how to use this folder
 
 1. Read this file first, every session.
-2. Find the task in the table "Which skill for which task". Read that skill file completely before you act.
+2. Find the task in the table "Which skill for which task". Read that skill file completely before you act. If the person gives a requirement and asks for its test, without naming steps or screens, the task is `skills/16-from-requirement-to-recorded-test.md`.
 3. Read every file named under "Needs first" in that skill, if you have not read it in this session.
 4. Do the steps under "Do" in order. Do not skip a step. Do not add steps.
 5. Check every line under "Done when". If one line is not true, fix it before you report.
@@ -18,14 +18,14 @@ The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) hold the exac
 
 ## Rules that apply to every skill
 
-- Work from `my-test-case.md` in the project folder. Build only the steps the person names.
-- One SAP screen per task. Stop after it and report.
+- Work from `my-test-case.md` in the project folder. Build only the steps the person names, or the steps the person approved when skill 16 drives the work.
+- One SAP screen per round. Stop after it and report. Skill 16 says when the next screen may follow without a stop.
 - Never ask for, read, type or store an SAP password. The person logs on, or a robot reads a credential asset.
 - Never press Save and never post anything in SAP unless a step of the test case says so.
 - Never change, delete or reverse a document that this test did not create.
 - Never write a selector by hand. Capture it from the open SAP GUI session.
 - Never change a verification so that a failing test passes.
-- Do not run a test unless the person asked for the run. Show the command first.
+- Do not run a test unless the person asked for the run or agreed to it. Show the command first.
 - When something is unclear or missing, stop and ask one question.
 - Facts of the machine and the SAP system (window title pattern, screen texts, credential asset, permissions) come from `environment.md` in the project folder, never from workflow code. If it is missing, or a line under "Permissions" is empty, read `skills/15-environment.md` first.
 - Copy before you write. If `examples/code/` has a file for what you build, start from it and replace the `REPLACE_` values. The example files end in `.xaml.example`, so that the validation of your project does not read them: copy the file to the path its header names, and remove `.example` from the name. The exact commands are in `examples/cli-commands.md`.
@@ -34,6 +34,7 @@ The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) hold the exac
 
 | The person asks for… | Read |
 |---|---|
+| the test for a requirement, from start to finish | `skills/16-from-requirement-to-recorded-test.md` |
 | a new project, or a check of the project and its packages | `skills/00-project.md` |
 | the machine, SAP GUI and SAP system facts (logon, permissions, screen texts), or a move to another system | `skills/15-environment.md` |
 | a requirement in Test Manager | `skills/01-requirement.md` |
@@ -51,10 +52,11 @@ The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) hold the exac
 
 ## The graph
 
-Read from top to bottom. A skill needs the skills in its "Needs first" column.
+Read from top to bottom. A skill needs the skills in its "Needs first" column. Skill 16 is the entry: it uses the other skills in order and holds the questions to the person.
 
 | Layer | Skill | Needs first | Leads to |
 |---|---|---|---|
+| 0 Entry | 16 From a requirement to a recorded test | none | 00, 15, 01, 02, 04, 08, 09 |
 | 1 Design | 01 Requirement | none | 02 |
 | 1 Design | 03 Conditions | none | 02 |
 | 1 Design | 02 Test case steps | 01, 03 | 04, 07 |
@@ -79,7 +81,7 @@ The graph has one loop: the requirement and its numbered steps at the top, the n
 - `templates/my-test-case.md`: the file the person fills in. Every skill reads it.
 - `templates/sap-testing-conventions.md`: the rules of the project in short form. Copy it to the project folder.
 - `examples/va01-standard-order.md`: one complete example, a standard order in VA01, with every step and every verification title.
-- `examples/cli-commands.md`: the `uip` command lines for the build loop and for the live capture, with the known traps.
+- `examples/cli-commands.md`: the `uip` command lines for the build loop, for the live capture, for operating the open SAP session and for Test Manager, with the known traps.
 - `examples/code/`: one small XAML file per pattern, to copy and adapt. Each file starts with a comment: what it is, which skill uses it, and what to replace (`REPLACE_…`). Selectors in these files are placeholders: take them from your own capture.
   - `TestCase_Skeleton.xaml.example`: the frame of a test case: arguments, Given / When / Then, clean-up in `Finally`, the kept exception thrown again after it.
   - `SetUp_StartSapAndLogOn.xaml.example`: close SAP GUI, start it, open the connection, log on with a password read as a secure value from an Orchestrator asset.

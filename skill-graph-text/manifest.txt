@@ -36,6 +36,7 @@ skills/12-create-and-clean-up.md
 skills/13-queue-ledger.md
 skills/14-suites.md
 skills/15-environment.md
+skills/16-from-requirement-to-recorded-test.md
 templates/environment.md
 templates/my-test-case.md
 templates/sap-testing-conventions.md

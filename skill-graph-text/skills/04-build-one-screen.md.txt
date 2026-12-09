@@ -17,7 +17,7 @@ The person asks to build or continue the test case, and names step numbers (or "
 ## Do
 1. Read `my-test-case.md`. Write down the step numbers you will build. If the person named none, take the steps of the next screen only, and say which ones.
 2. Inspect the project before you change it: project type, packages and versions, existing test cases, existing workflows for SAP screens, existing captured elements. Reuse what exists.
-3. Confirm that SAP GUI shows the screen where the steps start. If not, stop and ask the person to bring SAP to that screen.
+3. Confirm that SAP GUI shows the screen where the steps start. If not, and the way to that screen only displays (a transaction code, Enter, Continue), bring SAP there yourself from the command line (`examples/cli-commands.md`, "Operate the open SAP session"). If the way there saves or posts, or SAP is not logged on, stop and ask the person.
 4. First round only: create the test case file with the name from "Test case name". Use the project's test case template if there is one. Structure it as Given (start state), When (the actions), Then (the checks after the last submit).
 5. Open a transaction with its transaction code, not with menu clicks.
 6. Capture the elements of this screen as `05-sap-elements.md` says.
@@ -46,7 +46,7 @@ The person asks to build or continue the test case, and names step numbers (or "
 For each step added: the step number, the title and the message of its verification. Then: the files changed, the arguments added, and anything on the screen that the steps do not describe (a pop-up, a warning).
 
 ## Never
-- Do not build more than one screen in one task.
+- Do not build more than one screen in one round. Go on to the next screen only as step 16 of `16-from-requirement-to-recorded-test.md` allows.
 - Do not press Save unless the step you were asked to build says so. If it does, read `12-create-and-clean-up.md` first.
 - Do not log on. Do not ask for a password.
 - Do not create a new project and do not change the project type. A missing project is a task for `00-project.md`.

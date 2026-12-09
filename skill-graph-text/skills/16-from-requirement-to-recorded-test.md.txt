@@ -1,0 +1,116 @@
+# 16 From a requirement to a recorded test
+
+## Purpose
+The entry point of the graph. The person gives one requirement: a key in Test Manager, or one sentence. The agent drives the rest: the project, the environment, the steps, the screens, the run, the proof, and the objects in Test Manager. The person answers a small number of fixed questions and reviews two things: the steps and the evidence.
+
+This skill does not replace the other skills. It says in which order to use them and where to stop.
+
+## Use when
+The person gives a requirement and asks for its test ("build the test for SAP:4", "I need a test that shows the stock of a material in MMBE"), and does not name single steps or screens.
+
+If the person names steps or one screen, use `04-build-one-screen.md` directly.
+
+## Needs first
+None. This skill reads the other skills when it reaches them.
+
+## Inputs
+- The requirement: a Test Manager key, or one sentence.
+- The Test Manager project, if the answer to question Q2 is yes.
+- SAP GUI open and logged on by the person, or a set-up workflow that logs on (`06-setup-components-cleanup.md`).
+
+## The questions to the person
+These are the only planned stops. Ask each one once, in this order, and write the answer into `my-test-case.md` under "Decisions". Do not ask anything else unless something is missing or unexpected.
+
+| | Question | When |
+|---|---|---|
+| Q1 | The questions under "Permissions" of `environment.md` (`15-environment.md`). | Before anything is built, if a line is empty. |
+| Q2 | "Shall I create the requirement, the test case and the test set in Test Manager? (yes / no / later)" | After the requirement is read, before the steps. |
+| Q3 | "Here are the steps and the expected results. Are they right?" | After the Steps table is written. First review. |
+| Q4 | "This is the run command. May I run it, and may I run this test again in this session without asking each time?" | Before the first run. |
+| Q5 | The questions of `12-create-and-clean-up.md`, "Before you build". | Only if a step says Save or Post. |
+| Q6 | "The run is green and the check is proven. Shall I record the result in Test Manager?" | After the proof of check. Only if Q2 was yes or later. |
+
+## Do
+
+### 1. Project and environment
+1. Read `skill-graph/README.md` and `environment.md`.
+2. No `project.json`: create the project with `00-project.md`. A project exists: do step 1 of `00-project.md` only (report, change nothing).
+3. Build the project once, also when it is empty. After the first build the folder `.local/docs/packages/` holds the guides of the UI automation package. They describe the SAP activities and the commands for the open SAP session.
+4. `environment.md` is missing or has an empty line under "Permissions": do `15-environment.md` (Q1).
+
+### 2. Requirement
+5. A key was given: confirm the sign-in (`uip login status`), show the tenant, read the requirement from Test Manager, and show its name and description. Do not create a second requirement.
+6. A sentence was given: check it as steps 1 to 3 of `01-requirement.md` say. If it does not name the transaction, the document or the condition, ask one question. Do not create it in Test Manager yet.
+7. Write the sentence into "Requirement" of `my-test-case.md`.
+8. Ask Q2.
+
+### 3. Kind of test
+9. Decide the kind from the requirement, and say it to the person in one line:
+   - it only displays: no Save, no clean-up of documents;
+   - it creates up to a point before Save;
+   - it saves a document: `12-create-and-clean-up.md` applies (Q5);
+   - SAP must refuse: `10-negative-test.md` applies;
+   - it covers more than one document: `14-suites.md` applies. Tell the person that this is one test case per document, and start with the first one.
+
+### 4. Steps
+10. Test data: take it from `my-test-case.md` or from what the person wrote. If a value is missing (customer, material, plant), ask for it. Do not pick a value from a search help of SAP.
+11. The person wrote the steps: use them.
+12. The Steps table is empty: find the steps in SAP yourself, as "How to explore" below says. Then write the Steps table, the Test data table and the conditions (`02-test-case-steps.md`, `03-conditions.md`), and the titles and messages you saw into "Screen texts" of `environment.md`.
+13. Show the table (Q3). Wait for a yes. Change what the person corrects.
+14. If Q2 was yes: create the requirement if it does not exist (`01-requirement.md`, steps 5 and 6), create the test case with its steps and assign it to the requirement (`02-test-case-steps.md`, step 9).
+
+### 5. Build
+15. For each screen of the Steps table, in order: do `04-build-one-screen.md` with `05-sap-elements.md` and `07-verifications.md`.
+16. Go on to the next screen without a stop when all of these are true: validation and build pass; the screen showed nothing that the steps do not describe; the next step does not save or post. Write one line per finished screen for the person. In every other case stop and report.
+17. Start state and clean-up: `06-setup-components-cleanup.md`.
+
+### 6. Run and proof
+18. Show the run command (Q4). Run and report as `08-run-and-read-evidence.md` says: one row per step.
+19. A run fails for a technical reason (element not found, wrong title in the expected value that came from your own exploration): repair it and run again, at most three times, then stop and report. A run fails because SAP refuses: report it, do not change the test.
+20. Prove the check with `09-proof-of-check.md`.
+
+### 7. Test Manager
+21. Ask Q6. On yes: a test set with the test case, an execution, and a result per step with the message of its verification (`08-run-and-read-evidence.md`, step 8; command lines in `examples/cli-commands.md`, "Test Manager").
+22. Read the requirement once more: is the answer yes?
+
+## How to explore
+Exploring means: you operate the open SAP session from the command line to see what a step shows, before anything is built. It is allowed only inside these limits.
+
+- Read the guide of the UI automation package first: `.local/docs/packages/UiPath.UIAutomation.Activities/`, the SAP guide and the part on interacting with a live window. The commands are in `examples/cli-commands.md`, "Operate the open SAP session".
+- Open the transaction with its code. Capture the screen. Write down the title, the labels of the fields the requirement needs, and the status bar.
+- Type only the test data of step 10. Press only Enter, Continue, Back, Cancel, a tab of the screen, or a button that the requirement names and that displays something.
+- Never press Save, Post, Delete, Release or Reverse while exploring. Never answer "yes" in a pop-up that asks whether to save.
+- A step after a Save is not explored. Ask the person what SAP shows there (`12-create-and-clean-up.md`, "Before you build").
+- A pop-up or a message that you did not expect: do not answer it. Capture it, write it down as its own step, and go on only if its button only closes it.
+- Leave the transaction with Back or Cancel when you have seen enough. If SAP asks whether to save data, answer no.
+- No exploration during a run: a capture and a run exclude each other.
+- Write into the Steps table only what you saw. Mark the table "seen in SAP on <date>".
+
+## Done when
+- `my-test-case.md` holds the requirement, the decisions (Q2, Q4, Q6), the steps and the conditions, and the person said yes to the steps.
+- The test case validates and builds, one verification per step.
+- One run is green, and one run with a wrong expected value is red at exactly that step.
+- If the person said yes: Test Manager holds the requirement, the test case with the same steps, a test set, and one execution with a result per step.
+- SAP holds nothing from the test, unless the postcondition says so.
+
+## Report back
+1. The requirement and its key.
+2. The table of `08-run-and-read-evidence.md`: one row per step.
+3. The result of the proof of check.
+4. What exists in Test Manager now, with keys. What was not created, and why.
+5. What the person still has to do, for example: create a credential asset, answer an open field of `environment.md`.
+
+## Limits
+- This skill builds one test case. A chain of documents is several rounds of this skill, one per document (`14-suites.md`).
+- A run started from Test Manager on a robot needs the published project and the link between the Studio test case and the Test Manager test case. That is done in Studio by the person. This skill records the result of a local run.
+
+## Never
+- Do not skip Q1, Q3 or Q5. A requirement is not a permission to save.
+- Do not create, change or delete anything in Test Manager before the yes to Q2. Do not use its AI features unless the person asks.
+- Do not ask for, read, type or store a password. If SAP is not logged on and no set-up workflow exists, ask the person to log on.
+- Do not invent a step, a title or a message. What you did not see in SAP and the person did not tell you is an open question.
+- Do not go on after a screen that showed something unexpected.
+- Do not weaken a verification to get a green run.
+
+## Next
+`11-data-variations.md` for more rows, `10-negative-test.md` for the refusal, `14-suites.md` for the next document of a chain.

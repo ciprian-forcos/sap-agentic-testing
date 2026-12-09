@@ -7,6 +7,12 @@
 ## Requirement
 (the sentence from Test Manager)
 
+## Decisions
+(filled in by the agent from your answers)
+- Create the objects in Test Manager (yes / no / later):
+- Runs in this session without asking each time (yes / no):
+- Record the result in Test Manager (yes / no):
+
 ## Test case name
 (transaction and scenario, for example VA01_CreateStandardOrder_ReachOverview)
 

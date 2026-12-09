@@ -101,6 +101,38 @@ Forget all references of earlier captures:
 uip rpa uia reset
 ```
 
+## Operate the open SAP session
+
+Use these to bring SAP to a screen, or to see what a step shows before it is built (`skills/16-from-requirement-to-recorded-test.md`, "How to explore"). They act on the live session: the limits of that section apply, and nothing is saved.
+
+The UI automation package describes these commands in the project folder, after the first build: `.local/docs/packages/UiPath.UIAutomation.Activities/` (the SAP guide, the command reference, and the part on interacting with a live window). Read them before the first use.
+
+Take the window reference from a list of the windows made directly before the command:
+
+```bash
+uip rpa uia snapshot capture
+uip rpa uia interact sap call-transaction w3 VA03
+uip rpa uia interact sap call-transaction <window reference> <transaction code>
+```
+
+Capture the screen again after every action, then read it:
+
+```bash
+uip rpa uia snapshot capture w3
+uip rpa uia interact sap read-statusbar w3
+uip rpa uia interact get e12 <attribute>
+```
+
+Type into a field and click an element, with the element reference from the capture:
+
+```bash
+uip rpa uia interact type e12 "OR" --input-method Simulate
+uip rpa uia interact click e15 --input-method Simulate
+uip rpa uia interact type <element reference> "<text>" --input-method Simulate
+```
+
+**Not confirmed:** how a key such as Enter is written in the text of `type`. The package guide has a page on special keys: read it. Prefer a click on the toolbar button (Continue, Back) when there is one.
+
 ## Register elements in the Object Repository
 
 ```bash
@@ -143,6 +175,50 @@ uip rpa activities get-default-xaml --activity-class-name UiPath.UIAutomationNex
 ```
 
 Use `--activity-class-name`, not `--class`. **Not confirmed:** whether the short class name (`NSAPTableCellScope`) is also accepted; use the full name that `activities find` returns.
+
+## Test Manager
+
+Only after the person said yes (`skills/16-from-requirement-to-recorded-test.md`, questions Q2 and Q6). Check `uip login status` first and show the tenant. Every command has `--help`: read it when an option is refused. Keys look like `SAP:12`; ids are long values that the `create` and `list` commands return.
+
+Read and create a requirement:
+
+```bash
+uip tm requirements list --project-key <project key>
+uip tm requirements create --project-key <project key> --name "<requirement sentence>" --description "<how a person sees it in SAP>"
+```
+
+Create the test case, set its conditions, add its steps (one `--step` per row, in run order):
+
+```bash
+uip tm testcases create --project-key <project key> --name "<test case name>" --description "<one line>"
+uip tm testcases update --project-key <project key> --test-case-key <test case key> --pre-condition "<precondition>" --post-condition "<postcondition>"
+uip tm testcases steps add --project-key <project key> --test-case-id <test case id> --step '{"description":"01 <step>","expectedResult":"<expected result>"}' --step '{"description":"02 <step>","expectedResult":"<expected result>"}'
+uip tm testcases steps list --project-key <project key> --test-case-id <test case id>
+```
+
+Assign the test case to the requirement, and put it in a test set:
+
+```bash
+uip tm requirements testcases --project-key <project key> --requirement-id <requirement id> --add-testcase-ids <test case id>
+uip tm testsets create --project-key <project key> --name "<test set name>"
+uip tm testcases add --test-set-key <test set key> --test-case-keys <test case key>
+```
+
+Record the result of a local run, one result per step. The run was made with `uip rpa run`; nothing is started in Orchestrator.
+
+```bash
+uip tm testsets run --test-set-key <test set key> --execution-type manual
+uip tm testcaselog start --project-key <project key> --execution-id <execution id> --test-case-id <test case id>
+uip tm teststeplog list --project-key <project key> --test-case-log-id <test case log id>
+uip tm attachment upload --object-id <step log id> --object-type testStepLog --file <screenshot file> --project-key <project key>
+uip tm testcaselog finish --project-key <project key> --execution-id <execution id> --test-case-id <test case id> --result Passed --has-error false --executed-by "<who ran it>" --is-post-condition-met true --step-logs '<JSON array>'
+```
+
+- The first command opens a manual execution of the test set and returns its id. It does not start a robot.
+- `teststeplog list` returns one entry per step, with its order number. Verification N of the run log belongs to the entry with order number N.
+- `--step-logs` is one JSON array with one object per step. Each object repeats the fields of the entry from `teststeplog list` (id, test step id, order number, test case log id, description, expected result) and adds the result (`Passed`, `Failed` or `None`), a comment with the message of the verification, and whether a screenshot was attached. **Not confirmed:** the full list of field names; read `uip tm testcaselog finish --help`.
+- A step that the run did not reach gets the result `None` and the comment "Not reached".
+- For a failed run: `--result Failed --has-error true --is-post-condition-met false`.
 
 ## Known traps
 

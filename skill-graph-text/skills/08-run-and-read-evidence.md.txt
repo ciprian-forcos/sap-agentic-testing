@@ -24,7 +24,7 @@ The person asks for a run, for the result of a run, or for the result to be reco
    - the order is the same.
 6. Check the postcondition, if it can be read from SAP without changing anything.
 7. Report in the format below. Do not summarise away a failed or missing step.
-8. On request, record the result in Test Manager: a test set with the test case, an execution, and a result per step with the message of its verification.
+8. On request, or after a yes to question Q6 of `16-from-requirement-to-recorded-test.md`, record the result in Test Manager: a test set with the test case, an execution, and a result per step with the message of its verification and its screenshot. The command lines are in `examples/cli-commands.md`, "Test Manager". Verification N of the run belongs to step N of the test case.
 
 ## Report back
 A table with one row per step:

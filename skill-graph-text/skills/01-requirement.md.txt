@@ -14,6 +14,7 @@ None.
 - The Test Manager project name.
 
 ## Do
+0. If the person gave the key of a requirement that exists, read it from Test Manager (`uip tm requirements list`), show its name and description, and go to step 7. Do not create a second requirement for the same outcome.
 1. Write the requirement as an outcome, in this pattern: "A <document> can be <created / changed / refused> in <transaction> for <condition>, up to <the point where the test stops>."
 2. Check the sentence: it names a document, a transaction, a condition and an outcome. It contains no click instructions.
 3. Write one sentence of description: how a person sees in SAP that the requirement is met.
