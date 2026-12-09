@@ -741,10 +741,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-a-credential-asset-only-if-you-have-a-folder" class="md-nav__link">
+  <a href="#12-your-sap-logon-as-a-credential-asset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. A credential asset (only if you have a folder)
+        12. Your SAP logon as a credential asset
       
     </span>
   </a>
@@ -1153,6 +1153,7 @@
 <li><strong>SAP GUI scripting</strong> on your laptop and on the SAP test system (item 3).</li>
 <li>Network access to <code>ciprian-forcos.github.io</code> (this handbook and the skill graph), <code>registry.npmjs.org</code> (the installs), <code>github.com</code> (the UiPath skills) and your UiPath cloud address.</li>
 <li>A coding agent your company allows, with an account for you (item 5).</li>
+<li>An <strong>Orchestrator folder</strong> in your tenant where you may add assets, for your SAP logon (item 12). This goes to your UiPath administrator.</li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -1264,7 +1265,7 @@
 <tr>
 <td>A folder where you may add assets</td>
 <td>In that folder, <strong>Assets</strong> &gt; <strong>Add</strong> is available (item 12).</td>
-<td>The hands-on works without it: you log on to SAP yourself before the test starts.</td>
+<td>Ask your UiPath administrator. Until you have it, you log on to SAP yourself before the test starts.</td>
 </tr>
 </tbody>
 </table>
@@ -1329,15 +1330,27 @@
 </div>
 <p><strong>Check:</strong> in the project folder, <code>uip rpa tm status --output json</code> shows the Test Manager address and your project.
 <strong>If it fails:</strong> check item 8 first (same tenant). Then connect again.</p>
-<h2 id="12-a-credential-asset-only-if-you-have-a-folder">12. A credential asset (only if you have a folder)<a class="headerlink" href="#12-a-credential-asset-only-if-you-have-a-folder" title="Permanent link">&para;</a></h2>
-<p>For runs on a robot later, the test reads your SAP user from an Orchestrator <strong>credential asset</strong>. Create it by hand. Do not ask the agent to create it: the password would appear in its transcript.</p>
+<h2 id="12-your-sap-logon-as-a-credential-asset">12. Your SAP logon as a credential asset<a class="headerlink" href="#12-your-sap-logon-as-a-credential-asset" title="Permanent link">&para;</a></h2>
+<p>A test that prepares SAP by itself has to log on. It must not know your password. So the password is stored once, in an Orchestrator <strong>credential asset</strong>, and the robot reads it from there when the test starts. We set this up together in the set-up part of session 3. You can do steps 1 to 3 before.</p>
+<p>Create the asset by hand. Do not ask the agent to create it: the password would appear in its transcript.</p>
 <ol>
 <li>In <strong>Orchestrator</strong>, open your folder, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
-<li><strong>Name:</strong> <code>&lt;YourName&gt;_SAPCredential</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user.</li>
-<li>Write down the asset name and the exact name of the folder. They go into <code>environment.md</code> in the session; the password does not.</li>
+<li><strong>Name:</strong> <code>&lt;YourName&gt;_SAPCredential</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
+<li>Write down the asset name and the exact name of the folder. They go into <code>environment.md</code>; the password does not.</li>
+<li>
+<p>In the session, your agent builds the start of the test that uses it. The prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Read skill-graph/README.md first, then do this task:
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build the start state of my test in the full form. A set-up workflow
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>closes SAP GUI, starts it, opens my connection and logs on. The password
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>is read from the Orchestrator credential asset &lt;YourName&gt;_SAPCredential
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>in the folder &lt;my folder&gt;, inside the logon step.
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Do not read the asset yourself. Do not ask me for the password.
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Do not write the user name or the password into any file.
+</code></pre></div>
+</li>
 </ol>
-<p><strong>Check:</strong> the asset is in the list of your folder.
-<strong>If it fails:</strong> if you cannot add assets, skip this item. The hands-on in sessions 3 and 4 works without it.</p>
+<p><strong>Check:</strong> the asset is in the list of your folder. After step 4: a run of your test starts SAP, logs on and reaches the start screen without you typing anything.
+<strong>If it fails:</strong> if you cannot add assets, ask your UiPath administrator for a folder where you may add them. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
 <h2 id="13-your-copy-of-the-skill-graph">13. Your copy of the skill graph<a class="headerlink" href="#13-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
 <p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
 <p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
@@ -1353,7 +1366,7 @@
 <p>SAP with scripting, Studio, a coding agent with the UiPath skills, <code>uip login</code>, a Test Manager project, an empty Studio test project connected to it, and the skill graph in the project folder. You write your requirement and your test case in the session (<a href="../requirement/">Requirement</a>, <a href="../test-case/">Test Case</a>).</p>
 </div>
 <h2 id="the-10-minute-check-at-the-start-of-session-3">The 10-minute check at the start of session 3<a class="headerlink" href="#the-10-minute-check-at-the-start-of-session-3" title="Permanent link">&para;</a></h2>
-<p>We do this together at 12:40. Do it once yourself before the session too.</p>
+<p>We do this together in the set-up part of session 3. Do it once yourself before the session too.</p>
 <div class="circles cols-5">
 <div class="circle-item">
 <p><span class="num">1</span></p>
@@ -1391,6 +1404,7 @@
 </div>
 </div>
 </div>
+<p>Also check: your credential asset <code>&lt;YourName&gt;_SAPCredential</code> is in your Orchestrator folder (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
 <p class="marker">Post in the chat: <code>B0 ready</code> or <code>B0 stuck: &lt;one line&gt;</code></p>
 
 <div class="admonition tip">
