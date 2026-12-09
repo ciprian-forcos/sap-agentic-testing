@@ -18,13 +18,14 @@ The person asks for a run, for the result of a run, or for the result to be reco
 2. Show the run command and wait for a yes. Run the test with the `uipath-rpa` skill (`uip rpa run`; check the options with `--help`). Do not skip the build.
 3. Tell the person not to use the mouse or the keyboard during the run.
 4. List every verification in run order: number, title, passed or failed, message. The result of the run gives only the overall verdict. The verifications are in the log lines of the run, one line per verification with its message: read them there.
-5. Compare the list with the Steps table of `my-test-case.md`:
+5. Count the verification lines of the run log and the steps of `my-test-case.md`, and write both numbers in the report. A step that only has a log line, or that "would have stopped the test", has no verification: report it as a step without a verification, not as passed.
+6. Compare the list with the Steps table of `my-test-case.md`:
    - every step has a verification with the same number;
    - no verification without a step;
    - the order is the same.
-6. Check the postcondition, if it can be read from SAP without changing anything.
-7. Report in the format below. Do not summarise away a failed or missing step.
-8. On request, or after a yes to question Q6 of `16-from-requirement-to-recorded-test.md`, record the result in Test Manager: a test set with the test case, an execution, and a result per step with the message of its verification and its screenshot. The command lines are in `examples/cli-commands.md`, "Test Manager". Verification N of the run belongs to step N of the test case.
+7. Check the postcondition, if it can be read from SAP without changing anything.
+8. Report in the format below. Do not summarise away a failed or missing step.
+9. On request, or after a yes to question Q6 of `16-from-requirement-to-recorded-test.md`, record the result in Test Manager: a test set with the test case, an execution, and a result per step with the message of its verification and its screenshot. The command lines are in `examples/cli-commands.md`, "Test Manager". Verification N of the run belongs to step N of the test case.
 
 ## Report back
 A table with one row per step:
@@ -33,6 +34,9 @@ A table with one row per step:
 |---|---|---|---|
 
 Then: overall result; steps without a verification; verifications without a step; whether the postcondition holds; the run time.
+
+## When a run is not allowed to start
+Some coding agents check each command and can refuse a run that operates the desktop. If the run is refused: do not try another way to start it, and do not operate SAP by hand instead. Stop, give the person the folder and the exact command line, and ask them to start it or to allow it in the settings of the agent. Continue when the person sends the output.
 
 ## How to read a failed run
 - A verification failed with a message of SAP (type E or A, a business text): SAP refused. Report it. Do not change the test.

@@ -60,7 +60,7 @@ These are the only planned stops. Ask each one once, in this order, and write th
 14. If Q2 was yes: create the requirement if it does not exist (`01-requirement.md`, steps 5 and 6), create the test case with its steps and assign it to the requirement (`02-test-case-steps.md`, step 9).
 
 ### 5. Build
-15. For each screen of the Steps table, in order: do `04-build-one-screen.md` with `05-sap-elements.md` and `07-verifications.md`.
+15. For each screen of the Steps table, in order: do `04-build-one-screen.md` with `05-sap-elements.md` and `07-verifications.md`. At the start of each screen, read the UiPath skills and the package guide again (hub, "UI activities: read the UiPath skills again, every time").
 16. Go on to the next screen without a stop when all of these are true: validation and build pass; the screen showed nothing that the steps do not describe; the next step does not save or post. Write one line per finished screen for the person. In every other case stop and report.
 17. Start state and clean-up: `06-setup-components-cleanup.md`.
 
@@ -70,7 +70,7 @@ These are the only planned stops. Ask each one once, in this order, and write th
 20. Prove the check with `09-proof-of-check.md`.
 
 ### 7. Test Manager
-21. Ask Q6. On yes: a test set with the test case, an execution, and a result per step with the message of its verification (`08-run-and-read-evidence.md`, step 8; command lines in `examples/cli-commands.md`, "Test Manager").
+21. Ask Q6. On yes: a test set with the test case, an execution, and a result per step with the message of its verification (`08-run-and-read-evidence.md`, step 9; command lines in `examples/cli-commands.md`, "Test Manager").
 22. Read the requirement once more: is the answer yes?
 
 ## How to explore
@@ -88,7 +88,7 @@ Exploring means: you operate the open SAP session from the command line to see w
 
 ## Done when
 - `my-test-case.md` holds the requirement, the decisions (Q2, Q4, Q6), the steps and the conditions, and the person said yes to the steps.
-- The test case validates and builds, one verification per step.
+- The test case validates and builds, one Verify Expression per step (count them, `07-verifications.md`).
 - One run is green, and one run with a wrong expected value is red at exactly that step.
 - If the person said yes: Test Manager holds the requirement, the test case with the same steps, a test set, and one execution with a result per step.
 - SAP holds nothing from the test, unless the postcondition says so.

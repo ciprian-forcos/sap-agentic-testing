@@ -20,7 +20,7 @@ One file, `environment.md`, that holds the facts of the machine and the SAP syst
 
 ### Read what can be read
 Do this part on your own, without being asked, in the first session in a project and whenever `environment.md` is missing. It only reads. Do not ask the person for a fact that you can read here.
-1. Look for `environment.md` in the project folder. If it is not there, copy `templates/environment.md` to the project folder. If it is there and filled in, show a summary of five lines and ask: "Is this still the machine and the SAP system where the tests will run?" If the answer is no, go to "Moving to another system".
+1. Look for `environment.md` in the project folder. If it is not there, copy `templates/environment.md` to the project folder. (The project exists at this point: `00-project.md` comes first and copies the three templates. This step only covers a template that is missing.) If it is there and filled in, show a summary of five lines and ask: "Is this still the machine and the SAP system where the tests will run?" If the answer is no, go to "Moving to another system".
 2. Read `project.json`. Note the project type, the compatibility, the expression language, each package with its version, and the Studio version if the file records it. Change nothing.
 3. Run `uip --version`.
 4. Run `uip login status`. Note only whether it is signed in. If it is not, write "no" and tell the person to sign in. Never sign in yourself.

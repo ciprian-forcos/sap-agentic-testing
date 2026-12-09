@@ -17,6 +17,13 @@ Any step is built, and when the evidence of a run has a gap.
 
 One verification per step of the test case, with the same number.
 
+A verification is the Verify Expression activity, and nothing else. These are not verifications, and do not replace one:
+- an `If` with a `Throw` that stops the test when a value differs;
+- a log line that says what was read;
+- a workflow that reads the status bar and stops on an error;
+- a step that ran without an error.
+They may stay as extra protection, but the step still needs its Verify Expression. Only a Verify Expression gives the step a title, a message, a screenshot and a line in the result that a person and Test Manager can read.
+
 ## Do
 1. Use the verification activity of the UiPath testing package that compares an expression (Verify Expression). It works in every project type.
 2. Title: `<NN> Should <what the step does>, so that <what SAP shows or why>`.
@@ -45,7 +52,11 @@ Summary verification before a submit:
 `Entered test data in the order header: Sold-To Party - <value read back>; Customer Reference - <value read back>. Every value read back from SAP equals the test data, so the test presses Enter.`
 
 ## Done when
+- Count them: the number of Verify Expression activities that run in the test (in the test case and in the workflows it calls) is at least the number of steps in `my-test-case.md`. Write both numbers in the report. If the first is smaller, the work is not done.
 - Every step of the test case has one verification with its number.
+- Every screen that is filled has its summary verification before the submit, with each field and the value read back from SAP.
+- Every check of the status bar is a Verify Expression on the message type, not only a read.
+- After a run: the run log shows one verification line per step. A step without a line has no verification.
 - Every title starts with the number and "Should".
 - Every message contains the value SAP shows and the expected value.
 - Titles and messages are long enough to be understood alone. Long is fine.

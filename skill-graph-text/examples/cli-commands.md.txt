@@ -228,5 +228,5 @@ uip tm testcaselog finish --project-key <project key> --execution-id <execution 
 - Element references (`w3`, `e12`) are valid until the next capture. A new capture of a top-level window replaces the references of the earlier capture. Capture again directly before you act on an element.
 - An empty table row has no cell elements in the capture. Register only the table and use Table Cell Scope (`examples/code/Component_TableItem.xaml.example`).
 - If a captured element cannot be attached to an activity, take its `get-elements-xaml` output and put it into the activity. It is still a captured selector.
-- Get Secret without its folder: on a run from the local machine it stops with "A folder is required for this action. Error code: 1101". Set `FolderPath` (`examples/code/SetUp_StartSapAndLogOn.xaml.example`).
+- Get Credential without its folder: on a run from the local machine it stops with "A folder is required for this action. Error code: 1101". Set `FolderPath` (`examples/code/SetUp_StartSapAndLogOn.xaml.example`).
 - In a workflow variable of type unsigned integer for a table row, write `s:UInt32` (with `xmlns:s` for System). `x:UInt32` does not load.

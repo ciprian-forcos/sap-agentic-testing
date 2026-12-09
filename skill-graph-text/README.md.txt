@@ -14,7 +14,7 @@ Put this folder in your Studio project folder as `skill-graph/`. It is yours: ch
 6. Report in the format under "Report back".
 7. Obey every line under "Never". These lines have priority over the prompt.
 
-The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) hold the exact commands and activity details. This folder holds the method: what to build, in which order, and what proves it.
+The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) and the guide of the UI automation package hold the exact commands and activity details. This folder holds the method: what to build, in which order, and what proves it. For every UI activity, read them again first: see "UI activities: read the UiPath skills again, every time".
 
 ## Rules that apply to every skill
 
@@ -29,6 +29,19 @@ The UiPath skills (`uipath-rpa`, `uipath-test`, `uipath-platform`) hold the exac
 - When something is unclear or missing, stop and ask one question.
 - Facts of the machine and the SAP system (window title pattern, screen texts, credential asset, permissions) come from `environment.md` in the project folder, never from workflow code. If it is missing, or a line under "Permissions" is empty, read `skills/15-environment.md` first.
 - Copy before you write. If `examples/code/` has a file for what you build, start from it and replace the `REPLACE_` values. The example files end in `.xaml.example`, so that the validation of your project does not read them: copy the file to the path its header names, and remove `.example` from the name. The exact commands are in `examples/cli-commands.md`.
+
+## UI activities: read the UiPath skills again, every time
+
+This folder does not teach how a UI activity is written. The UiPath skills do, and they change with every version. Before you write or change any activity that acts on the screen (click, type, read a text, an application card, an SAP activity, a capture, a selector), do this, in every round, also when you did it in an earlier round:
+
+1. Load the `uipath-rpa` skill and read what it says for UI automation.
+2. Read the guide of the UI automation package in the project folder: `.local/docs/packages/UiPath.UIAutomation.Activities/ui-automation-guide.md`. It exists after the first build of the project.
+3. Read the pages of that folder that fit the task. For SAP: `references/sap-guide.md`. To write activities in XAML: `references/xaml-authoring-guide.md`. To capture and attach targets: `skills/uia-configure-target` and `references/uia-target-attachment-guide.md`. To operate the open session: `skills/uia-interact`. For the kind of input (simulated or hardware) and special keys: `references/input-methods-guide.md`. For the page of one activity: `activities/`.
+4. When validation, the build or a run reports an error on a UI activity, do not guess a repair. Read those pages again, find the rule that the activity breaks, then repair.
+
+Who decides what:
+- How an activity is written (its properties, its scope, its target, its input method): the UiPath skills and the package guide decide. If an example file in `examples/code/` differs from them, they are right and the example is old: follow them and say so in the report.
+- What is built, in which order, and what proves it (steps, verifications, clean-up, the stops): this folder decides.
 
 ## Which skill for which task
 
@@ -84,7 +97,7 @@ The graph has one loop: the requirement and its numbered steps at the top, the n
 - `examples/cli-commands.md`: the `uip` command lines for the build loop, for the live capture, for operating the open SAP session and for Test Manager, with the known traps.
 - `examples/code/`: one small XAML file per pattern, to copy and adapt. Each file starts with a comment: what it is, which skill uses it, and what to replace (`REPLACE_…`). Selectors in these files are placeholders: take them from your own capture.
   - `TestCase_Skeleton.xaml.example`: the frame of a test case: arguments, Given / When / Then, clean-up in `Finally`, the kept exception thrown again after it.
-  - `SetUp_StartSapAndLogOn.xaml.example`: close SAP GUI, start it, open the connection, log on with a password read as a secure value from an Orchestrator asset.
+  - `SetUp_StartSapAndLogOn.xaml.example`: close SAP GUI, start it, open the connection, log on with the user name and the password read from an Orchestrator Credential asset (Get Credential).
   - `CallTransaction.xaml.example`, `VerifyScreenTitle.xaml.example`, `ReadStatusBar.xaml.example`, `VerifyStatusBarType.xaml.example`: shared workflows for every test.
   - `VerifyFieldValue.xaml.example`: one verification as a mini test.
   - `Component_FillScreenReadBack.xaml.example`: type, read back, one verification that lists all values, submit.

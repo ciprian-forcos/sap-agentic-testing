@@ -19,7 +19,8 @@ The person asks to build or continue the test case, and names step numbers (or "
 2. Inspect the project before you change it: project type, packages and versions, existing test cases, existing workflows for SAP screens, existing captured elements. Reuse what exists.
 3. Confirm that SAP GUI shows the screen where the steps start. If not, and the way to that screen only displays (a transaction code, Enter, Continue), bring SAP there yourself from the command line (`examples/cli-commands.md`, "Operate the open SAP session"). If the way there saves or posts, or SAP is not logged on, stop and ask the person.
 4. First round only: create the test case file with the name from "Test case name". Use the project's test case template if there is one. Structure it as Given (start state), When (the actions), Then (the checks after the last submit).
-5. Open a transaction with its transaction code, not with menu clicks.
+5. Before the first UI activity of this round: read the UiPath skills and the package guide again, as the hub says under "UI activities: read the UiPath skills again, every time". Do this in every round.
+   Open a transaction with its transaction code, not with menu clicks.
 6. Capture the elements of this screen as `05-sap-elements.md` says.
 7. Put every value of this screen in an argument of the test case, with the value from the Test data table as its default. Put every expected value (screen titles, messages) in an argument too. An expected title comes from the manual run in `my-test-case.md`, or from `environment.md`. If nobody wrote it down, read it from the capture of this screen (step 6) and show it to the person. Do not guess it, and do not take it from a failed run.
 8. Build the actions of this screen in this order:
@@ -36,7 +37,7 @@ The person asks to build or continue the test case, and names step numbers (or "
 
 ## Done when
 - Only the named steps were added. Earlier steps are unchanged.
-- Every added step has exactly one verification with the same number.
+- Every added step has exactly one verification with the same number, and it is a Verify Expression activity. A comparison with `If` and `Throw`, or a log line, does not count (`07-verifications.md`). Report the count: steps added, Verify Expression activities added.
 - No value is typed inside an activity: values come from arguments.
 - No selector was written by hand.
 - Validation and build pass.
@@ -49,6 +50,7 @@ For each step added: the step number, the title and the message of its verificat
 - Do not build more than one screen in one round. Go on to the next screen only as step 16 of `16-from-requirement-to-recorded-test.md` allows.
 - Do not press Save unless the step you were asked to build says so. If it does, read `12-create-and-clean-up.md` first.
 - Do not log on. Do not ask for a password.
+- Do not write a UI activity from memory or from an example alone. Read the `uipath-rpa` skill and the package guide first, in every round.
 - Do not create a new project and do not change the project type. A missing project is a task for `00-project.md`.
 - Do not upgrade packages. Add a missing package only, and say so.
 - Do not continue past a pop-up or a message that the steps do not describe. Report it, so that the person can add a step.
@@ -59,7 +61,7 @@ Element references change after every screen change, and SAP shows messages and 
 ## Example code
 Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
 
-- `examples/code/TestCase_Skeleton.xaml.example`: the test case frame (step 4): arguments, Given / When / Then, clean-up in `Finally`.
+- `examples/code/TestCase_Skeleton.xaml.example`: the test case frame (step 4): arguments, Given / When / Then, clean-up in `Finally`. It shows the frame only. Activities that act on the screen go inside an application scope, as the package guide says: read it before you add them.
 - `examples/code/CallTransaction.xaml.example` and `examples/code/VerifyScreenTitle.xaml.example`: open a transaction (step 5) and verify the new screen (step 8a).
 - `examples/code/Component_FillScreenReadBack.xaml.example`: type, read back, one verification that lists all values, submit (steps 8b to 8e).
 - `examples/code/Component_TableItem.xaml.example`: the same for the cells of a table.

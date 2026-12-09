@@ -13,13 +13,14 @@ A second test case is built for the same transaction, a test must run without a 
 
 ### Start state
 1. Simple form (a person prepares SAP): the test begins with a verification that SAP shows the start screen of the precondition. If it does not, the test stops with a clear message.
-2. Full form (a robot prepares SAP): a set-up workflow closes any running SAP GUI, starts it, opens the connection and logs on. The password is read from an Orchestrator credential asset inside the logon step. Only the asset name and its Orchestrator folder are in the project settings. The person creates the asset.
+2. Full form (a robot prepares SAP): a set-up workflow closes any running SAP GUI, starts it, opens the connection and logs on. The SAP user name and the password are read inside the logon step from one Orchestrator asset of the type Credential, with the activity Get Credential. The user name is not an argument and not a setting. Only the asset name and its Orchestrator folder are in the project settings. The person creates the asset.
    - On a run from the local machine, the activity that reads the credential needs the folder of the asset in its folder property (`FolderPath`). Without it the run stops with "A folder is required for this action".
    - The password stays a secure value from the asset to the logon activity. It is never converted to text and never written to the log.
    - A robot needs an unlocked desktop. If SAP GUI starts but no window can be found, check first that the screen is not locked, that no screen saver is active, and that the session of the user is the active one. Do not change the test for this. Tell the person.
 3. Prefer "close and start from scratch" over "attach to whatever is open". A test that attaches to a found state inherits its leftovers.
 
 ### Components
+Before you write a component, read the UiPath skills and the package guide again (hub, "UI activities: read the UiPath skills again, every time").
 4. One workflow per SAP screen, named `<transaction>_<what it does>`, for example `VA01_FillOverviewHeader`.
 5. Each component: fills the screen from its arguments, reads the values back, verifies them, then submits. The verification before the submit is inside the component.
 6. Small shared workflows for what every test needs: call a transaction, read the status bar, verify a screen title, return to the start screen.
@@ -42,13 +43,14 @@ The components created or reused, how the start state is reached, and what the c
 
 ## Never
 - Do not put a user name or a password in a workflow, a settings file or an argument default.
-- Do not create or read the content of a credential asset. Ask the person to create it.
+- Do not create or read the content of a credential asset. Ask the person to create it: type Credential, with the SAP user name and the password, in a folder where the person may add assets.
+- Do not use an asset of the type Secret or Text for the logon, and do not pass the user name as an argument.
 - Do not let a clean-up delete anything that is not on the list of documents created by this run.
 
 ## Example code
 Copy the file and replace every `REPLACE_…` value as its first comment says. Selectors come from your own capture only.
 
-- `examples/code/SetUp_StartSapAndLogOn.xaml.example`: the full start state, with the password read as a secure value from an Orchestrator asset (`FolderPath` set).
+- `examples/code/SetUp_StartSapAndLogOn.xaml.example`: the full start state, with the user name and the password read from an Orchestrator Credential asset with Get Credential (`FolderPath` set, password kept as a secure value).
 - `examples/code/CallTransaction.xaml.example`, `examples/code/ReadStatusBar.xaml.example`, `examples/code/VerifyScreenTitle.xaml.example`: the shared workflows.
 - `examples/code/Component_FillScreenReadBack.xaml.example`: one component for one screen.
 - `examples/code/TestCase_Skeleton.xaml.example`: the clean-up in `Finally`, the kept exception thrown again after it, and the input argument `in_LeaveSapOpen`.

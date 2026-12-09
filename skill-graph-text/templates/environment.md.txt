@@ -52,7 +52,7 @@ The facts of the machine and the SAP system where the tests run. Fill it in once
 |---|---|---|---|
 | Who logs on |  | `person` (logs on before the test starts) or `robot` (reads a credential asset). | `<person or robot>` |
 | Where the user name comes from |  | The credential asset, the person, or the connection entry. Never write the name of a real user here. | `<source of the user name>` |
-| Name of the credential asset |  | Robot only. The asset holds the user name and the password. The person creates it. | `<asset name>` |
+| Name of the credential asset |  | Robot only. An Orchestrator asset of the type Credential: it holds the SAP user name and the password. The person creates it. | `<your name>_SAP_credentials` |
 | Orchestrator folder of the asset |  | Robot only. A run from the local machine needs this folder. | `<orchestrator folder>` |
 | Who maintains the asset |  | Role or team, for the day the password changes. | `<role or team>` |
 | The user may open the test transactions |  | yes or no. Ask the SAP administrator if unsure. | `<yes or no>` |

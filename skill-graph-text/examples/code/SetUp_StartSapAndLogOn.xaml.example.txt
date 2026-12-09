@@ -2,17 +2,17 @@
   SetUp_StartSapAndLogOn.xaml.example
   What it is: the full start state (skill 06, "Full form"). It closes any running SAP GUI, starts SAP GUI,
   opens the connection from the connection list, and logs on.
-  The password is read inside the logon step from an Orchestrator Secret asset (Get Secret) into a SecureString
-  variable and handed to SAP Login as SecurePassword with IsSecure = True. It is never converted to text and never logged.
-  Get Secret has FolderPath set: a run from the local machine has no Orchestrator folder of its own and stops with
+  The user name and the password are read inside the logon step from one Orchestrator Credential asset (Get Credential,
+  ui:GetRobotCredential) into a String and a SecureString variable. The password is handed to SAP Login as SecurePassword
+  with IsSecure = True. It is never converted to text and never logged. The user name is not an argument.
+  Get Credential has FolderPath set: a run from the local machine has no Orchestrator folder of its own and stops with
   "A folder is required for this action" without it.
   Used by: skill 06 (start state, full form). The test case calls it first, inside Try (see TestCase_Skeleton.xaml.example).
   Copy to: Framework\SAP\SetUp_StartSapAndLogOn.xaml. Keep x:Class = Framework_SAP_SetUp_StartSapAndLogOn.
   Arguments (all from the run arguments file or your project settings; never put a value as a default in a workflow, except in_LogonTimeoutSeconds = 60):
     in_SapGuiProcessName      process name of SAP GUI, used to close it.
-    in_UserName               SAP user of the tests (not a secret, but keep it out of workflows and defaults).
-    in_PasswordAssetName      name of the Orchestrator Secret asset that holds the password. The person creates it.
-    in_PasswordAssetFolder    Orchestrator folder of that asset.
+    in_CredentialAssetName    name of the Orchestrator Credential asset that holds the SAP user name and the password. The person creates it.
+    in_CredentialAssetFolder  Orchestrator folder of that asset.
     in_Client, in_Language    SAP client and logon language.
     in_LogonTimeoutSeconds    seconds to wait for the logon screen.
   Replace:
@@ -29,9 +29,8 @@
 <Activity mc:Ignorable="sap2010" x:Class="Framework_SAP_SetUp_StartSapAndLogOn" this:Framework_SAP_SetUp_StartSapAndLogOn.in_LogonTimeoutSeconds="60" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="in_SapGuiProcessName" Type="InArgument(x:String)" />
-    <x:Property Name="in_UserName" Type="InArgument(x:String)" />
-    <x:Property Name="in_PasswordAssetName" Type="InArgument(x:String)" />
-    <x:Property Name="in_PasswordAssetFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_CredentialAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_CredentialAssetFolder" Type="InArgument(x:String)" />
     <x:Property Name="in_Client" Type="InArgument(x:String)" />
     <x:Property Name="in_Language" Type="InArgument(x:String)" />
     <x:Property Name="in_LogonTimeoutSeconds" Type="InArgument(x:Double)" />
@@ -117,12 +116,13 @@
           <Sequence DisplayName="Do">
             <Sequence.Variables>
               <Variable x:TypeArguments="ss:SecureString" Name="sapPassword" />
+              <Variable x:TypeArguments="x:String" Name="sapUser" />
               <Variable x:TypeArguments="x:String" Name="statusType" />
               <Variable x:TypeArguments="x:String" Name="statusNumber" />
               <Variable x:TypeArguments="x:String" Name="statusText" />
             </Sequence.Variables>
-            <ui:GetSecret TimeoutMS="{x:Null}" AssetName="[in_PasswordAssetName]" DisplayName="Get SAP password from Orchestrator (secure value)" FolderPath="[in_PasswordAssetFolder]" Secret="[sapPassword]" />
-            <uix:NSAPLogin Client="[in_Client]" DisplayName="Log on to SAP" IsSecure="True" Language="[in_Language]" Option="Multiple" SecurePassword="[sapPassword]" Username="[in_UserName]" Version="V5" />
+            <ui:GetRobotCredential AssetName="[in_CredentialAssetName]" DisplayName="Get SAP user name and password from the Orchestrator credential asset" FolderPath="[in_CredentialAssetFolder]" Password="[sapPassword]" Username="[sapUser]" />
+            <uix:NSAPLogin Client="[in_Client]" DisplayName="Log on to SAP" IsSecure="True" Language="[in_Language]" Option="Multiple" SecurePassword="[sapPassword]" Username="[sapUser]" Version="V5" />
             <uix:NSAPReadStatusbar MessageData="{x:Null}" MessageId="{x:Null}" DisplayName="Read the logon result" MessageNumber="[statusNumber]" MessageText="[statusText]" MessageType="[statusType]" Version="V5" />
             <If Condition="[If(statusType, &quot;&quot;) = &quot;E&quot; OrElse If(statusType, &quot;&quot;) = &quot;A&quot;]" DisplayName="If SAP refused the logon">
               <If.Then>

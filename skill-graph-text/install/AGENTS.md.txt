@@ -8,4 +8,5 @@ This project builds UiPath test cases for SAP GUI. The method is in the folder `
 - Read `environment.md` in the project root. If it is missing, or a line under "Permissions" is empty, read `skill-graph/skills/15-environment.md` first.
 - Work from `my-test-case.md`. The rules in `sap-testing-conventions.md` apply.
 - If the person gives a requirement and asks for its test, start with `skill-graph/skills/16-from-requirement-to-recorded-test.md`.
+- Before any activity that acts on the screen, read the `uipath-rpa` skill and the guide of the UI automation package again (`.local/docs/packages/UiPath.UIAutomation.Activities/`). They decide how an activity is written.
 - Never ask for, read, type or store an SAP password.

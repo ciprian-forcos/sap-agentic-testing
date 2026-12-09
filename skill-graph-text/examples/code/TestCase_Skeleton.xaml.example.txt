@@ -34,9 +34,8 @@
     <x:Property Name="in_ExpectedInitialScreenTitle" Type="InArgument(x:String)" />
     <x:Property Name="in_LeaveSapOpen" Type="InArgument(x:Boolean)" />
     <x:Property Name="in_SapGuiProcessName" Type="InArgument(x:String)" />
-    <x:Property Name="in_UserName" Type="InArgument(x:String)" />
-    <x:Property Name="in_PasswordAssetName" Type="InArgument(x:String)" />
-    <x:Property Name="in_PasswordAssetFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_CredentialAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_CredentialAssetFolder" Type="InArgument(x:String)" />
     <x:Property Name="in_Client" Type="InArgument(x:String)" />
     <x:Property Name="in_Language" Type="InArgument(x:String)" />
     <x:Property Name="in_LogonTimeoutSeconds" Type="InArgument(x:Double)" />
@@ -91,9 +90,8 @@
             <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="SetUp: close SAP GUI, start it, log on" UnSafe="False" WorkflowFileName="Framework\SAP\SetUp_StartSapAndLogOn.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="x:String" x:Key="in_SapGuiProcessName">[in_SapGuiProcessName]</InArgument>
-                <InArgument x:TypeArguments="x:String" x:Key="in_UserName">[in_UserName]</InArgument>
-                <InArgument x:TypeArguments="x:String" x:Key="in_PasswordAssetName">[in_PasswordAssetName]</InArgument>
-                <InArgument x:TypeArguments="x:String" x:Key="in_PasswordAssetFolder">[in_PasswordAssetFolder]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_CredentialAssetName">[in_CredentialAssetName]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_CredentialAssetFolder">[in_CredentialAssetFolder]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Client">[in_Client]</InArgument>
                 <InArgument x:TypeArguments="x:String" x:Key="in_Language">[in_Language]</InArgument>
                 <InArgument x:TypeArguments="x:Double" x:Key="in_LogonTimeoutSeconds">[in_LogonTimeoutSeconds]</InArgument>

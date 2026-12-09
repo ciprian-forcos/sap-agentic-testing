@@ -10,6 +10,7 @@ A screen is built for the first time, or a run fails with "element not found".
 None.
 
 ## Do
+0. Read the UiPath skills and the package guide again, as the hub says under "UI activities: read the UiPath skills again, every time". The capture flow and the rules for targets are there, not here.
 1. Look in the Object Repository of the project first. Reuse an element that already exists for the field.
 2. Capture new elements from the open SAP GUI session with the capture flow of the `uipath-rpa` skill. Do not type selectors.
 3. Structure: one application ("SAP GUI"); one screen per kind of window (the session window, each pop-up); one element per field.

@@ -1,5 +1,16 @@
 # Changes
 
+## 1.2
+
+- Logon: one Orchestrator asset of the type Credential, read with Get Credential. The user name comes from the asset and is no longer an argument. Changed in `examples/code/SetUp_StartSapAndLogOn.xaml.example`, `examples/code/TestCase_Skeleton.xaml.example`, skill 06 and `templates/environment.md`. A project built on version 1.1 with a Secret asset: change the logon step and the two arguments as the new example shows.
+- New rule in the hub, "UI activities: read the UiPath skills again, every time": before any activity that acts on the screen, the agent reads the `uipath-rpa` skill and the guide of the UI automation package in the project folder. They decide how an activity is written; the graph decides the method. Repeated in skills 04, 05, 06, 16 and in the entry files.
+- Verifications: a verification is a Verify Expression activity. A comparison that stops the test, or a log line, does not count. Skills 04, 07, 08 and 16 ask the agent to count Verify Expression activities against the steps and to report both numbers.
+- Skill 00: the example workflows are copied in the round that needs them, not before the first validation. The project is validated and built once without them.
+- Skill 00: packages must fit each other and the Studio of the machine; no fixed versions. A missing package for the SAP tests is added and reported. An example set of versions that fit is in the skill.
+- Skill 15: the agent reads its environment on its own in the first session (operating system, UiPath versions, the project and its packages).
+- Skill 08: what to do when the coding agent refuses to start a run.
+- `templates/environment.md`: new rows for the Assistant or Robot version and for the packages.
+
 ## 1.1
 
 - New skill `16-from-requirement-to-recorded-test.md`: the entry point. From one requirement (a Test Manager key or one sentence) to a test that is built, run, proven and recorded. It holds the fixed questions to the person, among them "Shall I create the requirement, the test case and the test set in Test Manager?" and "Shall I record the result?".
