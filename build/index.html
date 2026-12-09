@@ -728,10 +728,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-a-round-works" class="md-nav__link">
+  <a href="#how-the-build-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💡 How a round works
+        💡 How the build runs
       
     </span>
   </a>
@@ -743,6 +743,17 @@
     <span class="md-ellipsis">
       
         🔎 Every check is a mini test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step-if-you-want-to-steer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Step by step, if you want to steer
       
     </span>
   </a>
@@ -1063,15 +1074,22 @@
 <div class="need">
 <p>WHAT YOU NEED</p>
 <ul>
-<li><code>my-test-case.md</code> in your project folder, reviewed (<a href="../test-case/">Test Case</a>)</li>
+<li><code>my-test-case.md</code> in your project folder, reviewed, and your yes to the agent (<a href="../test-case/">Test Case</a>)</li>
 <li>Your <code>&lt;YourName&gt;SapTests</code> project (<a href="../setup/">Setup</a>, item 10)</li>
-<li>SAP GUI logged on to your test system, on the start screen from your precondition</li>
+<li>SAP GUI open on your test system</li>
 <li>Your coding agent started <strong>in the project folder</strong>, or the Autopilot panel open in Studio</li>
-<li><code>sap-testing-conventions.md</code> in the project folder (round 1)</li>
 </ul>
 </div>
-<h2 id="how-a-round-works">💡 How a round works<a class="headerlink" href="#how-a-round-works" title="Permanent link">&para;</a></h2>
-<p>Every round is <strong>one screen</strong> of the transaction. The trainer shows the round on his VA01 test. Then you give the same prompt for the matching steps of your own test case.</p>
+<h2 id="how-the-build-runs">💡 How the build runs<a class="headerlink" href="#how-the-build-runs" title="Permanent link">&para;</a></h2>
+<p>After your yes to the steps, your agent builds <strong>one screen after the other</strong>. For each screen it captures the fields from the live SAP window, builds the actions and one check per step, and validates the project. Then it goes on to the next screen.</p>
+<p>It stops and reports when:</p>
+<ul>
+<li>SAP shows something that the steps do not describe, for example a pop-up or a warning;</li>
+<li>the next step would save or post;</li>
+<li>the validation or the build fails and it cannot repair it.</li>
+</ul>
+<p>Before the first run it shows you the run command and asks whether it may run. During a run, keep your hands off the mouse and the keyboard: the test drives the SAP window.</p>
+<p>While your agent works, the trainer shows the same on his VA01 test, screen by screen.</p>
 <div class="circles cols-4">
 <div class="circle-item">
 <p><span class="num">1</span></p>
@@ -1082,19 +1100,19 @@
 <div class="circle-item">
 <p><span class="num">2</span></p>
 <div class="ci-body">
-<p><strong>Prompt</strong> for the next steps of your test case.</p>
+<p><strong>Your agent builds</strong> the next screen of your steps.</p>
 </div>
 </div>
 <div class="circle-item">
 <p><span class="num">3</span></p>
 <div class="ci-body">
-<p><strong>Run</strong> what exists so far. Hands off the mouse.</p>
+<p><strong>It runs</strong> what exists so far, after your yes. Hands off the mouse.</p>
 </div>
 </div>
 <div class="circle-item">
 <p><span class="num">4</span></p>
 <div class="ci-body">
-<p><strong>Read</strong> the checks against your steps. Post your marker.</p>
+<p><strong>Read</strong> the checks against your steps. Post in the chat if you are stuck.</p>
 </div>
 </div>
 </div>
@@ -1108,6 +1126,8 @@
 <li><strong>A long title is fine.</strong> A person who reads only the list of checks must understand what the test did.</li>
 </ul>
 <p>The check is placed <strong>after each new screen</strong>, <strong>after a screen is filled and before the submit</strong>, and <strong>after the submit</strong>. A failed check stops the test before the next submit.</p>
+<h2 id="step-by-step-if-you-want-to-steer">🧱 Step by step, if you want to steer<a class="headerlink" href="#step-by-step-if-you-want-to-steer" title="Permanent link">&para;</a></h2>
+<p>The rounds below do the same work with <strong>one prompt per screen</strong>. Use them when you want to go step by step, when your agent stopped and you continue from a certain screen, or when you work with Autopilot in Studio. In the session, your agent already does these rounds by itself.</p>
 <h2 id="round-1-the-rules-and-the-start-state">🧱 Round 1 · The rules and the start state<a class="headerlink" href="#round-1-the-rules-and-the-start-state" title="Permanent link">&para;</a></h2>
 <p class="watch">Watch</p>
 
