@@ -279,32 +279,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="requirement/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  1 Requirement
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
       <a href="test-case/" class="md-tabs__link">
         
   
   
     
   
-  2 Test Case
+  1 Test Case
 
       </a>
     </li>
@@ -323,7 +304,7 @@
   
     
   
-  3 Build
+  2 Build
 
       </a>
     </li>
@@ -342,7 +323,7 @@
   
     
   
-  4 Results
+  3 Results
 
       </a>
     </li>
@@ -361,7 +342,7 @@
   
     
   
-  5 A Failed Check
+  4 A Failed Check
 
       </a>
     </li>
@@ -380,7 +361,7 @@
   
     
   
-  6 Negative Case and Data
+  5 Negative Case and Data
 
       </a>
     </li>
@@ -399,7 +380,26 @@
   
     
   
-  7 Suites and the Queue
+  6 Suites and the Queue
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="requirement/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  7 Requirement
 
       </a>
     </li>
@@ -747,33 +747,6 @@
   
   
     <li class="md-nav__item">
-      <a href="requirement/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    1 Requirement
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="test-case/" class="md-nav__link">
         
   
@@ -781,7 +754,7 @@
   <span class="md-ellipsis">
     
   
-    2 Test Case
+    1 Test Case
   
 
     
@@ -808,7 +781,7 @@
   <span class="md-ellipsis">
     
   
-    3 Build
+    2 Build
   
 
     
@@ -835,7 +808,7 @@
   <span class="md-ellipsis">
     
   
-    4 Results
+    3 Results
   
 
     
@@ -862,7 +835,7 @@
   <span class="md-ellipsis">
     
   
-    5 A Failed Check
+    4 A Failed Check
   
 
     
@@ -889,7 +862,7 @@
   <span class="md-ellipsis">
     
   
-    6 Negative Case and Data
+    5 Negative Case and Data
   
 
     
@@ -916,7 +889,34 @@
   <span class="md-ellipsis">
     
   
-    7 Suites and the Queue
+    6 Suites and the Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="requirement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 Requirement
   
 
     
@@ -1029,7 +1029,7 @@
 
 <p class="eyebrow">Coding Agents Training · Part 2</p>
 <h1 id="sap-agentic-testing-with-coding-agents">🧪 SAP Agentic Testing with Coding Agents<a class="headerlink" href="#sap-agentic-testing-with-coding-agents" title="Permanent link">&para;</a></h1>
-<p><strong>Start in Test Manager with a requirement and a test case written as manual steps. A coding agent builds the automation, one screen at a time. You review the steps before the build and the evidence after the run.</strong></p>
+<p><strong>See a finished SAP test run. Then build your own with a coding agent, one screen at a time, and go back step by step to where it starts: the requirement. You review the steps before the build and the evidence after the run.</strong></p>
 <div class="admonition info">
 <p class="admonition-title">Two sessions, remote on Teams</p>
 <p><strong>Session 3:</strong> Wednesday 9 December 2026, 12:30–16:00 CET.
@@ -1038,11 +1038,12 @@ Trainer: Ciprian Forcos (UiPath).</p>
 </div>
 <p><img alt="How every round runs: watch one step, give the prompt for one screen, the agent builds it with a check per step, you run it, you read the checks against your steps, you post your marker" class="lifecycle" src="assets/images/exercise-loop.svg" /></p>
 <h2 id="what-you-will-build">🎯 What you will build<a class="headerlink" href="#what-you-will-build" title="Permanent link">&para;</a></h2>
-<p>In Part 1 you built UiPath automations with a coding agent. In Part 2 you use the same way of working to build <strong>one SAP test case, from the requirement to the result</strong>.</p>
+<p>In Part 1 you built UiPath automations with a coding agent. In Part 2 you use the same way of working to build <strong>one SAP test case</strong>, and you learn what each part of it is for.</p>
 <ul>
-<li>📋 You start in <strong>Test Manager</strong>: one requirement, and one test case with numbered manual steps and expected results.</li>
+<li>📋 You write <strong>one test case</strong> with numbered manual steps and expected results, for one transaction you know.</li>
 <li>🤖 Your <strong>coding agent</strong> builds the automation in a Studio test project, <strong>one SAP screen per prompt</strong>, with one check for every step.</li>
 <li>▶️ You <strong>run</strong> it on your own SAP system and read the checks against your steps.</li>
+<li>🎯 You end at the <strong>requirement</strong>: one sentence in Test Manager that says what the test proves. In your own projects, that is where you start.</li>
 <li>🔍 You do not review the code. You review <strong>the steps before the build</strong> and <strong>the evidence after the run</strong>.</li>
 </ul>
 <div class="admonition tip">
@@ -1053,15 +1054,15 @@ Trainer: Ciprian Forcos (UiPath).</p>
 <div class="grid cards">
 <ul>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 15a2 2 0 0 1-2 2H9v-2h4v-2h-2v-2h2V9H9V7h4a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 1-1.5 1.5 1.5 1.5 0 0 1 1.5 1.5zM12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span> <strong>Session 3 · From the requirement to the first screens</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 15a2 2 0 0 1-2 2H9v-2h4v-2h-2v-2h2V9H9V7h4a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 1-1.5 1.5 1.5 1.5 0 0 1 1.5 1.5zM12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span> <strong>Session 3 · From a finished test to your own first screens</strong></p>
 <hr />
-<p>A requirement in Test Manager. A test case with manual steps. The agent builds the first screens, one at a time.</p>
+<p>Why we test, and what an agent needs. A finished test, run live. Your set-up. Your test case as manual steps. The agent builds the first screens.</p>
 <p><a href="agenda/#session-3-wednesday-9-december"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Agenda</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 7h2v4h2V7h2v10h-2v-4H9zm3-5a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span> <strong>Session 4 · From the run to the evidence</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 7h2v4h2V7h2v10h-2v-4H9zm3-5a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span> <strong>Session 4 · From the results back to the requirement</strong></p>
 <hr />
-<p>The last screens. Run and read the results against the steps. A check failed on purpose. A negative case and data variations. Suites and the queue, as an outlook.</p>
+<p>The last screens. Run and read the results against the steps. A check failed on purpose. A negative case and data variations. Suites and the queue, as an outlook. Last, the requirement.</p>
 <p><a href="agenda/#session-4-thursday-10-december"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Agenda</a></p>
 </li>
 </ul>
@@ -1070,46 +1071,46 @@ Trainer: Ciprian Forcos (UiPath).</p>
 <div class="grid cards">
 <ul>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.25 1.44 12.53.64 11 1.2c-.86.3-1.5.96-1.82 1.8H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm10 4H7V9h10zm-2 4H7v-2h8z"/></svg></span> <strong>1 · Requirement</strong> <span class="pill orange">Session 3 · Hands-on</span></p>
-<hr />
-<p>What must be true, written as an outcome, in Test Manager.</p>
-<p><a href="requirement/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Requirement</a></p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 13v-2h14v2zm0 6v-2h14v2zM7 7V5h14v2zM3 8V5H2V4h2v4zm-1 9v-1h3v4H2v-1h2v-.5H3v-1h1V17zm2.25-7a.75.75 0 0 1 .75.75c0 .2-.08.39-.21.52L3.12 13H5v1H2v-.92L4 11H2v-1z"/></svg></span> <strong>2 · Test Case</strong> <span class="pill orange">Session 3 · Hands-on</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 13v-2h14v2zm0 6v-2h14v2zM7 7V5h14v2zM3 8V5H2V4h2v4zm-1 9v-1h3v4H2v-1h2v-.5H3v-1h1V17zm2.25-7a.75.75 0 0 1 .75.75c0 .2-.08.39-.21.52L3.12 13H5v1H2v-.92L4 11H2v-1z"/></svg></span> <strong>1 · Test Case</strong> <span class="pill orange">Session 3 · Hands-on</span></p>
 <hr />
 <p>Numbered manual steps with expected results. A precondition and a postcondition in business terms.</p>
 <p><a href="test-case/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Test Case</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span> <strong>3 · Build</strong> <span class="pill orange">Sessions 3 and 4 · Build</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span> <strong>2 · Build</strong> <span class="pill orange">Sessions 3 and 4 · Build</span></p>
 <hr />
 <p>The agent builds one screen per round. Every step gets a check with the same number.</p>
 <p><a href="build/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Build</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg></span> <strong>4 · Results</strong> <span class="pill orange">Session 4 · Hands-on</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg></span> <strong>3 · Results</strong> <span class="pill orange">Session 4 · Hands-on</span></p>
 <hr />
 <p>Run the test. Read the checks and the screenshots against your steps.</p>
 <p><a href="results/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Results</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.44 2.78.34 3.68-3.61.82-1.89 3.18L12 21l-3.4 1.47-1.89-3.18-3.61-.82.34-3.69L1 12l2.44-2.79-.34-3.68 3.61-.81L8.6 1.54 12 3l3.4-1.46 1.89 3.18 3.61.82-.34 3.68zm-2.67 0L18.5 9.89l.24-2.79L16 6.5l-1.42-2.43L12 5.18 9.42 4.07 8 6.5l-2.74.59.24 2.79L3.67 12l1.83 2.1-.24 2.8 2.74.6 1.42 2.43L12 18.81l2.58 1.11L16 17.5l2.74-.61-.24-2.79zM11 15h2v2h-2zm0-8h2v6h-2z"/></svg></span> <strong>5 · A Failed Check</strong> <span class="pill orange">Session 4 · Hands-on</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.44 2.78.34 3.68-3.61.82-1.89 3.18L12 21l-3.4 1.47-1.89-3.18-3.61-.82.34-3.69L1 12l2.44-2.79-.34-3.68 3.61-.81L8.6 1.54 12 3l3.4-1.46 1.89 3.18 3.61.82-.34 3.68zm-2.67 0L18.5 9.89l.24-2.79L16 6.5l-1.42-2.43L12 5.18 9.42 4.07 8 6.5l-2.74.59.24 2.79L3.67 12l1.83 2.1-.24 2.8 2.74.6 1.42 2.43L12 18.81l2.58 1.11L16 17.5l2.74-.61-.24-2.79zM11 15h2v2h-2zm0-8h2v6h-2z"/></svg></span> <strong>4 · A Failed Check</strong> <span class="pill orange">Session 4 · Hands-on</span></p>
 <hr />
 <p>One check fails on purpose. It proves that the checks are real.</p>
 <p><a href="failed-check/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> A Failed Check</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.27 3 3 8.27v7.46L8.27 21h7.46C17.5 19.24 21 15.73 21 15.73V8.27L15.73 3M9.1 5h5.8L19 9.1v5.8L14.9 19H9.1L5 14.9V9.1m4.12-1.39L7.71 9.12 10.59 12l-2.88 2.88 1.41 1.41L12 13.41l2.88 2.88 1.41-1.41L13.41 12l2.88-2.88-1.41-1.41L12 10.59"/></svg></span> <strong>6 · Negative Case and Data</strong> <span class="pill navy">Session 4 · Demo + hands-on</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.27 3 3 8.27v7.46L8.27 21h7.46C17.5 19.24 21 15.73 21 15.73V8.27L15.73 3M9.1 5h5.8L19 9.1v5.8L14.9 19H9.1L5 14.9V9.1m4.12-1.39L7.71 9.12 10.59 12l-2.88 2.88 1.41 1.41L12 13.41l2.88 2.88 1.41-1.41L13.41 12l2.88-2.88-1.41-1.41L12 10.59"/></svg></span> <strong>5 · Negative Case and Data</strong> <span class="pill navy">Session 4 · Demo + hands-on</span></p>
 <hr />
 <p>A test that passes when SAP refuses. The same test with other data.</p>
 <p><a href="negative-and-data/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Negative Case and Data</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 11h-3.18C14.4 9.84 13.3 9 12 9s-2.4.84-2.82 2H6c-.33 0-2-.1-2-2V8c0-1.83 1.54-2 2-2h10.18C16.6 7.16 17.7 8 19 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3c-1.3 0-2.4.84-2.82 2H6C4.39 4 2 5.06 2 8v1c0 2.94 2.39 4 4 4h3.18c.42 1.16 1.52 2 2.82 2s2.4-.84 2.82-2H18c.33 0 2 .1 2 2v1c0 1.83-1.54 2-2 2H7.82C7.4 16.84 6.3 16 5 16a3 3 0 0 0-3 3 3 3 0 0 0 3 3c1.3 0 2.4-.84 2.82-2H18c1.61 0 4-1.07 4-4v-1c0-2.93-2.39-4-4-4m1-7a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M5 20a1 1 0 0 1-1-1 1 1 0 0 1 1-1 1 1 0 0 1 1 1 1 1 0 0 1-1 1"/></svg></span> <strong>7 · Suites and the Queue</strong> <span class="pill navy">Session 4 · Demo</span></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 11h-3.18C14.4 9.84 13.3 9 12 9s-2.4.84-2.82 2H6c-.33 0-2-.1-2-2V8c0-1.83 1.54-2 2-2h10.18C16.6 7.16 17.7 8 19 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3c-1.3 0-2.4.84-2.82 2H6C4.39 4 2 5.06 2 8v1c0 2.94 2.39 4 4 4h3.18c.42 1.16 1.52 2 2.82 2s2.4-.84 2.82-2H18c.33 0 2 .1 2 2v1c0 1.83-1.54 2-2 2H7.82C7.4 16.84 6.3 16 5 16a3 3 0 0 0-3 3 3 3 0 0 0 3 3c1.3 0 2.4-.84 2.82-2H18c1.61 0 4-1.07 4-4v-1c0-2.93-2.39-4-4-4m1-7a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M5 20a1 1 0 0 1-1-1 1 1 0 0 1 1-1 1 1 0 0 1 1 1 1 1 0 0 1-1 1"/></svg></span> <strong>6 · Suites and the Queue</strong> <span class="pill navy">Session 4 · Demo</span></p>
 <hr />
 <p>Order to invoice, the reversal as a tested suite, and a queue as the ledger of created documents.</p>
 <p><a href="suites/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Suites and the Queue</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.25 1.44 12.53.64 11 1.2c-.86.3-1.5.96-1.82 1.8H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm10 4H7V9h10zm-2 4H7v-2h8z"/></svg></span> <strong>7 · Requirement</strong> <span class="pill orange">Session 4 · Hands-on</span></p>
+<hr />
+<p>What must be true, written as an outcome, in Test Manager. Where it starts for you from now on.</p>
+<p><a href="requirement/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Requirement</a></p>
 </li>
 </ul>
 </div>
@@ -1121,7 +1122,7 @@ Trainer: Ciprian Forcos (UiPath).</p>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">If something does not work on the day</p>
-<p>Blocks 1 and 2 need no SAP access. If your SAP access or your set-up does not work, write your requirement and your test case, then follow the trainer's screen. Every step has a <strong>checkpoint</strong> that describes the finished result, so you can do the work later from this handbook alone.</p>
+<p>Writing the test case steps needs no SAP access. If your SAP access or your set-up does not work, write your test case, then follow the trainer's screen. Every step has a <strong>checkpoint</strong> that describes the finished result, so you can do the work later from this handbook alone.</p>
 </div>
 <h2 id="key-ideas">🔑 Key ideas<a class="headerlink" href="#key-ideas" title="Permanent link">&para;</a></h2>
 <div class="feature-grid cols-4">

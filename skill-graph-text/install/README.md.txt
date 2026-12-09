@@ -59,7 +59,7 @@ A person or the agent does these steps. They only copy files.
 ## First steps after the install
 
 1. Open the project in your coding agent. It finds the graph through `AGENTS.md` or `CLAUDE.md`.
-2. Ask it to set up the environment. It follows `skills/15-environment.md`: it reads what it can from your machine, asks you for the rest, and writes `environment.md`.
+2. Ask it to set up the environment. It follows `skills/00-project.md` and `skills/15-environment.md`: it reads what it can on its own (operating system, UiPath versions, the project and its packages), adds a package the SAP tests need if it is missing, asks you for the rest, and writes `environment.md`.
 3. Fill in `my-test-case.md` and start with the first screen.
 
 ## Other agents

@@ -40,13 +40,14 @@
     a valid business process. Report it.
 18. Names: <transaction code>_<scenario>, for example
     VA01_CreateStandardOrder_ReachOverview.
-19. Package versions: every project of the team uses the versions below.
+19. Package versions: the packages of a project fit each other and the
+    Studio of the team. The table below holds the set the team uses.
     Nobody upgrades a package alone.
 
 ## Package versions
 
-| Package | Version |
-|---|---|
-| System activities |  |
-| Testing activities |  |
-| UI automation activities |  |
+| Package | Version | Example of a set that fits |
+|---|---|---|
+| System activities |  | 26.6.0 |
+| Testing activities |  | 25.10.2 |
+| UI automation activities |  | 26.10.4 |

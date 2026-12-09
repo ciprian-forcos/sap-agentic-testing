@@ -19,26 +19,29 @@ One file, `environment.md`, that holds the facts of the machine and the SAP syst
 ## Do
 
 ### Read what can be read
+Do this part on your own, without being asked, in the first session in a project and whenever `environment.md` is missing. It only reads. Do not ask the person for a fact that you can read here.
 1. Look for `environment.md` in the project folder. If it is not there, copy `templates/environment.md` to the project folder. If it is there and filled in, show a summary of five lines and ask: "Is this still the machine and the SAP system where the tests will run?" If the answer is no, go to "Moving to another system".
 2. Read `project.json`. Note the project type, the compatibility, the expression language, each package with its version, and the Studio version if the file records it. Change nothing.
 3. Run `uip --version`.
 4. Run `uip login status`. Note only whether it is signed in. If it is not, write "no" and tell the person to sign in. Never sign in yourself.
-5. Detect the operating system: `uname -sm` on macOS and Linux, `ver` on Windows. Write the system, the version and the processor type. As a rule, Windows uses SAP GUI for Windows and macOS or Linux use SAP GUI for Java. Ask the person to confirm. Do not search the disk for SAP GUI.
+5. Read the versions of the UiPath software on this machine: the Studio version from `project.json` (if it records it), and the version of UiPath Assistant or Robot if you can read it from the installed application. If you cannot read it, leave the field empty and name it in the report. Do not start or change the Robot.
+6. Check the packages the SAP tests need against the dependencies in `project.json`: the UI automation package (it holds the SAP activities), the testing package (verifications), the system package. Write down which ones are missing. Do not add them here: `00-project.md`, step 4, adds a missing package and reports it.
+7. Detect the operating system: `uname -sm` on macOS and Linux, `ver` on Windows. Write the system, the version and the processor type. As a rule, Windows uses SAP GUI for Windows and macOS or Linux use SAP GUI for Java. Ask the person to confirm. Do not search the disk for SAP GUI.
 
 ### Ask what cannot be read
-6. If the person already gave the answers in one message, take them from there and ask only what is missing. Otherwise ask one question at a time, in the order of the form: kind and version of SAP GUI; whether scripting is enabled on the machine and on the server; how a connection is opened; where the logon language is set; the connection entry name; system ID; client; logon language; release; title of the start screen; title of the session window; pop-ups after logon; number ranges; mandatory fields. Offer your guess for the person to confirm, if you have one. Accept "I do not know" and "n/a". Leave unknown fields empty and say who can answer (usually the administrator of the SAP system).
-7. Logon: ask whether a person logs on or a robot does. For a robot, ask for the name of the credential asset and the Orchestrator folder. Do not ask for the password, and do not read the asset. The person creates it.
-8. Permissions: ask each question of the section "Permissions" as written. If the test may save or delete, ask who agreed and on which date. If both answers are no, write `n/a: display only` in those two lines. Do not answer the questions yourself, and do not take an old answer from another system.
-9. Screen texts: do not invent them and do not ask the person to type them from memory. Fill a row when the person has run the step by hand (`02-test-case-steps.md`) or when a screen was built (`04-build-one-screen.md` reports the title and the message). A row that a step needs must be filled before that step is built.
+8. If the person already gave the answers in one message, take them from there and ask only what is missing. Otherwise ask one question at a time, in the order of the form: kind and version of SAP GUI; whether scripting is enabled on the machine and on the server; how a connection is opened; where the logon language is set; the connection entry name; system ID; client; logon language; release; title of the start screen; title of the session window; pop-ups after logon; number ranges; mandatory fields. Offer your guess for the person to confirm, if you have one. Accept "I do not know" and "n/a". Leave unknown fields empty and say who can answer (usually the administrator of the SAP system).
+9. Logon: ask whether a person logs on or a robot does. For a robot, ask for the name of the credential asset and the Orchestrator folder. Do not ask for the password, and do not read the asset. The person creates it.
+10. Permissions: ask each question of the section "Permissions" as written. If the test may save or delete, ask who agreed and on which date. If both answers are no, write `n/a: display only` in those two lines. Do not answer the questions yourself, and do not take an old answer from another system.
+11. Screen texts: do not invent them and do not ask the person to type them from memory. Fill a row when the person has run the step by hand (`02-test-case-steps.md`) or when a screen was built (`04-build-one-screen.md` reports the title and the message). A row that a step needs must be filled before that step is built.
 
 ### Write and check
-10. Write the values into `environment.md` in the project folder. Keep the layout of the form.
-11. Read the file once more. There is no password, token or key. Every value belongs to one machine and one system. No field was filled with a guess that the person did not confirm.
-12. Show the file to the person and wait for a yes.
+12. Write the values into `environment.md` in the project folder. Keep the layout of the form.
+13. Read the file once more. There is no password, token or key. Every value belongs to one machine and one system. No field was filled with a guess that the person did not confirm.
+14. Show the file to the person and wait for a yes.
 
 ### Stop rule
-13. If any line under "Permissions" is empty, stop. Write what is empty, ask the person the question, and do not build, capture or run anything. A "no" is a valid answer: then the steps that save or delete are not built (`12-create-and-clean-up.md`), and display-only work can start.
-14. Only the "Permissions" lines stop the work. Fields that can only be read with SAP open (scripting, the title of the start screen, the title of the session window, pop-ups, screen texts) may stay empty now. Fill each one in the round that first shows it, and list them as open in the report.
+15. If any line under "Permissions" is empty, stop. Write what is empty, ask the person the question, and do not build, capture or run anything. A "no" is a valid answer: then the steps that save or delete are not built (`12-create-and-clean-up.md`), and display-only work can start.
+16. Only the "Permissions" lines stop the work. Fields that can only be read with SAP open (scripting, the title of the start screen, the title of the session window, pop-ups, screen texts) may stay empty now. Fill each one in the round that first shows it, and list them as open in the report.
 
 ## What changes between environments
 
@@ -61,7 +64,7 @@ The rule: a difference between environments goes into `environment.md` or into a
 Use this when the project moves to another system, or to another machine.
 
 1. Change no workflow. Open `environment.md` and go through every section again with the person. Report each field as "same" or "changed".
-2. Re-read what can be read (steps 2 to 5). Re-ask everything under "SAP system", "Logon" and "Permissions". The agreement of the owner of the old system does not cover the new one.
+2. Re-read what can be read (steps 2 to 7). Re-ask everything under "SAP system", "Logon" and "Permissions". The agreement of the owner of the old system does not cover the new one.
 3. Re-capture:
    - the connection entry, system ID, client and logon language;
    - the credential asset name and folder;

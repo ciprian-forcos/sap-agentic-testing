@@ -68,6 +68,8 @@ The facts of the machine and the SAP system where the tests run. Fill it in once
 | Package: testing activities |  | Version from `project.json`. | `<version>` |
 | Package: UI automation activities |  | Version from `project.json`. | `<version>` |
 | Studio version |  | As shown in Studio, or in `project.json` if it is recorded there. | `<Studio version>` |
+| UiPath Assistant or Robot version |  | As the About window of UiPath Assistant shows it. | `<version>` |
+| Packages for SAP tests in the project |  | UI automation, testing, system: `present` or the ones that were added. | `<present or added: package>` |
 | UiPath command line version |  | Output of `uip --version`. | `<version>` |
 | Signed in to UiPath |  | yes or no, from `uip login status`. The agent never signs in. | `<yes or no>` |
 

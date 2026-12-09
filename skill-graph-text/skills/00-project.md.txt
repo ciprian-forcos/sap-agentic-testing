@@ -4,7 +4,7 @@
 One Studio test project that the whole team can open and build: the agreed project type, the agreed package versions, and the files every skill reads.
 
 ## Use when
-Before the first build round, or when the project does not validate after it was opened on another machine.
+The person made a new test project in Studio and pulled the skill graph into it: start here. Also before the first build round, or when the project does not validate after it was opened on another machine.
 
 ## Needs first
 None.
@@ -16,14 +16,25 @@ None.
 ## Do
 1. If a project exists: read `project.json`. Report the project type, the language, and the version of each package. Change nothing yet.
 2. If no project exists and the person asked for one: create a test automation project with the `uipath-rpa` skill (`uip rpa init`; check the options with `--help`). Use the standard test automation template, cross-platform, unless the person names another one. The project folder is the folder that holds `project.json`. If `skill-graph/` was pulled before the project existed, move it into the project folder now, so that it sits beside `project.json`.
-3. Compare the package versions with the agreed versions. A new project takes the newest versions, which may differ. Set the agreed versions with the `uipath-rpa` skill and say which ones you changed. The agreed versions are in the table "Package versions" of `sap-testing-conventions.md`. The person may also name a project to take them from: read its `project.json`. If no versions are agreed, keep what is there. In every case write the versions of this project into that table, and tell the person.
-4. Check that the UI automation package is in the project. The SAP activities (logon, status bar, table) are part of it.
+3. Look at the package versions as a set. The rule is not one fixed version per package: the packages must fit each other and the Studio and Robot of the machine. A new project made in Studio already has versions that fit that Studio: keep them. Change a version only in these cases, with the `uipath-rpa` skill, and say which ones you changed: the team agreed on versions (table "Package versions" of `sap-testing-conventions.md`, or a project the person names); or validation or the build reports that two packages do not fit. In every case write the versions of this project into that table, and tell the person.
+4. Check that the packages the SAP tests need are in the project: the UI automation package (the SAP activities: logon, status bar, table), the testing package (verifications) and the system package. If one is missing, add it with the `uipath-rpa` skill, in a version that fits the packages that are there and the Studio of the machine. Add only what is missing, change no version of a package that is there, and name every package you added in the report.
 5. Copy `templates/my-test-case.md`, `templates/sap-testing-conventions.md` and `templates/environment.md` into the project folder, if they are not there. Never overwrite a file that is there.
 6. Copy the shared workflows from `examples/code/` into the project, at the paths their header comments name, and remove `.example` from the file name: call a transaction, verify a screen title, read the status bar. The other examples call them.
 7. Validate the project with the `uipath-rpa` skill. Fix every error before the first round. An error in a file under `skill-graph/` means that an example was copied without filling its `REPLACE_` values, or that an example lost its `.example` ending.
 
+## Example
+One set of versions that fit each other: a cross-platform test project in which the SAP tests of this graph were built and run. It is an example of a set that works, not a set to install. Do not move a project to these versions when its own versions fit each other.
+
+| Package | Version | Needed for |
+|---|---|---|
+| UiPath.UIAutomation.Activities | 26.10.4 | the SAP activities, capture, Object Repository |
+| UiPath.Testing.Activities | 25.10.2 | the verifications |
+| UiPath.System.Activities | 26.6.0 | workflows, log lines, queue and asset activities |
+| UiPath.IntegrationService.Activities | 1.36.0 | not used by the SAP tests; leave it if the project has it |
+| UiPath.WebAPI.Activities | 2.4.0 | not used by the SAP tests; leave it if the project has it |
+
 ## Done when
-- `project.json` shows the agreed versions, and no package was changed without a line in the report.
+- The packages the SAP tests need are in the project, in versions that fit each other, and no package was added or changed without a line in the report.
 - The project validates.
 - `my-test-case.md`, `sap-testing-conventions.md` and `environment.md` are in the project folder.
 - If `environment.md` is empty, the person was told that `15-environment.md` comes next.
@@ -33,7 +44,7 @@ Project type, language, each package with its version, what you changed.
 
 ## Never
 - Do not change the project type or the language of an existing project.
-- Do not upgrade a package because a newer version exists.
+- Do not upgrade a package because a newer version exists, and do not move a package down to the version of an example.
 - Do not create a second project when one exists.
 
 ## Example code

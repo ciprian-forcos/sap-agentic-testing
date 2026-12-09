@@ -18,14 +18,14 @@ Create a test automation project (only when the person asked for a new one):
 uip rpa init --name <ProjectName> --template-id TestAutomationProjectTemplate --location <parent folder> --expression-language VisualBasic --target-framework Portable
 ```
 
-Read the versions of a package, then pin the agreed version:
+Read the versions of a package. Set a version only when the team agreed on one, or when the build says that two packages do not fit:
 
 ```bash
 uip rpa packages versions --package-id UiPath.UIAutomation.Activities
-uip rpa packages install --packages 'id=UiPath.UIAutomation.Activities,version=<agreed version>,runtimeRule=strict'
+uip rpa packages install --packages 'id=UiPath.UIAutomation.Activities,version=<version>'
 ```
 
-A new project takes the newest package versions. Pin the agreed versions with `runtimeRule=strict` before the first round.
+A project made in Studio has package versions that fit that Studio: keep them. What counts is that the packages fit each other, not one fixed version. **Not confirmed:** the runtime rule options of `packages install`; read its `--help` if the team wants an exact version only.
 
 ## Validate and build
 
