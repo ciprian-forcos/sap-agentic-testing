@@ -1137,6 +1137,10 @@
 <h1 id="setup">⚙️ Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h1>
 <p><strong>Do this on the laptop you will use, before Wednesday 9 December. Work from top to bottom. Each item says how to check it and what to do if the check fails.</strong></p>
 <p>Where this handbook writes <code>&lt;YourName&gt;</code>, use one short name of letters only, for example your first name and the first letter of your last name (<code>MariaK</code>). Use the same name everywhere.</p>
+<div class="admonition tip">
+<p class="admonition-title">The order in the session</p>
+<p>In session 3 we go through the set-up together in nine steps: <a href="../agenda/#the-set-up-step-by-step">the set-up, step by step</a>. The items below explain each one in full.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Your own laptop this time</p>
 <p>Sessions 3 and 4 run on <strong>your own laptop</strong>, with your own SAP access. There is no prepared training machine. If you worked on a prepared machine in Part 1, your laptop has none of the tools yet: do every item. If you already set up this laptop in Part 1, items 5 to 7 are done: only check them.</p>
@@ -1336,14 +1340,14 @@
 <p>Create the asset by hand. Do not ask the agent to create it: the password would appear in its transcript.</p>
 <ol>
 <li>In <strong>Orchestrator</strong>, open your folder, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
-<li><strong>Name:</strong> <code>&lt;YourName&gt;_SAPCredential</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
+<li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_credentials</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
 <li>Write down the asset name and the exact name of the folder. They go into <code>environment.md</code>; the password does not.</li>
 <li>
 <p>In the session, your agent builds the start of the test that uses it. The prompt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Read skill-graph/README.md first, then do this task:
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build the start state of my test in the full form. A set-up workflow
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>closes SAP GUI, starts it, opens my connection and logs on. The password
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>is read from the Orchestrator credential asset &lt;YourName&gt;_SAPCredential
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>is read from the Orchestrator credential asset &lt;YourName&gt;_SAP_credentials
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>in the folder &lt;my folder&gt;, inside the logon step.
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Do not read the asset yourself. Do not ask me for the password.
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Do not write the user name or the password into any file.
@@ -1405,7 +1409,7 @@
 </div>
 </div>
 </div>
-<p>Also check: your credential asset <code>&lt;YourName&gt;_SAPCredential</code> is in your Orchestrator folder (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
+<p>Also check: your credential asset <code>&lt;YourName&gt;_SAP_credentials</code> is in your Orchestrator folder (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
 <p class="marker">Post in the chat: <code>B0 ready</code> or <code>B0 stuck: &lt;one line&gt;</code></p>
 
 <div class="admonition tip">

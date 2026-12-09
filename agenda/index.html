@@ -593,6 +593,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-set-up-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 The set-up, step by step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-copy-of-the-skill-graph" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1012,19 +1023,62 @@
 <span class="pill amber">Stretch</span> for people who are ahead, or for later the same week.
 <span class="pill green">Talk</span> explanation and questions.</p>
 </div>
+<h2 id="the-set-up-step-by-step">🧰 The set-up, step by step<a class="headerlink" href="#the-set-up-step-by-step" title="Permanent link">&para;</a></h2>
+<p>We do these nine steps together in session 3, in this order. Each step links to its item on the <a href="../setup/">Setup</a> page. If you did an item before the session, check it and move on.</p>
+<ol>
+<li><strong>Your Test Manager project.</strong> Create it by hand in the browser: <code>&lt;YourName&gt;_SAP_Test</code>, with a prefix. (<a href="../setup/#9-your-test-manager-project">Setup</a>, item 9)</li>
+<li><strong>Your SAP logon as a credential asset.</strong> In Orchestrator, in your folder: <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>, named <code>&lt;YourName&gt;_SAP_credentials</code>. You type the password there yourself, and nowhere else. (<a href="../setup/#12-your-sap-logon-as-a-credential-asset">Setup</a>, item 12)</li>
+<li>
+<p><strong>A requirement in Test Manager.</strong> In your project, <strong>Requirements</strong> &gt; <strong>Create Requirement</strong>. Name: what you want to test, in one sentence. Description: a few small test steps, as you would do them by hand. That is enough for now. (<a href="../test-manager/#set-up-your-first-requirement">Test Manager in Brief</a>)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Name:
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>A standard sales order can be created in VA01 for an existing customer,
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>up to the order overview.
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Description:
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>1. Open VA01.
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>2. Order type OR, press Enter.
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>3. Enter the sold-to party and the customer reference, press Enter.
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>4. Enter one material with quantity 1, press Enter.
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>5. Stop on the overview. Do not save.
+</code></pre></div>
+</li>
+<li>
+<p><strong>A new Studio test project.</strong> <strong>New Project</strong> &gt; <strong>Test Automation</strong>, named <code>&lt;YourName&gt;SapTests</code>. (<a href="../setup/#10-your-studio-test-project">Setup</a>, items 10 and 11)</p>
+</li>
+<li><strong>The UiPath CLI: install and sign in.</strong> <code>npm install -g @uipath/cli@latest</code>, then <code>uip login</code> with your own account. You sign in yourself, not the agent. (<a href="../setup/#6-the-uipath-cli">Setup</a>, items 6 and 8)</li>
+<li><strong>The UiPath skills.</strong> Add them to your coding agent. (<a href="../setup/#7-the-uipath-skills-in-your-coding-agent">Setup</a>, item 7)</li>
+<li><strong>The skill graph.</strong> Your agent pulls it into the project folder as text. (<a href="#your-copy-of-the-skill-graph">Your copy of the skill graph</a>, below)</li>
+<li><strong>Start SAP yourself, up to the logon screen.</strong> Open SAP Logon and your connection. Stop where SAP asks for user and password. Do not type them.</li>
+<li>
+<p><strong>Tell your agent to start building.</strong> In your coding agent, or in Autopilot in Studio:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Read skill-graph/README.md first, then do this task:
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>build the test for my requirement &lt;key of your requirement&gt; in my
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Test Manager project &lt;YourName&gt;_SAP_Test.
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>SAP GUI is open on the logon screen. The test logs on with the
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Orchestrator credential asset &lt;YourName&gt;_SAP_credentials in the folder
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>&lt;my folder&gt;. Do not read the asset and do not ask me for the password.
+</code></pre></div>
+<p>The agent asks you a small number of questions: what the test may do in SAP, whether it may create the test case in Test Manager, and whether the steps it found are right. Then it builds, one screen after the other.</p>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The test does not save</p>
+<p>Your first test stops before Save, unless the owner of your SAP test system agreed that it may save. Say so when the agent asks.</p>
+</div>
 <h2 id="your-copy-of-the-skill-graph">📦 Your copy of the skill graph<a class="headerlink" href="#your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
 <p>The skill graph is a folder of small instruction files for your coding agent: one file per skill, from the requirement to the suites. Each file says what the skill needs first, the steps, the output and how to know it is done. The agenda below covers the same skills, starting from the finished test and ending at the requirement.</p>
 <p>It also holds example code to copy (one small workflow per pattern), the exact commands for the build loop, and a form for the facts of your machine and your SAP system.</p>
 <ol>
 <li>
 <p>Open your Studio project folder in your coding agent and give it this prompt. Nothing is installed or executed: the agent downloads text files and saves them as <code>skill-graph/</code> in the project.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Pull the skill graph into this project as text.
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Download HANDBOOK_ADDRESS/skill-graph-text/manifest.txt
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>For each line in it, download HANDBOOK_ADDRESS/skill-graph-text/&lt;line&gt;.txt
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>and save it unchanged as skill-graph/&lt;line&gt; in the project folder.
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Use a plain download that keeps the text exactly, not a tool that summarises pages.
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Do not overwrite a file of mine without asking.
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Then read skill-graph/install/README.md and do the steps under "After the files are in place".
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Pull the skill graph into this project as text.
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Download HANDBOOK_ADDRESS/skill-graph-text/manifest.txt
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>For each line in it, download HANDBOOK_ADDRESS/skill-graph-text/&lt;line&gt;.txt
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>and save it unchanged as skill-graph/&lt;line&gt; in the project folder.
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>Use a plain download that keeps the text exactly, not a tool that summarises pages.
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>Do not overwrite a file of mine without asking.
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>Then read skill-graph/install/README.md and do the steps under "After the files are in place".
 </code></pre></div>
 <p>You can read every file first: <a href="../skill-graph-text/manifest.txt">list of files</a>, for example <a href="../skill-graph-text/README.md.txt">the hub</a>. If downloads are allowed on your laptop, the same files are in a <a href="../downloads/sap-test-skill-graph.zip">zip</a>.
 2. Start a prompt with: <em>"Read skill-graph/README.md first, then do this task: …"</em>. The agent finds the skill file for the task.
@@ -1054,13 +1108,7 @@
 <div class="tl-item">
 <div class="tl-time">13:00</div>
 <div class="tl-body">
-<p>✅ <strong>The set-up check.</strong> Your Test Manager project, set up by hand in the browser (<a href="../setup/#9-your-test-manager-project">Setup</a>, item 9), SAP, Studio, <code>uip login</code>, your coding agent with the UiPath skills, your SAP logon as a credential asset in Orchestrator (<a href="../setup/#12-your-sap-logon-as-a-credential-asset">Setup</a>, item 12), and <a href="#your-copy-of-the-skill-graph">your copy of the skill graph</a> in the project folder. Post <code>B0 ready</code> or <code>B0 stuck: …</code>. See <a href="../setup/#the-10-minute-check-at-the-start-of-session-3">Setup</a>. <span class="pill orange">Hands-on</span></p>
-</div>
-</div>
-<div class="tl-item">
-<div class="tl-time">13:20</div>
-<div class="tl-body">
-<p>🧾 <strong>Block 1 · <a href="../test-case/">Test Case</a>.</strong> The trainer shows numbered steps with expected results, a precondition and a postcondition. You write the steps for your own transaction: run it once by hand, or let your agent draft the steps and correct them. Post <code>B1 done</code>. <span class="pill navy">Demo</span> <span class="pill orange">Hands-on</span></p>
+<p>🧰 <strong>The set-up, steps 1 to 7.</strong> Your Test Manager project, your SAP logon as a credential asset, a requirement with a few small steps, a new Studio test project, the UiPath CLI, the UiPath skills and the skill graph: <a href="#the-set-up-step-by-step">the set-up, step by step</a>. Post <code>B0 ready</code> or <code>B0 stuck: …</code>. <span class="pill orange">Hands-on</span></p>
 </div>
 </div>
 <div class="tl-item tl-break">
@@ -1072,13 +1120,25 @@
 <div class="tl-item">
 <div class="tl-time">14:05</div>
 <div class="tl-body">
-<p>▶️ <strong>Block 2 · <a href="../build/">Build</a>, the first screens.</strong> The start state, open the transaction, the first screen. After each round of the trainer, you give the same prompt for your own screen. Post <code>R1 done</code> to <code>R3 done</code>. Then your agent continues with the next screens. <span class="pill orange">Build</span></p>
+<p>🚀 <strong>Steps 8 and 9: start SAP, tell your agent to build.</strong> You open SAP up to the logon screen. You give your agent the requirement. It asks its questions and starts. <span class="pill orange">Hands-on</span></p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:20</div>
+<div class="tl-body">
+<p>🧾 <strong>Block 1 · <a href="../test-case/">Test Case</a>.</strong> Your agent shows the steps it found, with the expected result of each. This is your first review: you check them against what you do by hand, correct them, and say yes. The trainer shows what good steps look like. Post <code>B1 done</code>. <span class="pill navy">Demo</span> <span class="pill orange">Hands-on</span></p>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-time">14:50</div>
+<div class="tl-body">
+<p>▶️ <strong>Block 2 · <a href="../build/">Build</a>.</strong> Your agent builds on, one screen after the other. Meanwhile the trainer shows on his test what the agent builds for each screen, and why every screen gets a check. <span class="pill orange">Build</span> <span class="pill navy">Demo</span></p>
 </div>
 </div>
 <div class="tl-item">
 <div class="tl-time">15:40</div>
 <div class="tl-body">
-<p>🔁 <strong>Recap and homework.</strong> What is built. Before Thursday, let your agent finish the screens of your test, one prompt per screen. <span class="pill green">Talk</span></p>
+<p>🔁 <strong>Recap and homework.</strong> What is built. Before Thursday, let your agent finish your test. <span class="pill green">Talk</span></p>
 </div>
 </div>
 </div>
@@ -1130,7 +1190,7 @@
 <div class="tl-item">
 <div class="tl-time">15:35</div>
 <div class="tl-body">
-<p>📋 <strong>Block 7 · <a href="../requirement/">Requirement</a>.</strong> One sentence that says what your test proves, in Test Manager, with your test case assigned to it. In this training it comes last. In your own projects it comes first. Post <code>B7 done</code>. <span class="pill navy">Demo</span> <span class="pill orange">Hands-on</span></p>
+<p>📋 <strong>Block 7 · <a href="../requirement/">Requirement</a>.</strong> Back to the requirement you wrote during the set-up. You rewrite it as one sentence that says what your test proves; the steps now live in the test case. In your own projects, this is where you start. Post <code>B7 done</code>. <span class="pill navy">Demo</span> <span class="pill orange">Hands-on</span></p>
 </div>
 </div>
 <div class="tl-item">
@@ -1143,7 +1203,7 @@
 <div class="admonition info">
 <p class="admonition-title">How the time holds up</p>
 <ul>
-<li><strong>One screen per prompt.</strong> A round is one screen of your transaction, not the whole test. Small prompts give short builds.</li>
+<li><strong>One screen at a time.</strong> The agent builds and checks one screen of your transaction, then goes on to the next. It stops when SAP shows something the steps do not describe.</li>
 <li><strong>Behind? Take the checkpoint.</strong> Every block describes its finished result. Read it, continue with the next block, and finish the build later.</li>
 <li><strong>No SAP on the day?</strong> Writing the test case steps needs no SAP access. For the other blocks, follow the trainer's screen and do the work later from this handbook.</li>
 <li><strong>Breaks are catch-up time.</strong> Your agent can keep building while you are away.</li>
