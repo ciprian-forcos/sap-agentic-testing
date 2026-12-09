@@ -1142,6 +1142,14 @@
 <p>In session 3 we go through the set-up together in nine steps: <a href="../agenda/#the-set-up-step-by-step">the set-up, step by step</a>. The items below explain each one in full.</p>
 </div>
 <div class="admonition info">
+<p class="admonition-title">One tenant and one folder for everything</p>
+<ul>
+<li><strong>One tenant.</strong> Studio, the CLI sign-in, Test Manager and Orchestrator all use the <strong>same tenant</strong> of your company. Everyone in the training uses that same tenant.</li>
+<li><strong>One folder: My Workspace.</strong> In Orchestrator, everything for this training goes into <strong>My Workspace</strong>, your personal folder: the credential asset now, runs later. In the folder list it is named <code>&lt;your sign-in e-mail&gt;'s workspace</code>. Use that exact name when your agent asks for the folder.</li>
+<li>If your team wants a shared folder instead, that is fine as a deliberate choice: then use that one folder everywhere this handbook says My Workspace.</li>
+</ul>
+</div>
+<div class="admonition info">
 <p class="admonition-title">Your own laptop this time</p>
 <p>Sessions 3 and 4 run on <strong>your own laptop</strong>, with your own SAP access. There is no prepared training machine. If you worked on a prepared machine in Part 1, your laptop has none of the tools yet: do every item. If you already set up this laptop in Part 1, items 5 to 7 are done: only check them.</p>
 </div>
@@ -1157,7 +1165,7 @@
 <li><strong>SAP GUI scripting</strong> on your laptop and on the SAP test system (item 3).</li>
 <li>Network access to <code>ciprian-forcos.github.io</code> (this handbook and the skill graph), <code>registry.npmjs.org</code> (the installs), <code>github.com</code> (the UiPath skills) and your UiPath cloud address.</li>
 <li>A coding agent your company allows, with an account for you (item 5).</li>
-<li>An <strong>Orchestrator folder</strong> in your tenant where you may add assets, for your SAP logon (item 12). This goes to your UiPath administrator.</li>
+<li><strong>My Workspace</strong> (your personal workspace) switched on in Orchestrator for your account, in the same tenant, so that you can add an asset for your SAP logon (item 12). This goes to your UiPath administrator.</li>
 </ul>
 </div>
 <div class="admonition warning">
@@ -1263,17 +1271,17 @@
 </tr>
 <tr>
 <td>Orchestrator</td>
-<td>Orchestrator opens and shows at least one folder, for example your personal workspace.</td>
-<td>Ask your UiPath administrator for a folder, or for a personal workspace.</td>
+<td>Orchestrator opens in the same tenant and shows <strong>My Workspace</strong>.</td>
+<td>Ask your UiPath administrator to switch on your personal workspace.</td>
 </tr>
 <tr>
-<td>A folder where you may add assets</td>
-<td>In that folder, <strong>Assets</strong> &gt; <strong>Add</strong> is available (item 12).</td>
+<td>Assets in My Workspace</td>
+<td>In <strong>My Workspace</strong>, <strong>Assets</strong> &gt; <strong>Add</strong> is available (item 12).</td>
 <td>Ask your UiPath administrator. Until you have it, you log on to SAP yourself before the test starts.</td>
 </tr>
 </tbody>
 </table>
-<p>Write down the exact name of your Orchestrator folder. A test that reads an asset from your laptop needs it, and your agent will ask for it.</p>
+<p>Write down the exact name of the folder: <code>&lt;your sign-in e-mail&gt;'s workspace</code>. A test that reads an asset from your laptop needs it, and your agent will ask for it.</p>
 <div class="admonition warning">
 <p class="admonition-title">One environment for everything</p>
 <p>Studio, the <code>uip</code> CLI and your browser must point at the <strong>same</strong> organisation and tenant. Otherwise the agent creates objects in a place Studio and Test Manager cannot see.</p>
@@ -1292,7 +1300,7 @@
 <p><img alt="The Create new project form with a name and a prefix filled in" class="screenshot" src="../assets/images/test-manager/create-new-project-form.png" /></p>
 <p>Select <strong>Create</strong>, then open the project from the <strong>Projects</strong> page. The menu on the left shows its sections, and the line at the top shows your prefix:</p>
 <p><img alt="An opened project: the menu with Dashboard, Requirements, Test Cases, Test Sets, Execution, Automation, Resources and Project Settings, and the prefix at the top" class="screenshot" src="../assets/images/test-manager/project-opened-sections.png" /></p>
-<p>Then open <strong>Project Settings</strong>, select the <strong>Automation</strong> tab, and set the <strong>Default Folder</strong> to your Orchestrator folder, if you have one. Select <strong>Save</strong>.</p>
+<p>Then open <strong>Project Settings</strong>, select the <strong>Automation</strong> tab, and set the <strong>Default Folder</strong> to <strong>My Workspace</strong>, if the list offers it. Select <strong>Save</strong>.</p>
 <p><img alt="Project Settings, Automation tab, with the Default Folder field" class="screenshot" src="../assets/images/test-manager/project-settings-default-folder.png" /></p>
 <p>For later projects, your coding agent can create the project for you after item 8: the prompt is on <a href="../test-manager/#set-up-your-project">Test Manager in Brief</a>.</p>
 <p><strong>Check:</strong> the project opens and shows your prefix.
@@ -1339,23 +1347,23 @@
 <p>A test that prepares SAP by itself has to log on. It must not know your password. So the password is stored once, in an Orchestrator <strong>credential asset</strong>, and the robot reads it from there when the test starts. We set this up together in the set-up part of session 3. You can do steps 1 to 3 before.</p>
 <p>Create the asset by hand. Do not ask the agent to create it: the password would appear in its transcript.</p>
 <ol>
-<li>In <strong>Orchestrator</strong>, open your folder, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
+<li>In <strong>Orchestrator</strong>, in the same tenant, open <strong>My Workspace</strong>, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
 <li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_credentials</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
-<li>Write down the asset name and the exact name of the folder. They go into <code>environment.md</code>; the password does not.</li>
+<li>Write down the asset name and the exact name of the folder (<code>&lt;your sign-in e-mail&gt;'s workspace</code>). They go into <code>environment.md</code>; the password does not.</li>
 <li>
 <p>In the session, your agent builds the start of the test that uses it. The prompt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Read skill-graph/README.md first, then do this task:
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build the start state of my test in the full form. A set-up workflow
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>closes SAP GUI, starts it, opens my connection and logs on. The password
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>is read from the Orchestrator credential asset &lt;YourName&gt;_SAP_credentials
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>in the folder &lt;my folder&gt;, inside the logon step.
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>in the folder "&lt;your sign-in e-mail&gt;'s workspace", inside the logon step.
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Do not read the asset yourself. Do not ask me for the password.
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Do not write the user name or the password into any file.
 </code></pre></div>
 </li>
 </ol>
-<p><strong>Check:</strong> the asset is in the list of your folder. After step 4: a run of your test starts SAP, logs on and reaches the start screen without you typing anything.
-<strong>If it fails:</strong> if you cannot add assets, ask your UiPath administrator for a folder where you may add them. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
+<p><strong>Check:</strong> the asset is in the list of <strong>My Workspace</strong>. After step 4: a run of your test starts SAP, logs on and reaches the start screen without you typing anything.
+<strong>If it fails:</strong> if you have no My Workspace or cannot add assets in it, ask your UiPath administrator to switch on your personal workspace. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
 <h2 id="13-your-copy-of-the-skill-graph">13. Your copy of the skill graph<a class="headerlink" href="#13-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
 <p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
 <p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
@@ -1409,7 +1417,7 @@
 </div>
 </div>
 </div>
-<p>Also check: your credential asset <code>&lt;YourName&gt;_SAP_credentials</code> is in your Orchestrator folder (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
+<p>Also check: your credential asset <code>&lt;YourName&gt;_SAP_credentials</code> is in <strong>My Workspace</strong> in Orchestrator (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
 <p class="marker">Post in the chat: <code>B0 ready</code> or <code>B0 stuck: &lt;one line&gt;</code></p>
 
 <div class="admonition tip">

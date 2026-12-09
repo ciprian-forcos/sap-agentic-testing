@@ -1024,10 +1024,10 @@
 <span class="pill green">Talk</span> explanation and questions.</p>
 </div>
 <h2 id="the-set-up-step-by-step">🧰 The set-up, step by step<a class="headerlink" href="#the-set-up-step-by-step" title="Permanent link">&para;</a></h2>
-<p>We do these nine steps together in session 3, in this order. Each step links to its item on the <a href="../setup/">Setup</a> page. If you did an item before the session, check it and move on.</p>
+<p>We do these nine steps together in session 3, in this order. Everyone works in the <strong>same tenant</strong>, and in Orchestrator everyone uses <strong>My Workspace</strong> as the folder. Each step links to its item on the <a href="../setup/">Setup</a> page. If you did an item before the session, check it and move on.</p>
 <ol>
 <li><strong>Your Test Manager project.</strong> Create it by hand in the browser: <code>&lt;YourName&gt;_SAP_Test</code>, with a prefix. (<a href="../setup/#9-your-test-manager-project">Setup</a>, item 9)</li>
-<li><strong>Your SAP logon as a credential asset.</strong> In Orchestrator, in your folder: <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>, named <code>&lt;YourName&gt;_SAP_credentials</code>. You type the password there yourself, and nowhere else. (<a href="../setup/#12-your-sap-logon-as-a-credential-asset">Setup</a>, item 12)</li>
+<li><strong>Your SAP logon as a credential asset.</strong> In Orchestrator, in the same tenant, in <strong>My Workspace</strong>: <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>, named <code>&lt;YourName&gt;_SAP_credentials</code>. You type the password there yourself, and nowhere else. (<a href="../setup/#12-your-sap-logon-as-a-credential-asset">Setup</a>, item 12)</li>
 <li>
 <p><strong>A requirement in Test Manager.</strong> In your project, <strong>Requirements</strong> &gt; <strong>Create Requirement</strong>. Name: what you want to test, in one sentence. Description: a few small test steps, as you would do them by hand. That is enough for now. (<a href="../test-manager/#set-up-your-first-requirement">Test Manager in Brief</a>)</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Name:
@@ -1057,7 +1057,7 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>SAP GUI is open on the logon screen. The test logs on with the
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Orchestrator credential asset &lt;YourName&gt;_SAP_credentials in the folder
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>&lt;my folder&gt;. Do not read the asset and do not ask me for the password.
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>"&lt;your sign-in e-mail&gt;'s workspace". Do not read the asset and do not ask me for the password.
 </code></pre></div>
 <p>The agent asks you a small number of questions: what the test may do in SAP, whether it may create the test case in Test Manager, and whether the steps it found are right. Then it builds, one screen after the other.</p>
 </li>
