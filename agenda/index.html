@@ -604,6 +604,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#if-a-set-up-step-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🩹 If a set-up step fails
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🩹 If a set-up step fails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#telling-the-agent-what-to-retry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telling the agent what to retry
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-copy-of-the-skill-graph" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1025,6 +1053,7 @@
 </div>
 <h2 id="the-set-up-step-by-step">🧰 The set-up, step by step<a class="headerlink" href="#the-set-up-step-by-step" title="Permanent link">&para;</a></h2>
 <p>We do these nine steps together in session 3, in this order. Everyone works in the <strong>same tenant</strong>, and in Orchestrator everyone uses <strong>My Workspace</strong> as the folder. Each step links to its item on the <a href="../setup/">Setup</a> page. If you did an item before the session, check it and move on.</p>
+<p>A step fails? See <a href="#if-a-set-up-step-fails">If a set-up step fails</a>, right after the nine steps.</p>
 <ol>
 <li><strong>Your Test Manager project.</strong> Create it by hand in the browser: <code>&lt;YourName&gt;_SAP_Test</code>, with a prefix. (<a href="../setup/#9-your-test-manager-project">Setup</a>, item 9)</li>
 <li><strong>Your SAP logon as a credential asset.</strong> In Orchestrator, in the same tenant, in <strong>My Workspace</strong>: <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>, named <code>&lt;YourName&gt;_SAP_credentials</code>. You type the password there yourself, and nowhere else. (<a href="../setup/#12-your-sap-logon-as-a-credential-asset">Setup</a>, item 12)</li>
@@ -1066,19 +1095,190 @@
 <p class="admonition-title">The test does not save</p>
 <p>Your first test stops before Save, unless the owner of your SAP test system agreed that it may save. Say so when the agent asks.</p>
 </div>
+<h2 id="if-a-set-up-step-fails">🩹 If a set-up step fails<a class="headerlink" href="#if-a-set-up-step-fails" title="Permanent link">&para;</a></h2>
+<p>Find your error below and open it. Copy the prompt into your coding agent: it checks first, asks you before it installs anything or changes PATH, tries the fix and shows you the result. Then tell the agent which step to retry (<a href="#telling-the-agent-what-to-retry">how</a>). Some fixes are done by hand; the entry says so.</p>
+<details class="failure">
+<summary><code>'claude' is not recognized</code> (step 6, the UiPath skills)</summary>
+<p><code>uip skills install</code> or <code>claude plugin ...</code> stops with one of these lines. The installer shows your own user folder where this page writes <code>%USERPROFILE%</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>'claude' is not recognized as an internal or external command, operable program or batch file.
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>claude : The term 'claude' is not recognized as the name of a cmdlet, function, script file, or operable program.
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Native installation exists but %USERPROFILE%\.local\bin is not in your PATH
+</code></pre></div>
+<p>The Claude desktop app alone does not put a <code>claude</code> command on PATH.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The command `claude` is not found in my terminal. Check first and show me:
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>`where.exe claude`, and whether claude.exe is in %USERPROFILE%\.local\bin.
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>Change nothing yet.
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>If claude.exe is there, ask me, then add %USERPROFILE%\.local\bin to my
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>user PATH. If Claude Code is not installed, ask me before you install it
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>with the command on the handbook Setup page, item 5.
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>Then open a new terminal and show me `claude --version`.
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>If a step needs administrator rights, stop and tell me.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> step 6, <code>claude plugin install uipath@uipath-marketplace</code> and <code>uip skills install</code>. Start a new agent session afterwards.</p>
+</details>
+<details class="failure">
+<summary><code>'uip' is not recognized</code> right after the install (step 5)</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uip : The term 'uip' is not recognized as the name of a cmdlet...
+</code></pre></div>
+<p>A terminal that was open before the install does not see the new command. Open a new terminal first.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>`uip` is not found, although I installed the UiPath CLI with npm.
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Check first: in a new terminal, run `uip --version` and `where.exe uip`.
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Show me the output. Change nothing yet.
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>If it is still not found, show me `npm --version`, the folder from
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>`npm prefix -g`, and whether that folder is on my user PATH.
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>Ask me before you install anything or change PATH.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> step 5, <code>uip --version</code>. Then run <code>uip login</code> yourself.</p>
+</details>
+<details class="failure">
+<summary><code>'codex' is not recognized</code>, while Studio shows Codex as installed (step 6)</summary>
+<p>Autopilot in Studio says Codex is installed, but the terminal answers:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>'codex' is not recognized as an internal or external command, operable program or batch file.
+</code></pre></div>
+<p>Paste this prompt into Autopilot in Studio, or into Codex if it starts in a new terminal.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>`codex` is not found in my terminal, but Studio shows Codex as installed.
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Check first: in a new terminal, run `codex --version` and `where.exe codex`.
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>Show me the output. Change nothing yet.
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>If it is still not found, ask me before you install Codex with the
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>command on the handbook Setup page, item 5:
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>npm install -g @openai/codex
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>Then open a new terminal and show me `codex --version`.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> step 6 with the Codex commands: <code>codex plugin marketplace add UiPath/skills --ref main</code> and <code>uip skills install</code>. If <code>codex</code> is still not found, tell the trainer.</p>
+</details>
+<details class="failure">
+<summary>npm warns about install scripts for <code>kerberos</code> (step 5, the CLI install)</summary>
+<p><code>npm install -g @uipath/cli@latest</code> prints a warning about install scripts for the package <code>kerberos</code>.</p>
+<p>Type the install command exactly, with a space before <code>@uipath</code>. <code>npm error enoent Could not read package.json</code> means the command was mistyped.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>The UiPath CLI install shows an npm warning about install scripts for the
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>package kerberos. Show me the warning text first. Change nothing yet.
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Then ask me, and run:
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>npm config set allow-scripts=kerberos --location=user
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Run the install again: npm install -g @uipath/cli@latest
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Open a new terminal and show me `uip --version`.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> step 5, <code>uip --version</code>. Then run <code>uip login</code> yourself.</p>
+</details>
+<details class="failure">
+<summary><code>Refusing to install ... in the Studio-bundled CLI</code> (step 9, or any uip command)</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Refusing to install '@uipath/orchestrator-tool@...' in the Studio-bundled CLI at
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>'%USERPROFILE%\AppData\Local\Programs\UiPathPlatform\Studio\...\cli': the bundle is
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>a fixed set of tools managed by Studio setup, and modifying it would rewrite its packages.
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Use a globally installed CLI instead: 'npm install -g @uipath/cli', then re-run
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>the command with that 'uip'.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>The uip that runs is the one bundled with Studio, and it refuses to
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>install tools. Check first: run `where.exe uip` and show me every uip
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>found, in order. Change nothing yet.
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>If there is no global uip from npm, ask me, then run: npm install -g @uipath/cli
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>If the Studio-bundled uip is still found first, ask me before you change my
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>user PATH so that the npm folder (`npm prefix -g`) comes first. If that
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>needs administrator rights, stop and tell me.
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>Open a new terminal. Show me `where.exe uip`, `uip --version` and
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>`uip login status --output json`.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> the command that failed, with the global <code>uip</code>. During the build that is the step-9 prompt.</p>
+</details>
+<details class="failure">
+<summary>No Test Automation in Studio, or a licence message (step 4)</summary>
+<p><strong>New Project</strong> shows no <strong>Test Automation</strong>, or Studio shows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Studio Desktop is not available with your current license. Please consider upgrading your license.
+</code></pre></div>
+<p><strong>By hand, no prompt:</strong> in Studio, sign out and sign in again. Choose the organisation <code>pearlgroup</code> and the tenant <code>AutomatedTesting</code>. Studio updates the licence and restarts. If the message stays, tell the trainer: your UiPath administrator assigns the licence.</p>
+<p><strong>Then retry:</strong> step 4, <strong>New Project</strong> &gt; <strong>Test Automation</strong>.</p>
+</details>
+<details class="failure">
+<summary><code>UiPath.UIAutomation.Activities</code> is missing in the test project (step 4)</summary>
+<p>The <strong>Dependencies</strong> of a new Windows test project show only UiPath.System.Activities and UiPath.Testing.Activities.</p>
+<p><strong>By hand:</strong> in Studio, open <strong>Manage Packages</strong>, search for <code>UiPath.UIAutomation.Activities</code> and install it. If Studio shows <code>This package is not compatible with Windows projects.</code>, write down the package version and your Studio version (<strong>Help</strong> &gt; <strong>About</strong>) and tell the trainer. Do not let the agent change package versions.</p>
+<p>To check the result:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Read project.json of this Studio project. Show me each dependency and its
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>version. Change nothing.
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>Tell me whether UiPath.Testing.Activities and
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>UiPath.UIAutomation.Activities are there.
+</code></pre></div>
+<p><strong>Then go on with:</strong> step 5.</p>
+</details>
+<details class="failure">
+<summary>Orchestrator shows no Assets, or which folder to use (step 2)</summary>
+<p><strong>Assets</strong> show only after you select a folder. Select <strong>My Workspace</strong> (<code>&lt;your sign-in e-mail&gt;'s workspace</code>), or the one own folder you use for the training in its place. Create the credential asset there <strong>by hand</strong>, and write down the asset name and the folder name.</p>
+<p>To check the result:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Use the UiPath skills. Confirm `uip login status` first.
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>List the Orchestrator folders I can see. Then list the asset names in
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>the folder &lt;folder name&gt;. Show names only, never values.
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Do not create, read or change an asset.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> the step-9 prompt, with this asset name and folder.</p>
+</details>
+<details class="failure">
+<summary>The agent stops: empty lines under <code>Permissions</code> in environment.md (step 9)</summary>
+<p>The agent stops before the build with a message like <code>environment.md has empty lines under "Permissions"</code>, and a list of questions.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Read environment.md. Show me each empty line under "Permissions", and any
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>other empty line the skill graph needs before a build.
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Ask me one question per line. Write my answers into environment.md.
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Do not write a password, and do not start the build.
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Show me the "Permissions" part when it is complete.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> the step-9 prompt.</p>
+</details>
+<details class="failure">
+<summary>Autopilot in Studio declines to run the install (step 5)</summary>
+<p>Autopilot answers that it will not run a global package installation from Studio, and asks you to run it in your own terminal.</p>
+<p><strong>By hand, no prompt:</strong> open a terminal and run <code>npm install -g @uipath/cli@latest</code> yourself. Open a new terminal and run <code>uip --version</code>.</p>
+<p><strong>Then retry:</strong> step 5, <code>uip login</code>, which you run yourself.</p>
+</details>
+<details class="failure">
+<summary>The terminal panel in Studio is gone</summary>
+<p><strong>By hand, no prompt:</strong> close Studio and open it again, then open your project. The terminal panel comes back with it.</p>
+<p><strong>Then retry:</strong> the step you were on, in the new terminal.</p>
+</details>
+<details class="failure">
+<summary>Standalone (on-premises) Orchestrator: <code>uip login</code> does not work</summary>
+<p>The CLI sign-in does not work with a standalone Orchestrator. Do not retry it. Do the steps that work on your laptop. Test Manager, the credential asset and the connection to Orchestrator are done with the trainer in the session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>I use a standalone (on-premises) Orchestrator. The CLI sign-in does not
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>work with it: do not run or retry `uip login`.
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Check only what works on this laptop and show me the result: the Studio
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>project and its packages, `node --version`, `uip --version`, the UiPath
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>skills you have, and whether skill-graph/README.md is in the project folder.
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>Ask me before you change anything. List what still needs the trainer.
+</code></pre></div>
+<p><strong>Then tell the agent to retry:</strong> step 6 or 7 if it is missing. The rest is done with the trainer.</p>
+</details>
+<h3 id="telling-the-agent-what-to-retry">Telling the agent what to retry<a class="headerlink" href="#telling-the-agent-what-to-retry" title="Permanent link">&para;</a></h3>
+<p>After a fix, tell the agent the step, the exact error and what changed. It checks the fix and repeats only that step.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>The step that failed was &lt;step&gt;. The error was: &lt;paste the exact text&gt;.
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>I have applied &lt;fix&gt;. Check that the fix holds, then retry only that step
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>and show me the result. Do not start the build.
+</code></pre></div>
+<p>Two examples:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>The step that failed was step 6, the UiPath skills. The error was:
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>'claude' is not recognized as an internal or external command, operable
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>program or batch file.
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>I have added %USERPROFILE%\.local\bin to my user PATH and opened a new
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>terminal. Check that the fix holds, then retry only that step
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>(claude plugin install uipath@uipath-marketplace, then uip skills install)
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>and show me the result. Do not start the build.
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>The step that failed was step 5, the UiPath CLI install. The error was an
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>npm warning about install scripts for the package kerberos.
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>I have run npm config set allow-scripts=kerberos --location=user.
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>Check that the fix holds, then retry only that step
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>(npm install -g @uipath/cli@latest, then uip --version in a new terminal)
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>and show me the result. Do not start the build.
+</code></pre></div>
 <h2 id="your-copy-of-the-skill-graph">📦 Your copy of the skill graph<a class="headerlink" href="#your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
 <p>The skill graph is a folder of small instruction files for your coding agent: one file per skill, from the requirement to the suites. Each file says what the skill needs first, the steps, the output and how to know it is done. The agenda below covers the same skills, starting from the finished test and ending at the requirement.</p>
 <p>It also holds example code to copy (one small workflow per pattern), the exact commands for the build loop, and a form for the facts of your machine and your SAP system.</p>
 <ol>
 <li>
 <p>Open your Studio project folder in your coding agent and give it this prompt. Nothing is installed or executed: the agent downloads text files and saves them as <code>skill-graph/</code> in the project.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Pull the skill graph into this project as text.
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Download HANDBOOK_ADDRESS/skill-graph-text/manifest.txt
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>For each line in it, download HANDBOOK_ADDRESS/skill-graph-text/&lt;line&gt;.txt
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>and save it unchanged as skill-graph/&lt;line&gt; in the project folder.
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>Use a plain download that keeps the text exactly, not a tool that summarises pages.
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>Do not overwrite a file of mine without asking.
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>Then read skill-graph/install/README.md and do the steps under "After the files are in place".
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>Pull the skill graph into this project as text.
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>Download HANDBOOK_ADDRESS/skill-graph-text/manifest.txt
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>For each line in it, download HANDBOOK_ADDRESS/skill-graph-text/&lt;line&gt;.txt
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>and save it unchanged as skill-graph/&lt;line&gt; in the project folder.
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>Use a plain download that keeps the text exactly, not a tool that summarises pages.
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>Do not overwrite a file of mine without asking.
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>Then read skill-graph/install/README.md and do the steps under "After the files are in place".
 </code></pre></div>
 <p>You can read every file first: <a href="../skill-graph-text/manifest.txt">list of files</a>, for example <a href="../skill-graph-text/README.md.txt">the hub</a>. If downloads are allowed on your laptop, the same files are in a <a href="../downloads/sap-test-skill-graph.zip">zip</a>.
 2. Start a prompt with: <em>"Read skill-graph/README.md first, then do this task: …"</em>. The agent finds the skill file for the task.
