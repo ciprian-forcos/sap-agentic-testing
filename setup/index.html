@@ -1351,8 +1351,16 @@
 <li>In <strong>Orchestrator</strong>, in the same tenant, open <strong>My Workspace</strong>, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
 <li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_credentials</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
 <li>Write down the asset name and the exact name of the folder (<code>&lt;your sign-in e-mail&gt;'s workspace</code>). They go into <code>environment.md</code>; the password does not.</li>
-<li>
-<p>In the session, your agent builds the start of the test that uses it. The prompt:</p>
+<li>Stop here for now. Your agent builds the logon that uses the asset later, when the skill graph is in your project folder: see <a href="#13-your-copy-of-the-skill-graph">item 13</a>, "The logon from the asset".</li>
+</ol>
+<p><strong>Check:</strong> the asset is in the list of <strong>My Workspace</strong>.
+<strong>If it fails:</strong> if you have no My Workspace or cannot add assets in it, ask your UiPath administrator to switch on your personal workspace. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
+<h2 id="13-your-copy-of-the-skill-graph">13. Your copy of the skill graph<a class="headerlink" href="#13-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
+<p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
+<p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
+<p><strong>Check:</strong> the project folder holds <code>skill-graph/README.md</code>, beside <code>project.json</code>. The project still opens in Studio without errors.
+<strong>If it fails:</strong> if your agent cannot reach this site, tell the trainer. You can open <a href="../skill-graph-text/manifest.txt">the list of files</a> in your browser to see whether your laptop reaches it.</p>
+<p><strong>The logon from the asset.</strong> Now the skill graph is in the project folder, your agent can build the start of the test that uses the credential asset of item 12. We do this together in the session. The prompt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Read skill-graph/README.md first, then do this task:
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build the start state of my test in the full form. A set-up workflow
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>closes SAP GUI, starts it, opens my connection and logs on. The password
@@ -1361,15 +1369,7 @@
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Do not read the asset yourself. Do not ask me for the password.
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Do not write the user name or the password into any file.
 </code></pre></div>
-</li>
-</ol>
-<p><strong>Check:</strong> the asset is in the list of <strong>My Workspace</strong>. After step 4: a run of your test starts SAP, logs on and reaches the start screen without you typing anything.
-<strong>If it fails:</strong> if you have no My Workspace or cannot add assets in it, ask your UiPath administrator to switch on your personal workspace. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
-<h2 id="13-your-copy-of-the-skill-graph">13. Your copy of the skill graph<a class="headerlink" href="#13-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
-<p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
-<p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
-<p><strong>Check:</strong> the project folder holds <code>skill-graph/README.md</code>, beside <code>project.json</code>. The project still opens in Studio without errors.
-<strong>If it fails:</strong> if your agent cannot reach this site, tell the trainer. You can open <a href="../skill-graph-text/manifest.txt">the list of files</a> in your browser to see whether your laptop reaches it.</p>
+<p><strong>Check:</strong> a run of your test starts SAP, logs on and reaches the start screen without you typing anything.</p>
 <h2 id="14-teams">14. Teams<a class="headerlink" href="#14-teams" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Share <strong>one window</strong>, not your whole screen, when the trainer asks you to share.</li>
