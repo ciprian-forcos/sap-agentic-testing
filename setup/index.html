@@ -741,10 +741,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-your-sap-logon-as-a-credential-asset" class="md-nav__link">
+  <a href="#12-your-copy-of-the-skill-graph" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. Your SAP logon as a credential asset
+        12. Your copy of the skill graph
       
     </span>
   </a>
@@ -752,10 +752,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-your-copy-of-the-skill-graph" class="md-nav__link">
+  <a href="#13-your-sap-logon-as-a-credential-asset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13. Your copy of the skill graph
+        13. Your SAP logon as a credential asset
       
     </span>
   </a>
@@ -1166,12 +1166,12 @@
 <li><strong>SAP GUI scripting</strong> on your laptop and on the SAP test system (item 3).</li>
 <li>Network access to <code>ciprian-forcos.github.io</code> (this handbook and the skill graph), <code>registry.npmjs.org</code> (the installs), <code>github.com</code> (the UiPath skills) and your UiPath cloud address.</li>
 <li>A coding agent your company allows, with an account for you (item 5).</li>
-<li><strong>My Workspace</strong> (your personal workspace) switched on in Orchestrator for your account, in the same tenant, so that you can add an asset for your SAP logon (item 12). This goes to your UiPath administrator.</li>
+<li><strong>My Workspace</strong> (your personal workspace) switched on in Orchestrator for your account, in the same tenant, so that you can add an asset for your SAP logon (item 13). This goes to your UiPath administrator.</li>
 </ul>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Your SAP password stays with you</p>
-<p>You type your SAP password only into the SAP logon screen, or into an Orchestrator <strong>credential asset</strong> that you create yourself (item 12). Never put it in a prompt, a file or the Teams chat.</p>
+<p>You type your SAP password only into the SAP logon screen, or into an Orchestrator <strong>credential asset</strong> that you create yourself (item 13). Never put it in a prompt, a file or the Teams chat.</p>
 </div>
 <h2 id="1-your-laptop">1. Your laptop<a class="headerlink" href="#1-your-laptop" title="Permanent link">&para;</a></h2>
 <p>You need a <strong>Windows</strong> laptop with <strong>SAP GUI for Windows</strong>, and the permission to install software on it.</p>
@@ -1277,7 +1277,7 @@
 </tr>
 <tr>
 <td>Assets in My Workspace</td>
-<td>In <strong>My Workspace</strong>, <strong>Assets</strong> &gt; <strong>Add</strong> is available (item 12).</td>
+<td>In <strong>My Workspace</strong>, <strong>Assets</strong> &gt; <strong>Add</strong> is available (item 13).</td>
 <td>Ask your UiPath administrator. Until you have it, you log on to SAP yourself before the test starts.</td>
 </tr>
 </tbody>
@@ -1344,23 +1344,20 @@
 </div>
 <p><strong>Check:</strong> in the project folder, <code>uip rpa tm status --output json</code> shows the Test Manager address and your project.
 <strong>If it fails:</strong> check item 8 first (same tenant). Then connect again.</p>
-<h2 id="12-your-sap-logon-as-a-credential-asset">12. Your SAP logon as a credential asset<a class="headerlink" href="#12-your-sap-logon-as-a-credential-asset" title="Permanent link">&para;</a></h2>
+<h2 id="12-your-copy-of-the-skill-graph">12. Your copy of the skill graph<a class="headerlink" href="#12-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
+<p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
+<p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
+<p><strong>Check:</strong> the project folder holds <code>skill-graph/README.md</code>, beside <code>project.json</code>. The project still opens in Studio without errors.
+<strong>If it fails:</strong> if your agent cannot reach this site, tell the trainer. You can open <a href="../skill-graph-text/manifest.txt">the list of files</a> in your browser to see whether your laptop reaches it.</p>
+<h2 id="13-your-sap-logon-as-a-credential-asset">13. Your SAP logon as a credential asset<a class="headerlink" href="#13-your-sap-logon-as-a-credential-asset" title="Permanent link">&para;</a></h2>
 <p>A test that prepares SAP by itself has to log on. It must not know your password. So the password is stored once, in an Orchestrator <strong>credential asset</strong>, and the robot reads it from there when the test starts. We set this up together in the set-up part of session 3. You can do steps 1 to 3 before.</p>
 <p>Create the asset by hand. Do not ask the agent to create it: the password would appear in its transcript.</p>
 <ol>
 <li>In <strong>Orchestrator</strong>, in the same tenant, open <strong>My Workspace</strong>, then <strong>Assets</strong> &gt; <strong>Add</strong> &gt; <strong>Credential</strong>.</li>
 <li><strong>Name:</strong> <code>&lt;YourName&gt;_SAP_credentials</code>. <strong>User name</strong> and <strong>Password:</strong> your SAP test user on the non-production system.</li>
 <li>Write down the asset name and the exact name of the folder (<code>&lt;your sign-in e-mail&gt;'s workspace</code>). They go into <code>environment.md</code>; the password does not.</li>
-<li>Stop here for now. Your agent builds the logon that uses the asset later, when the skill graph is in your project folder: see <a href="#13-your-copy-of-the-skill-graph">item 13</a>, "The logon from the asset".</li>
-</ol>
-<p><strong>Check:</strong> the asset is in the list of <strong>My Workspace</strong>.
-<strong>If it fails:</strong> if you have no My Workspace or cannot add assets in it, ask your UiPath administrator to switch on your personal workspace. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
-<h2 id="13-your-copy-of-the-skill-graph">13. Your copy of the skill graph<a class="headerlink" href="#13-your-copy-of-the-skill-graph" title="Permanent link">&para;</a></h2>
-<p>The skill graph is a folder of text files with instructions for your coding agent. Your agent downloads it from this handbook into your project folder. Nothing is installed or executed.</p>
-<p>Start your agent in the project folder of item 10, and give it the prompt from <a href="../agenda/#your-copy-of-the-skill-graph">Agenda: Your copy of the skill graph</a>.</p>
-<p><strong>Check:</strong> the project folder holds <code>skill-graph/README.md</code>, beside <code>project.json</code>. The project still opens in Studio without errors.
-<strong>If it fails:</strong> if your agent cannot reach this site, tell the trainer. You can open <a href="../skill-graph-text/manifest.txt">the list of files</a> in your browser to see whether your laptop reaches it.</p>
-<p><strong>The logon from the asset.</strong> Now the skill graph is in the project folder, your agent can build the start of the test that uses the credential asset of item 12. We do this together in the session. The prompt:</p>
+<li>
+<p>In the session, your agent builds the start of the test that uses it. The skill graph of item 12 must be in the project folder. The prompt:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Read skill-graph/README.md first, then do this task:
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build the start state of my test in the full form. A set-up workflow
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>closes SAP GUI, starts it, opens my connection and logs on. The password
@@ -1369,7 +1366,10 @@
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Do not read the asset yourself. Do not ask me for the password.
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>Do not write the user name or the password into any file.
 </code></pre></div>
-<p><strong>Check:</strong> a run of your test starts SAP, logs on and reaches the start screen without you typing anything.</p>
+</li>
+</ol>
+<p><strong>Check:</strong> the asset is in the list of <strong>My Workspace</strong>. After step 4: a run of your test starts SAP, logs on and reaches the start screen without you typing anything.
+<strong>If it fails:</strong> if you have no My Workspace or cannot add assets in it, ask your UiPath administrator to switch on your personal workspace. Until then, log on to SAP by hand before each run: every exercise works that way too.</p>
 <h2 id="14-teams">14. Teams<a class="headerlink" href="#14-teams" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Share <strong>one window</strong>, not your whole screen, when the trainer asks you to share.</li>
@@ -1418,7 +1418,7 @@
 </div>
 </div>
 </div>
-<p>Also check: your credential asset <code>&lt;YourName&gt;_SAP_credentials</code> is in <strong>My Workspace</strong> in Orchestrator (item 12), and the folder <code>skill-graph</code> is in your project folder (item 13).</p>
+<p>Also check: your credential asset <code>&lt;YourName&gt;_SAP_credentials</code> is in <strong>My Workspace</strong> in Orchestrator (item 13), and the folder <code>skill-graph</code> is in your project folder (item 12).</p>
 <p class="marker">Post in the chat: <code>B0 ready</code> or <code>B0 stuck: &lt;one line&gt;</code></p>
 
 <div class="admonition tip">
